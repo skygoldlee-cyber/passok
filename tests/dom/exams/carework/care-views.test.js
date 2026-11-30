@@ -656,6 +656,22 @@ describe('carework 실무 뷰 — 마크업↔핸들러 계약', () => {
         expect(document.querySelector('#find-list .care-finder-meta')?.textContent).toContain('정원 38명');
     });
 
+    it('careFinder — 결과 상한 100건: 전량 렌더 차단 + 축소 안내 표기', async () => {
+        const items = Array.from({ length: 150 }, (_, i) => ({
+            name: `시설${String(i).padStart(3, '0')}`, region: '서울', type: '요양원',
+            address: `서울시 테스트로 ${i}`, capacity: 10,
+        }));
+        vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({
+            source: '테스트', regions: ['서울'], items,
+        }) })));
+        loadPartial('care-finder.html');
+        vi.resetModules(); // 모듈 상태(_data·_items) 초기화 — 직전 careFinder 테스트의 1건 캐시 격리
+        const { initCareFinderView } = await import('../../../../src/exams/carework/views/care-finder.js');
+        await initCareFinderView();
+        expect(document.querySelectorAll('#find-list .care-finder-item').length).toBe(100);
+        expect(document.querySelector('#find-list .care-log-hint')?.textContent).toContain('전체 150건 중 상위 100건 표시');
+    });
+
     // @spec DA-18 — 권한 뷰 분리: facility-join은 클라이언트 뷰로 비로그인/비권한 시 안내만 표시
     it('careFacility — 미로그인 시 로그인 안내 렌더', async () => {
         loadPartial('facility-join.html');
