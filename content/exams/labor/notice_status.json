@@ -94,14 +94,14 @@
       "baselineNotice": "제21476호",
       "baselineDate": "2026-09-18",
       "_priorDate": "2026-09-18",
-      "latestNotice": "제21476호",
-      "latestDate": "2026-09-18",
-      "serial": "284457",
-      "currentSerial": "284457",
-      "currentDate": "2026-09-18",
-      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=284457&efYd=20260918",
+      "latestNotice": "제21700호",
+      "latestDate": "2026-11-27",
+      "serial": "286255",
+      "currentSerial": "286255",
+      "currentDate": "2026-11-27",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286255&efYd=20261127",
       "pending": false,
-      "newer": false
+      "newer": true
     },
     {
       "name": "최저임금법",
@@ -292,14 +292,14 @@
       "baselineNotice": "제21473호",
       "baselineDate": "2026-09-18",
       "_priorDate": "2026-09-18",
-      "latestNotice": "제21473호",
-      "latestDate": "2026-09-18",
-      "serial": "284449",
-      "currentSerial": "284449",
-      "currentDate": "2026-09-18",
-      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=284449&efYd=20260918",
+      "latestNotice": "제21699호",
+      "latestDate": "2026-11-27",
+      "serial": "286253",
+      "currentSerial": "286253",
+      "currentDate": "2026-11-27",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286253&efYd=20261127",
       "pending": false,
-      "newer": false
+      "newer": true
     },
     {
       "name": "산업재해보상보험법",
@@ -343,14 +343,14 @@
       "baselineNotice": "제21522호",
       "baselineDate": "2026-10-08",
       "_priorDate": "2026-10-08",
-      "latestNotice": "제21522호",
-      "latestDate": "2026-10-08",
-      "serial": "285273",
-      "currentSerial": "285273",
-      "currentDate": "2026-10-08",
-      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=285273&efYd=20261008",
+      "latestNotice": "제21687호",
+      "latestDate": "2026-11-27",
+      "serial": "286213",
+      "currentSerial": "286213",
+      "currentDate": "2026-11-27",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286213&efYd=20261127",
       "pending": false,
-      "newer": false
+      "newer": true
     },
     {
       "name": "고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률",
@@ -846,14 +846,14 @@
       "baselineNotice": "제36220호",
       "baselineDate": "2026-03-24",
       "_priorDate": "2026-03-24",
-      "latestNotice": "제36220호",
-      "latestDate": "2026-03-24",
-      "serial": "284877",
-      "currentSerial": "284877",
-      "currentDate": "2026-03-24",
-      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=284877&efYd=20260324",
+      "latestNotice": "제36857호",
+      "latestDate": "2026-11-24",
+      "serial": "291933",
+      "currentSerial": "291933",
+      "currentDate": "2026-11-24",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=291933&efYd=20261124",
       "pending": false,
-      "newer": false
+      "newer": true
     },
     {
       "name": "최저임금법 시행규칙",
@@ -1080,8 +1080,25 @@
       "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=265549&efYd=20240926",
       "pending": false,
       "newer": false
+    },
+    {
+      "name": "공인노무사법 시행규칙",
+      "target": "law",
+      "file": "공인노무사법 시행규칙(부령)(제00375호)(20221230).md",
+      "url": "https://www.law.go.kr/법령/공인노무사법시행규칙",
+      "baselineNotice": "제00375호",
+      "baselineDate": "2022-12-30",
+      "_priorDate": null,
+      "latestNotice": "제00375호",
+      "latestDate": "2022-12-30",
+      "serial": "247371",
+      "currentSerial": "247371",
+      "currentDate": "2022-12-30",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=247371&efYd=20221230",
+      "pending": false,
+      "newer": false
     }
   ],
-  "checkedAt": "2026-11-23T06:51:41+00:00",
+  "checkedAt": "2026-11-30T07:26:32+00:00",
   "newerFound": false
 }

@@ -210,8 +210,42 @@
       "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=283919&efYd=20260310",
       "pending": false,
       "newer": false
+    },
+    {
+      "name": "고압가스 안전관리법 시행령",
+      "target": "law",
+      "file": "고압가스 안전관리법 시행령(대통령령)(제36400호)(20260609).md",
+      "url": "https://www.law.go.kr/법령/고압가스안전관리법시행령",
+      "baselineNotice": "제36400호",
+      "baselineDate": "2026-06-09",
+      "_priorDate": null,
+      "latestNotice": "제36400호",
+      "latestDate": "2026-06-09",
+      "serial": "286839",
+      "currentSerial": "286839",
+      "currentDate": "2026-06-09",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286839&efYd=20260609",
+      "pending": false,
+      "newer": false
+    },
+    {
+      "name": "고압가스 안전관리법 시행규칙",
+      "target": "law",
+      "file": "고압가스 안전관리법 시행규칙(부령)(제00015호)(20260611).md",
+      "url": "https://www.law.go.kr/법령/고압가스안전관리법시행규칙",
+      "baselineNotice": "제00015호",
+      "baselineDate": "2026-06-11",
+      "_priorDate": null,
+      "latestNotice": "제00015호",
+      "latestDate": "2026-06-11",
+      "serial": "286887",
+      "currentSerial": "286887",
+      "currentDate": "2026-06-11",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286887&efYd=20260611",
+      "pending": false,
+      "newer": false
     }
   ],
-  "checkedAt": "2026-11-23T06:50:10+00:00",
+  "checkedAt": "2026-11-30T07:24:58+00:00",
   "newerFound": false
 }

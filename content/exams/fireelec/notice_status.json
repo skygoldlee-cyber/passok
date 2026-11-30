@@ -405,7 +405,7 @@
       "url": "https://www.law.go.kr/행정규칙/자동화재탐지설비및시각경보장치의화재안전성능기준(NFPC203)",
       "baselineNotice": null,
       "baselineDate": null,
-      "_priorDate": null,
+      "_priorDate": "2026-03-01",
       "latestNotice": "제2025-26호",
       "latestDate": "2026-03-01",
       "serial": "2100000269850",
@@ -637,6 +637,6 @@
       "newer": false
     }
   ],
-  "checkedAt": "2026-11-24T03:23:16+00:00",
+  "checkedAt": "2026-11-30T07:24:22+00:00",
   "newerFound": false
 }
