@@ -1,7 +1,7 @@
 # 📋 요구사양 명세서 (Software Requirements Specification)
 
 > **프로젝트**: PassOK — 멀티시험 스마트 학습 플랫폼 (첫 콘텐츠 팩: 맞춤형화장품 조제관리사 = 앱명 Passmula)
-> **버전**: 1.34 (2026-11-12 기준 — UI/UX 전수 점검 A항 신규 요구사양 12건 부여: A-14~17·E-09·UX-FB-09~11·UX-PWA-08·UX-FORM-03~05 — 전부 구현 완료)
+> **버전**: 1.35 (2026-12-01 기준 — 게이트 효율 개혁 §7.9 신설 + GT-01~08 보류(예약) 등록 — DOC-DSN-63)
 > **버전 규약**: 본문 요구사항의 추가·변경·제거 시 마이너 버전을 갱신하고 변경 내역은 `CHANGES.md`에 기록한다 — 기준선은 커밋 해시로 확정한다
 > **상태 수명 주기 규약**: 요구사항 표의 마지막 셀(상태)은 아래 값 중 하나를 사용한다. 폐기·통합된 ID는 **영구 소각** — 같은 접두사 시퀀스에서 번호를 재사용하지 않는다 (역사적 참조·git 이력이 ID를 가리키므로).
 >
@@ -114,6 +114,7 @@
    - [7.6 학습 표면 계측·구조 축소 (학습 단순화 Phase 2)](#76-학습-표면-계측구조-축소-학습-단순화-phase-2)
    - [7.7 우선순위 원칙](#77-우선순위-원칙)
    - [7.8 P2 유료 수요 검증 — 결제·라이선스 코드 (선실험)](#78-p2-유료-수요-검증--결제라이선스-코드-선실험)
+   - [7.9 게이트 효율 개혁 (Gate Efficiency Reform)](#79-게이트-효율-개혁-gate-efficiency-reform)
 
 ---
 
@@ -1662,6 +1663,21 @@ UI/UX 요구사양은 기능 요구사양과 달리 단위 테스트만으로는
 | PAY-06 | **기간권 3티어 + 만료 entitlement**: 시험 공지 주기 정합 티어 — 스프린트 9,900/30일 · 스탠다드 14,900/60일 · 풀코스 19,900/90일(월환산 할인 + 다음 회차 특전, 연 단위). `pro_codes.valid_days`·`profiles.pro_expires_at` 추가, `redeem_code`가 활성권은 만료일 위에 연장·만료권은 재기산(무기한 관리자 부여 유지). `syncPlanFromProfile`이 만료 경과 시 pro 해제 + 만료일 표시(`pro_expires_at` 키·계정 모달). 발급 `--days`(기본 90)·`grant-pro --days`·결제 안내 3티어 표. **스키마 재배포 필요** (schema.sql alter 문 주석 참조 — 미배포 시 plan-only 폴백으로 기존 동작 유지) | `tools/supabase/schema.sql` + `issue_pro_code.js --days` + `grant_pro.js --days` + `pro-redeem.js isEntitledToPro` + `pro-upgrade.js PAYMENT_NOTICE.plans` | 구현 (2026-10-23) |
 | PAY-07 | **기간권 만료 UX — 로컬 즉시성·임박 안내·연장 유도**: ① `hasProEntitlement()`가 로컬 `pro_expires_at`을 현재 시각과 비교해 앱 열람 중 만료 경과 시 다음 판정부터 해제 — 서버 재확인은 `syncPlanFromProfile`이 담당, 무기한(null)·비로그인 로컬 부여는 유지 ② 대시보드 상단 만료 배너 — 임박(만료까지 7일 이내)·만료 후 분기, '학습 데이터는 보존·연장 시 이어서 사용' 안내 + 연장 CTA(결제 안내 모달→오픈채팅). `pro_expires_at` 잔재로 만료자↔미구매자 분기 — 만료 해제 시 만료일 키는 유지(tombstone), 회수 시에만 제거 ③ 만료일 < 활성 시험일이면 '시험 전 만료' 경고 병기 (SC-16 학습법 안내와 별개 — entitlement 신호) ④ 계측 `pro_expire_notice` 화이트리스트 추가 — 만료→연장 전환 퍼널 관측 ⑤ 정책: 만료 후에도 기존 리포트·주간 배분 열람은 유지(§3.7 읽기 Free 원칙), 신규 Pro 판정만 잠금 — soft gate 기간에는 PRO 배지 유지 | `pro-upgrade.js hasProEntitlement` + `pro-expiry.js proExpiryStatus` + 대시보드 배너 + `syncPlanFromProfile` tombstone + `usage-telemetry.js` 화이트리스트 | 구현 (2026-10-23) |
 | PAY-08 | **시험일 최소 보장**: `redeem_code(p_code, p_exam_date date)` — 만료일 = greatest(기존 연장·재기산 규칙, 시험일+3일)로 시험 직전 entitlement 절벽 방지. 클라이언트가 활성 시험의 `exam_date` 전달(미설정 null → 기존 동작), 구 서명 스키마 미배포 시 `p_code` 단독 호출로 폴백. `exam_date`는 시험 네임스페이스 키라 활성 시험 기준으로 전달 — entitlement 자체는 전역. **스키마 재배포 필요** | `tools/supabase/schema.sql` + `src/pro/pro-redeem.js` | 구현 (2026-10-23) |
+
+### 7.9 게이트 효율 개혁 (Gate Efficiency Reform)
+
+> 상세 설계: [`design/GATE_EFFICIENCY_REFORM.md`](design/GATE_EFFICIENCY_REFORM.md) (DOC-DSN-63). 실측 감사(90일 텔레메트리 10,481회 실행 + 3개월 git 로그 5,146커밋) 기반 게이트 체계 개혁 — 게이트 3분류(검출형·신선도형·예방형) 프레임워크에서 신선도형 실패 91회/분기·재생성 커밋 ~1,300건의 비용 본체를 pre-commit 자동 재생성으로 구조적 소멸. P0 46→15 압축, 우회율 19%(985커밋 `[no-docs]`)의 docsync·testfirst 재설계, one-in-one-out 신규 게이트 규칙. 성공 지표: `[no-docs]` 비율·재생성 커밋 비율·신선도 실패 횟수·check:ci 소요 시간.
+
+| ID | 요구사항 | 상태 |
+|----|---------|------|
+| GT-01 | **파생물 자동 재생성 훅** — pre-commit이 staged 파일 경로로 파생 의존을 해석해 필요 build 단계만 실행 + 산출물을 같은 커밋에 자동 스테이징. 매핑: html 파셜·템플릿→build:html, exams.json·landing 템플릿→build:landing, 교재·문제은행·manifest→build:data, SPEC·@spec·문서 헤더→build:trace. `push_gate.js`의 경로 태그 해석을 공용 모듈로 추출해 양쪽 재사용(이중 유지 금지), 매핑 없는 커밋은 no-op. build:embeddings는 비용 비대칭으로 제외(embfresh 수동 유지). `SKIP_AUTODERIVE=1` 우회는 gate_bypasses 기록. CI 신선도 게이트는 훅 미설치 환경 최후 방어선으로 P2 강등 유지 | 보류 (예약 — DOC-DSN-63 §6, Phase 1) |
+| GT-02 | **P0 압축 재분류** — steps.js의 P0를 검출 실적·장애 파괴력 기준 15개 내외로 압축(유지: lint·types·imports·unit·dom·parser·diffcov·escape·mobilesafe·uistyle·secrets·storage·binary·vendor·perf·assets). posind·contentind·zlayer·filenames·domainmap·toolslayout·specrefs·testfirst·docsync 등은 P1 강등. CI failFast 차단은 P0만, P1은 경고 누적 | 보류 (예약 — DOC-DSN-63 §5, Phase 1) |
+| GT-03 | **docs:orphans 주간화** — check:all·pre-commit에서 제외하고 `audit:weekly`(신규 묶음)로 이동. 90일간 314회 실행·263분에 검출 1회의 최악 비용 게이트 — 빈도 1/300 축소 | 보류 (예약 — DOC-DSN-63 §5, Phase 1) |
+| GT-04 | **testfirst·docsync 재설계** — ①docsync 발화 범위를 뷰·라우팅·저장소 계약 변경으로 정밀화(파일 패턴) ②gate_bypasses.jsonl 주간 집계 리포트로 우회 상위 커밋 유형 공개 — 우회가 구조적(과민)인지 습관적(회피)인지 데이터 판정 후 차단 등급 재결정. 현 상태는 비용은 내고 효과는 회피되는 최악의 조합(`[no-docs]` 19%·`[no-test]` fix 86건) | 보류 (예약 — DOC-DSN-63 §5, Phase 2) |
+| GT-05 | **audit:gateutil 전 단계 확장 + 실패 유형 자동 분류** — P0/P1 포함 커버, 실패 시점 이후 첫 커밋이 fix/코드 변경이면 "검출"·재실행 통과면 "신선도 복구"로 분류해 게이트별 검출 가치 자동 계량. 착수 전 기준선 스냅샷을 tools/state에 보존 (본 개혁의 효과 계측 경로) | 보류 (예약 — DOC-DSN-63 §5, Phase 2) |
+| GT-06 | **docs:misc 통합** — featflags·seedkeys·notes·ciparity·runbooks·webp 6종(각 312회 무실패)을 단일 단계 래퍼로 병합 — 개별 체커는 유지, 실패 시 내부 체커명 보고로 진단성 유지. 단계 수 자체의 인지 비용 절감 | 보류 (예약 — DOC-DSN-63 §5, Phase 2) |
+| GT-07 | **게이트 추가 규칙 (one-in-one-out)** — steps.js 신규 단계 등록은 기존 단계 하나의 제거·통합과 동반. AGENTS.md 작업 절차에 명문화 — 게이트 190단계의 재팽창 방지 | 보류 (예약 — DOC-DSN-63 §5, Phase 1) |
+| GT-08 | **TRACE_MATRIX 추적 정책 재평가** — GT-01의 30일 운영 데이터(재생성 커밋 소멸·우회율) 후 git 추적 해제 + CI 빌드 대조 전환 실익 재측정. specrefs 양방향 검증 체인 의존 확인이 선행 조건 | 보류 (예약 — DOC-DSN-63 §5·§7, Phase 3 조건부) |
 
 ---
 

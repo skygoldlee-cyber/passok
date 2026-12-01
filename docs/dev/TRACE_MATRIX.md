@@ -4,8 +4,8 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: c1d74e0309d5f838
-> 생성: 2026-11-30 · 원천: SPEC.md(787개 ID) + @spec 태그 + 문서 헤더
+> 입력 해시: 70e8bbb991370c41
+> 생성: 2026-12-01 · 원천: SPEC.md(795개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
 |----|------|------|
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 787개 — 문서 연결 555 · 소스 연결 646 · 테스트 연결 689 · 보고서 연결 109
+**커버리지 요약**: 요구사항 795개 — 문서 연결 563 · 소스 연결 646 · 테스트 연결 689 · 보고서 연결 109
 
 ---
 
@@ -314,7 +314,7 @@
 | CQ-04 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_card_quality.js | tests/unit/gates/audit-quality.test.js | — | — |
 | CQ-05 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_combo.js<br>tools/check/check_combo_pilot.js | tests/unit/gates/audit-quality.test.js | — | — |
 | CQ-06 | ✅ | 테스트 | DOC-DSN-33<br>DOC-DSN-57 | tools/check/check_answer_overlap.js<br>tools/sync/fix_answer_quotes.js<br>tools/sync/fix_citation_targets.js | tests/unit/gates/answer-overlap.test.js | — | — |
-| CQ-07 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-59<br>DOC-DSN-60<br>…외 1개 | — | — | — | — |
+| CQ-07 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-59<br>DOC-DSN-60<br>…외 2개 | — | — | — | — |
 | CQ-08 | 미구현 (로드맵 — DOC-DSN-57 설계안, AI-46 의존) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58 | — | — | — | — |
 
 ## 3.18 Formula OS — 실전 배합 작업실
@@ -935,7 +935,7 @@
 | DA-12 | ✅ | 테스트 | DOC-DEV-09<br>DOC-RBK-10 | src/core/uitext-defaults.js<br>tools/check/check_uitext.js | tests/unit/gates/multi-exam-gates.test.js | — | — |
 | DA-13 | ✅ | E2E 테스트 | DOC-ADR-16<br>DOC-BIZ-06<br>DOC-DEV-08<br>DOC-DEV-09<br>…외 5개 | — | tests/e2e/exam-switch.spec.js | — | — |
 | DA-14 | ✅ | 테스트 | — | src/pwa/pwa-manifest.js<br>src/shell/app-shell.js | tests/unit/app/exam-context.test.js | — | — |
-| DA-15 | ✅ | 테스트 | DOC-DSN-36<br>DOC-DSN-37<br>DOC-DSN-38<br>DOC-DSN-42<br>…외 6개 | src/core/exam-context.js<br>tools/check/check_content_independence.js | tests/unit/app/exam-context.test.js<br>tests/unit/gates/da15-content-independence.test.js | — | — |
+| DA-15 | ✅ | 테스트 | DOC-DSN-36<br>DOC-DSN-37<br>DOC-DSN-38<br>DOC-DSN-42<br>…외 7개 | src/core/exam-context.js<br>tools/check/check_content_independence.js | tests/unit/app/exam-context.test.js<br>tests/unit/gates/da15-content-independence.test.js | — | — |
 | DA-16 | ✅ | E2E 테스트 | — | src/content/data-loader.js<br>src/content/unpack.js<br>tools/build/build_study_md_bundle.js<br>tools/lib/content_pack.js | tests/dom/common/unpack.dom.test.js<br>tests/e2e/content-pack.spec.js<br>tests/unit/content-pack.test.js<br>tests/unit/content/data-loader-fallback.test.js | — | — |
 | DA-17 | ✅ | 테스트 | — | tools/lib/watermark.js | tests/unit/content-pack.test.js | — | — |
 | DA-18 | ✅ | 테스트 | DOC-BIZ-06<br>DOC-BIZ-07<br>DOC-DSN-44 | html/exams/carework/facility-admin.html<br>html/exams/carework/facility-join.html<br>src/exams/carework/views/facility-admin.js<br>src/exams/carework/views/facility-join.js | tests/dom/exams/carework/care-views.test.js | — | — |
@@ -1078,6 +1078,19 @@
 | PAY-07 | 구현 (2026-10-23) | 테스트 | DOC-DSN-40<br>DOC-DSN-42<br>DOC-DSN-55<br>DOC-USR-18 | html/views/dashboard.html<br>index.html<br>src/pro/pro-expiry.js<br>src/pro/pro-redeem.js<br>…외 2개 | tests/dom/pro/pro-plan.dom.test.js<br>tests/dom/pro/pro-redeem.dom.test.js<br>tests/unit/app/pro-expiry.test.js | — | — |
 | PAY-08 | 구현 (2026-10-23) | 테스트 | DOC-DSN-42<br>DOC-DSN-55 | src/pro/pro-redeem.js | tests/dom/pro/pro-redeem.dom.test.js<br>tests/unit/app/pro-redeem.test.js | — | — |
 
+## 7.9 게이트 효율 개혁
+
+| ID | 상태 | 검증 수단 | 문서 | 소스 | 테스트 | 보고서 | 출처 |
+|----|------|-----------|------|------|--------|--------|------|
+| GT-01 | 보류 (예약 — DOC-DSN-63 §6, Phase 1) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-02 | 보류 (예약 — DOC-DSN-63 §5, Phase 1) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-03 | 보류 (예약 — DOC-DSN-63 §5, Phase 1) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-04 | 보류 (예약 — DOC-DSN-63 §5, Phase 2) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-05 | 보류 (예약 — DOC-DSN-63 §5, Phase 2) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-06 | 보류 (예약 — DOC-DSN-63 §5, Phase 2) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-07 | 보류 (예약 — DOC-DSN-63 §5, Phase 1) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-08 | 보류 (예약 — DOC-DSN-63 §5·§7, Phase 3 조건부) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+
 ---
 
 ## 부록 A — 문서 → 요구사양 역방향 매핑
@@ -1192,6 +1205,7 @@
 | DOC-DSN-60 | docs/dev/design/STORY_AUDIO_DESIGN.md | AI-29, AI-30, AO-01, AO-02, AO-03, AO-04, AO-05, AO-06, AV-08, AV-09, CQ-07, ROAD-P0, SO-01, SO-02, SO-03, SO-04, SO-05, SO-06, SO-07, SO-08, SO-09, SO-10 |
 | DOC-DSN-61 | docs/dev/design/WEBTOON_TEXTBOOK_DESIGN.md | AI-29, CQ-07, CS-13, DA-15, ID-05, SO-01, SO-06, ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, ST-07, TR-27, WT-01, WT-02, WT-03, WT-04, WT-05, WT-06, WT-07, WT-08, WT-09, WT-10 |
 | DOC-DSN-62 | docs/dev/design/FRONTEND_SCALING_REVIEW.md | DA-13, DA-15, S-05 |
+| DOC-DSN-63 | docs/dev/design/GATE_EFFICIENCY_REFORM.md | CQ-07, DA-15, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-08 |
 | DOC-IDX-01 | docs/README.md | — |
 | DOC-IDX-02 | docs/exams/cosmetic/README.md | — |
 | DOC-IDX-03 | docs/assets/README.md | — |
