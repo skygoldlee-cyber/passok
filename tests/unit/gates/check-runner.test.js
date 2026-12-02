@@ -1,10 +1,11 @@
 // tests/unit/check-runner.test.js — 통합 검증 실행기(run.js·steps.js) 레지스트리 무결성
-// @spec none (검증 인프라 테스트)
+// @spec GT-02,GT-03
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import stepsModule from '../../../tools/check/steps.js';
 
 const { resolveSteps, allSteps, findStep, CI_STEPS } = stepsModule;
@@ -68,7 +69,7 @@ test('프리셋 — all이 docs·content 단계를 인라인 확장', () => {
 test('프리셋 — ci 토큰이 ci.yml 검증 명령을 커버', () => {
   const tokens = new Set(CI_STEPS.map((s) => s.token));
   const ciText = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
-  const CI_ONLY = /(npm ci|npm audit|npm run sbom|npm run coverage|coverage_merge|npx playwright|npm run test:e2e|impact_tests|npm run build:data|npm run build:drills|build_doc_bundles|detect_code_changes)/;
+  const CI_ONLY = /(npm ci|npm audit|npm run sbom|npm run coverage|coverage_merge|npx playwright|npm run test:e2e|impact_tests|npm run build:data|npm run build:drills|build_doc_bundles|detect_code_changes|ci_p1_summary)/;
   for (const m of ciText.matchAll(/^\s+run:\s*(.+)$/gm)) {
     const line = m[1];
     if (CI_ONLY.test(line)) continue;
@@ -80,6 +81,39 @@ test('프리셋 — ci 토큰이 ci.yml 검증 명령을 커버', () => {
       assert.ok(tokens.has(base), `ci.yml "${line}"에 대응하는 ci 프리셋 단계 없음`);
     }
   }
+});
+
+
+
+test('GT-02: P0는 고가치 탐지기 16종으로 축소된다', () => {
+    const allowed = new Set([
+        'lint', 'types', 'imports', 'unit', 'dom', 'parser', 'diffcov', 'escape',
+        'mobilesafe', 'uistyle', 'secrets', 'storage', 'binary', 'vendor', 'perf', 'assets',
+    ]);
+    const canonical = (id) => id.replace(/^(?:ci|content|docs):/, '');
+    const p0 = new Set(allSteps().filter((s) => s.prio === 'p0').map((s) => canonical(s.id)));
+    assert.deepEqual([...p0].sort(), [...allowed].sort());
+});
+
+test('GT-02: ci_p1_summary는 continue-on-error P1/P2 실패만 경고 대상으로 집계', () => {
+    const require = createRequire(import.meta.url);
+    const { summarize, IDS } = require('../../../tools/check/ci_p1_summary.js');
+    assert.ok(IDS.includes('specrefs') && IDS.includes('docsync'));
+    assert.deepEqual(
+        summarize({ specrefs: { outcome: 'failure' }, lint: { outcome: 'failure' }, docsync: { outcome: 'success' } }),
+        ['specrefs'],
+    );
+    assert.deepEqual(summarize({}), []);
+});
+
+
+test('GT-03: docs:orphans는 docs·all 프리셋이 아니라 weekly 감사에 속한다', () => {
+    const ids = (preset) => new Set(resolveSteps(preset, {}).map((s) => s.id));
+    assert.equal(ids('docs').has('docs:orphans'), false);
+    assert.equal(ids('all').has('docs:orphans'), false);
+    assert.equal(ids('weekly').has('docs:orphans'), true);
+    assert.equal(ids('weekly').has('audit:specfresh'), true);
+    assert.equal(ids('weekly').has('audit:doclinks'), true);
 });
 
 test('복구 안내 — DERIVED_IDS·REMEDIES가 실제 단계 id를 가리킴', () => {

@@ -31,5 +31,8 @@ jobs:
       - name: check:all (저장소 전체 검증 — DOM 테스트 포함)
         run: npm run check:all
 
+      - name: 주간 저빈도 감사 (고아 자산·SPEC/문서 노후 후보)
+        run: npm run audit:weekly
+
       - name: law.go.kr 라이브 링크 검증 (외부 드리프트)
         run: npm run check:lawurls

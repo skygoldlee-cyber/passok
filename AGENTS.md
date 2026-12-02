@@ -62,6 +62,7 @@ npm.cmd run check:ci                  # CI 게이트 로컬 재현 (preset ci ·
 npm.cmd run check -- --preset <all|ci|content|docs|refs|freshness|audit> [--quick|--content-only|--build]  # 통합 실행기
 npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회 — 출력 [P0|P1|P2]는 우선순위 티어)
 npm.cmd run check:audit               # 감시·감사 묶음 (preset audit — P2 advisory, 실패해도 종료 0·차단 없음)
+npm.cmd run audit:weekly              # 주간 저빈도 감사 (GT-03 — 고아 자산·SPEC/문서 노후 후보, full-gate 월요일 실행)
 npm.cmd run check:onboard             # 시험 팩 온보딩·승격 진단 + 성숙도 티어 게이트 (exams.json tier: draft/pilot/active/retired — 미달 시 차단, retired=요건 면제 퇴역)
 npm.cmd run check:size                # 시험 팩 콘텐츠 크기 예산 게이트 (content_size_baseline.json budget_mb — 초과 시 차단, --update=신규 책정·스탬프)
 npm.cmd run audit:size                # 시험 팩별 콘텐츠 규모 리포트 — 추적 MB·예산 사용률·구성 (외부화·퇴역 판단 자료)
@@ -441,7 +442,7 @@ data/                   # 빌드 생성 번들
   exams/<id>/           # 추가 시험 데이터 루트 (동일 구조)
 tools/                  # 빌드·검증 스크립트
   build/                # 데이터 파이프라인 (manifest → registry + 해시 번들) + 생성기 (build_trace_matrix·scaffold_exam·drill-utils·trace·build_textbook_print 교재 인쇄 QR 산출)
-  check/                # 차단 게이트·검증 스크립트 (run.js 통합 실행기·steps.js 단계 레지스트리·push_gate.js pre-push 적응형 게이트·check_*·verify_shell_assets·coverage_merge·impact_tests — audit_* 감사는 audit/로 분리)
+  check/                # 차단 게이트·검증 스크립트 (run.js 통합 실행기·steps.js 단계 레지스트리·push_gate.js pre-push 적응형 게이트·autoderive.js pre-commit 파생물 자동 재생성·path_tags.js 경로 태그 공용 분류·check_*·verify_shell_assets·coverage_merge·impact_tests — audit_* 감사는 audit/로 분리)
   audit/                # 감사 도구 (audit_* — advisory 리포트·기준선 감사, audit:* 스크립트 진입점)
   config/               # 도구 설정 (domain-map.json 파일 계층 분류표·docs_paths_allowlist·citation_fingerprints·layer_registry z-index 대역 예외)
   state/                # 게이트 기준선·스탬프 (*_baseline.json·test_stats.json — 추적) + 로컬 산출물 (리포트·검수 큐·대시보드 — gitignore)
@@ -495,6 +496,7 @@ docs/                   # 문서 (인덱스: docs/README.md · 규약 정본: do
   2. **테스트 선행** — 버그 수정은 재현 테스트(실패하는 테스트)를 먼저 작성하고, 기능 변경은 기대 동작을 테스트로 고정한 뒤 구현한다.
   3. 그 다음 소스를 구현하고, 완료 시 문서↔코드 정합은 기존 게이트(`check:docs`, `check:docsync`, `build:trace`)가 검증한다.
 - 사후 문서화(check:docsync)는 최소 안전망일 뿐이며, 이 규칙의 선행 절차를 대체하지 않는다.
+- **게이트 추가 규칙 (GT-07, one-in-one-out)** — `tools/check/steps.js`에 신규 검증 단계를 등록할 때는 기존 단계 하나의 제거·통합을 같은 커밋에 동반한다. 게이트 수 자체가 인지·실행 비용이므로, 추가가 필요하면 먼저 통합 대상 또는 저가치 단계를 찾는다.
 - **기계적 강제**: `check:testfirst`가 실행 로직(`src/*.js`·`ref-pipeline/*.py`) 변경에 테스트(`tests/`·`ref-pipeline/tests/`) 변경 동반을 요구한다 — pre-commit(`--staged`)·pre-push/CI(`--ref origin/main`)·`check:ci` 3층에서 작동하므로 머신과 무관하게 강제된다. 브랜치에 커밋된 테스트 변경도 인정돼 "테스트→구현" 커밋 분할이 가능하다. 주석·공백 전용 diff는 로직 변경으로 보지 않아 트리거에서 자동 면제된다. 기존 테스트로 충분한 변경은 `[no-test]` 또는 `SKIP_TESTFIRST=1`로 면제 — 우회 사용은 `tools/state/gate_bypasses.jsonl`에 누적돼 `audit:gates` "게이트 우회 이력"이 빈도를 보고한다 (우회 잦음 = 게이트 정밀도 검토 신호).
 
 ## 구조 변경 시 문서 갱신 규칙

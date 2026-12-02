@@ -20,12 +20,13 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | 프리셋 | 단계 수 | 용도 |
 |---|---|---|
 | `content` | 35 | 콘텐츠 통합 검증 — 교재 교체 등 대규모 콘텐츠 변경 후 (--quick, --content-only, --build 옵션) |
-| `docs` | 21 | 문서 정합 묶음 — 경로 참조·문서 ID·트리·명령 정합 등 |
+| `docs` | 20 | 문서 정합 묶음 — 경로 참조·문서 ID·트리·명령 정합 등 |
 | `ci` | 32 | CI 게이트 로컬 재현 — ci.yml과 토큰 1:1 대응 |
-| `all` | 69 | 저장소 전체 검증 — lint·types·docs·콘텐츠·테스트 일괄 |
+| `all` | 68 | 저장소 전체 검증 — lint·types·docs·콘텐츠·테스트 일괄 |
 | `refs` | 6 | 참조자료 검증 묶음 — 레이아웃·귀속·신선도·인용 라인·병합 품질 |
 | `freshness` | 10 | 생성물 신선도 묶음 — 파생물 미재생성 감지 |
 | `audit` | 17 | 감시·감사 묶음 — P2 advisory (실패해도 종료 0·차단 없음) |
+| `weekly` | 3 |  |
 
 ## 2. 검증 단계 카탈로그 (steps.js 레지스트리)
 
@@ -53,8 +54,8 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `content:linklint` | P1 | 링크 | `node tools/check/check_link_lint.js` | 렌더 출력 링크 린트 — 원시 경로·좌표/파일명 라벨·QA 스탬프·미승인 외부 링크 노출 탐지 |
 | `content:parser` | P0 | 파서 | `node tools/check/check_parser_parity.js` | 빌드 파서 ↔ 런타임 파서 출력 등가성 |
 | `content:imports` | P0 | 임포트 | `node tools/check/check_imports.js` | src/ ES 모듈 import/export 교차 검증 |
-| `content:posind` | P0 | 규칙 | `node tools/check/check_position_independence.js` | 교재 좌표 비의존 — 위치 기반 식별자·저장 키 정적 탐지 (ID-05) |
-| `content:contentind` | P0 | 규칙 | `node tools/check/check_content_independence.js` | 로직 콘텐츠 독립 — 시험 id·과목 키 리터럴 하드코딩 정적 탐지 (DA-15) |
+| `content:posind` | P1 | 규칙 | `node tools/check/check_position_independence.js` | 교재 좌표 비의존 — 위치 기반 식별자·저장 키 정적 탐지 (ID-05) |
+| `content:contentind` | P1 | 규칙 | `node tools/check/check_content_independence.js` | 로직 콘텐츠 독립 — 시험 id·과목 키 리터럴 하드코딩 정적 탐지 (DA-15) |
 | `content:assets` | P0 | 자산 | `node tools/check/verify_shell_assets.js` | sw.js SHELL_ASSETS/DATA_ASSETS 파일 존재 |
 | `content:cards` | P2 | 카드 | `node tools/audit/audit_card_quality.js` | 카드 품질 감사 (짧은 설명·중복·참조 링크) |
 | `content:docbundles` | P1 | 문서번들 | `node tools/build/build_doc_bundles.js --check` | docs_md 번들 ↔ 원본 문서 신선도 (build_doc_bundles 필요 감지) |
@@ -64,11 +65,11 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `content:glossarysignal` | P2 | 용어집 | `node tools/check/check_glossary_signal.js` | 저신호 일반명사 기준선 — 자동 추출 단일어 키워드의 정의 카드 노출 감시 (BP-14) |
 | `content:docpaths` | P1 | 문서 | `node tools/check/check_docs_paths.js` | README·AGENTS·docs/*.md 경로 참조 존재 검증 (스테일 탐지) |
 | `content:manualsync` | P1 | 문서 | `node tools/check/check_manual_sync.js` | 사용자 매뉴얼 도움말 표 ↔ index.template.html 도움말 메뉴 구성 대조 (UI-문서 drift 탐지) |
-| `content:specrefs` | P0 | 추적 | `node tools/check/check_spec_refs.js` | SPEC ID ↔ 코드 @spec 태그 양방향 정합성 (스테일 참조 탐지) |
+| `content:specrefs` | P1 | 추적 | `node tools/check/check_spec_refs.js` | SPEC ID ↔ 코드 @spec 태그 양방향 정합성 (스테일 참조 탐지) |
 | `content:trace` | P1 | 추적 | `node tools/build/build_trace_matrix.js --check` | TRACE_MATRIX 입력 해시 신선도 (SPEC·@spec·문서 헤더 변경 시 재생성 강제) |
 | `content:unit` | P0 | 테스트 | `node --test tests/unit/**/*.test.js` | 유닛 테스트 (node --test) |
 | `content:dom` | P0 | 테스트 | `node node_modules/vitest/vitest.mjs run` | DOM 테스트 (vitest + jsdom) |
-| `content:build` | P0 | 빌드 | `npm.cmd run build:data` | build:data — data/ 번들 전체 재생성 (+인용 라인 동기화) |
+| `content:build` | P1 | 빌드 | `npm.cmd run build:data` | build:data — data/ 번들 전체 재생성 (+인용 라인 동기화) |
 | `docs:paths` | P1 | 문서 | `node tools/check/check_docs_paths.js` | README·AGENTS·docs/*.md 경로 참조 존재 검증 |
 | `docs:ids` | P1 | 문서 | `node tools/check/check_doc_ids.js` | 문서 ID 누락·중복·범위·판본 헤더 검증 |
 | `docs:registry` | P1 | 문서 | `node tools/check/check_doc_registry.js` | 문서 ID 레지스트리·인덱스 카운트 ↔ 실물 양방향 정합 |
@@ -82,13 +83,12 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `docs:notes` | P1 | 문서 | `node tools/check/check_release_notes.js` | 릴리스 노트 스키마·버전 해시·APP_VERSION 정합 |
 | `docs:teststats` | P1 | 문서 | `node tools/check/check_test_stats.js` | 문서 테스트 수치 ↔ test_stats.json 실측 정합 (스테일 수치 차단 — stats:stamp으로 갱신) |
 | `docs:enc` | P1 | 인코딩 | `node tools/check/check_replacement_char.js` | U+FFFD 치환 문자 잔존 — 저장 시 이모지 변조 유입 차단 (replacement_char_baseline.json 단조 감소) |
-| `docs:orphans` | P1 | 자산 | `node tools/check/check_orphan_assets.js` | 미참조 자산(고아 자산) 유입 차단 — orphan_assets_baseline.json 예외 명단 |
 | `docs:ciparity` | P1 | 문서 | `node tools/check/check_ci_parity.js` | ci.yml 워크플로 ↔ check:ci 프리셋 양방향 정합 |
 | `docs:runbooks` | P1 | 문서 | `node tools/check/check_runbook_links.js` | 런북 링크·앵커 정본 도달 검증 + WHEN_THINGS_BREAK 증상 행 커버리지 |
 | `docs:binary` | P0 | 자산 | `node tools/check/check_binary.js` | 대형·외부화 대상 바이너리 신규 유입 차단 (참조자료 PDF·500KB+ 바이너리 — DOC-RBK-12 정착 가드) |
 | `docs:webp` | P1 | 자산 | `node tools/check/check_webp_only.js` | 배포 이미지 webp 강제 — 서빙 이미지는 .webp만, png/jpg는 마스터(vercelignore)·예외만 |
 | `docs:navicons` | P1 | 문서 | `node tools/check/check_nav_icons.js` | 메뉴 아이콘 고유성 — 사이드바·모바일 탭·설정/도움말 영역 기능별 고유 아이콘 강제 |
-| `docs:toolslayout` | P0 | 분류 | `node tools/check/check_tools_layout.js` | tools/ 배치 규약 — 감사 도구 audit_*은 tools/audit/ 전용 |
+| `docs:toolslayout` | P1 | 분류 | `node tools/check/check_tools_layout.js` | tools/ 배치 규약 — 감사 도구 audit_*은 tools/audit/ 전용 |
 | `docs:cmdref` | P1 | 문서 | `node tools/build/build_command_reference.js --check` | COMMANDS.md 명령 카탈로그 신선도 (스크립트·단계 변경 시 build:commands 필요) |
 | `ci:hooks` | P2 | 로컬 | `npm.cmd run check:hooks` | Git 훅 설치 여부 (미설치 시 로컬 게이트 우회 경고) |
 | `ci:secrets` | P0 | 보안 | `npm.cmd run check:secrets` | 추적 파일 시크릿 패턴 스캔 |
@@ -98,20 +98,20 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `ci:imports` | P0 | 품질 | `npm.cmd run check:imports` | ES 모듈 import/export 교차 검증 |
 | `supabase` | P1 | 외부 | `npm.cmd run check:supabase` | Supabase 스키마 적용 상태 — schema.sql 선언 테이블의 프로덕션 존재 프로브 (미적용 시 차단, 네트워크 불가 시 경고+통과) |
 | `rls` | P1 | 보안 | `npm.cmd run check:rls` | RLS 익명 침투 검증 — anon 키로 select 유출·insert·스푸핑·RPC 차단 실측 (허용 시 차단, 네트워크 불가 시 경고+통과) |
-| `ci:posind` | P0 | 규칙 | `npm.cmd run check:posind` | 교재 좌표 비의존 — 위치 기반 식별자·저장 키 정적 탐지 (ID-05) |
-| `ci:contentind` | P0 | 규칙 | `npm.cmd run check:contentind` | 로직 콘텐츠 독립 — 시험 id·과목 키 리터럴 하드코딩 정적 탐지 (DA-15) |
+| `ci:posind` | P1 | 규칙 | `npm.cmd run check:posind` | 교재 좌표 비의존 — 위치 기반 식별자·저장 키 정적 탐지 (ID-05) |
+| `ci:contentind` | P1 | 규칙 | `npm.cmd run check:contentind` | 로직 콘텐츠 독립 — 시험 id·과목 키 리터럴 하드코딩 정적 탐지 (DA-15) |
 | `ci:docs` | P1 | 문서 | `npm.cmd run check:docs` | 문서 정합 묶음 (docs 프리셋 위임) |
-| `domainmap` | P0 | 분류 | `npm.cmd run check:domainmap` | 파일 계층 분류 강제 (domain-map.json) |
+| `domainmap` | P1 | 분류 | `npm.cmd run check:domainmap` | 파일 계층 분류 강제 (domain-map.json) |
 | `uitext` | P1 | 문서 | `npm.cmd run check:uitext` | UI 텍스트 커버리지 (data-uitext ↔ manifest.uiText) |
 | `ci:mobilesafe` | P0 | 규약 | `npm.cmd run check:mobilesafe` | 모바일 잘림 규약 (다이얼로그·버튼 행 줄바꿈) |
 | `ci:escape` | P0 | 규약 | `npm.cmd run check:escape` | HTML 이스케이프 싱크 규약 (innerHTML 미이스케이프 보간) |
 | `ci:uistyle` | P0 | 규약 | `npm.cmd run check:uistyle` | UI 스타일 규약 — 인라인 style·JS display 조작·인라인 핸들러·네이티브 다이얼로그 금지 |
 | `ci:contrast` | P1 | 규약 | `npm.cmd run check:contrast` | 테마 토큰 WCAG 대비 — 텍스트용 시맨틱 색 ↔ 배경 (AA 4.5·의미 전달 3.0) |
-| `ci:zlayer` | P0 | 규약 | `npm.cmd run check:zlayer` | z-index 계층 계약 — 앱 크롬 대역 보호·금지 대역 차단 (UX-SET-06) |
-| `ci:filenames` | P0 | 규약 | `npm.cmd run check:filenames` | 파일명 대소문자 규약 — 영역별 kebab/snake/SCREAMING 패턴, 신규 위반 차단 (CODE_CONVENTIONS §2.1) |
+| `ci:zlayer` | P1 | 규약 | `npm.cmd run check:zlayer` | z-index 계층 계약 — 앱 크롬 대역 보호·금지 대역 차단 (UX-SET-06) |
+| `ci:filenames` | P1 | 규약 | `npm.cmd run check:filenames` | 파일명 대소문자 규약 — 영역별 kebab/snake/SCREAMING 패턴, 신규 위반 차단 (CODE_CONVENTIONS §2.1) |
 | `ci:docsync` | P1 | 문서 | `node tools/check/check_doc_sync.js --ref origin/main` | 소스 변경 시 문서 갱신 강제 |
-| `ci:testfirst` | P0 | 테스트 | `node tools/check/check_test_first.js --ref origin/main` | 로직 변경 시 테스트 동반 강제 |
-| `ci:specrefs` | P0 | 추적 | `npm.cmd run check:specrefs` | SPEC↔@spec 스테일 참조 + 테스트 갭 기준선 |
+| `ci:testfirst` | P1 | 테스트 | `node tools/check/check_test_first.js --ref origin/main` | 로직 변경 시 테스트 동반 강제 |
+| `ci:specrefs` | P1 | 추적 | `npm.cmd run check:specrefs` | SPEC↔@spec 스테일 참조 + 테스트 갭 기준선 |
 | `ci:trace` | P1 | 추적 | `npm.cmd run check:trace` | TRACE_MATRIX 입력 해시 신선도 |
 | `ci:html` | P1 | 빌드 | `npm.cmd run check:html` | index.html 조립 신선도 (파셜 편집 시 build:html 필요) |
 | `ci:content` | P1 | 콘텐츠 | `node tools/check/check_content.js --content-only --quick` | 콘텐츠 추적 단계 전체 (content 프리셋 위임) |
@@ -140,6 +140,9 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `audit:size` | P2 | 감사 | `node tools/audit/audit_exam_size.js` | 시험 팩 콘텐츠 규모 리포트 — 팩별 추적 MB·예산 사용률·구성 (외부화·퇴역 판단 자료) |
 | `audit:scorecard` | P2 | 감사 | `node tools/audit/audit_content_scorecard.js` | 콘텐츠 검수 스코어카드 — 팩별 문항·해설·인용·정답누락·교재 본문량 + 보강 우선순위 (--exam=과목 상세) |
 | `audit:stale` | P2 | 감사 | `node tools/ai/ai_stale_scan.js` | 법령 개정 영향 — 미커밋 ref_md 변경 hunk 범위 인용 문항 재검증 대기 목록 (AI-12) |
+| `docs:orphans` | P1 | 자산 | `node tools/check/check_orphan_assets.js` | 미참조 자산(고아 자산) 점검 — orphan_assets_baseline.json 예외 명단 |
+| `audit:specfresh` | P2 | 감사 | `npm.cmd run audit:specfresh` | SPEC 활성 행 중 코드 미참조 후보 점검 |
+| `audit:doclinks` | P2 | 감사 | `npm.cmd run audit:doclinks` | docs/dev 미참조 문서 후보 점검 |
 
 ## 3. npm 스크립트 전체 (package.json)
 
@@ -371,7 +374,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 |---|---|---|
 | `npm run ratchet:coverage` | `node tools/check/coverage_merge.js --ratchet` | 유닛(node:test + c8)과 DOM(vitest) 커버리지 병합 |
 
-### `audit:*` — 11개
+### `audit:*` — 12개
 
 | 스크립트 | 실행 내용 | 설명 |
 |---|---|---|
@@ -382,8 +385,9 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `npm run audit:tools` | `node tools/audit/audit_tool_usage.js` | tools/ 도달성·단계 생존 감사 (advisory 전용, 종료 0) |
 | `npm run audit:gates` | `node tools/audit/audit_gate_utility.js` | P2(감시·감사) 단계 효용 감사 (advisory 전용, 종료 0) |
 | `npm run audit:syllabus` | `node tools/audit/audit_syllabus_alignment.js` | 출제기준 정합 감사 — 교재 과목·챕터 ↔ 출제기준 문서 대조 (문서부재·미반영 리포트) |
-| `npm run audit:specfresh` | `node tools/audit/audit_spec_fresh.js` | SPEC 활성(✅) 행 중 코드 @spec 참조 0건 나열 (노후 요구사항 후보) |
-| `npm run audit:doclinks` | `node tools/audit/audit_doc_links.js` | docs/dev/ 문서 중 어디서도 미참조 파일 나열 (노후 문서 후보) |
+| `npm run audit:weekly` | `node tools/check/run.js --preset weekly` | 통합 검증 실행기 (모든 check 프리셋의 단일 진입점) |
+| `npm run audit:specfresh` | `node tools/audit/audit_spec_fresh.js` | SPEC 활성 행 중 코드 미참조 후보 점검 |
+| `npm run audit:doclinks` | `node tools/audit/audit_doc_links.js` | docs/dev 미참조 문서 후보 점검 |
 | `npm run audit:size` | `node tools/audit/audit_exam_size.js` | 시험 팩 콘텐츠 규모 리포트 (advisory) |
 | `npm run audit:scorecard` | `node tools/audit/audit_content_scorecard.js` | 콘텐츠 검수 스코어카드 (advisory) |
 

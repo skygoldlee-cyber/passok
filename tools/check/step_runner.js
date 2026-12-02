@@ -10,7 +10,7 @@
  *     onResult: (r) => console.log(r.ok ? '✅' : '❌', r.step.desc) });
  *
  * 반환: 선언 순서대로의 결과 배열 [{step, ok, status, output, ms}].
- * failFast 시 미실행 단계는 결과에서 빠진다.
+ * failFast 시 미실행 단계는 결과에서 빠진다. failFast:"p0"이면 P1 실패는 경고로 누적하고 P0 실패에서만 중단한다.
  *
  * // @spec none (검증 실행기)
  */
@@ -62,22 +62,31 @@ function runOne(step, cwd) {
     });
 }
 
+function blocksFast(step, failFast) {
+    if (failFast === true) return true;
+    return failFast === 'p0' && (step.prio || 'p1') === 'p0';
+}
+
 async function runBatch(batch, jobs, cwd, failFast, onResult, results) {
     let next = 0;
     let failed = false;
+    let blocking = false;
     async function worker() {
         while (next < batch.length) {
-            if (failed && failFast) return;
+            if (blocking) return;
             const { step, idx } = batch[next++];
             const r = await runOne(step, cwd);
             results[idx] = r;
-            if (!r.ok) failed = true;
+            if (!r.ok) {
+                failed = true;
+                if (blocksFast(step, failFast)) blocking = true;
+            }
             if (onResult) onResult(r);
         }
     }
     const n = Math.max(1, Math.min(jobs, batch.length));
     await Promise.all(Array.from({ length: n }, worker));
-    return failed;
+    return { failed, blocking };
 }
 
 /**
@@ -86,14 +95,14 @@ async function runBatch(batch, jobs, cwd, failFast, onResult, results) {
  */
 async function runSteps(steps, { jobs = 3, failFast = false, cwd = process.cwd(), onResult } = {}) {
     const results = new Array(steps.length);
-    let failed = false;
+    let blocking = false;
     let i = 0;
     while (i < steps.length) {
-        if (failed && failFast) break;
+        if (blocking) break;
         if (steps[i].serial) {
             const r = await runOne(steps[i], cwd);
             results[i] = r;
-            if (!r.ok) failed = true;
+            if (!r.ok && blocksFast(steps[i], failFast)) blocking = true;
             if (onResult) onResult(r);
             i++;
             continue;
@@ -103,7 +112,7 @@ async function runSteps(steps, { jobs = 3, failFast = false, cwd = process.cwd()
             batch.push({ step: steps[i], idx: i });
             i++;
         }
-        if (await runBatch(batch, jobs, cwd, failFast, onResult, results)) failed = true;
+        if ((await runBatch(batch, jobs, cwd, failFast, onResult, results)).blocking) blocking = true;
     }
     return results.filter(Boolean);
 }

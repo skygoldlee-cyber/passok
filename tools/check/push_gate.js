@@ -54,21 +54,7 @@ function classifyFile(f) {
 
 // ── 파일 태그 — 어떤 검증이 필요한지를 경로 유형으로 판정한다 ──
 // 어떤 규칙에도 안 맞는 파일은 'unknown' → 전 단계 실행 (보수적 폴백)
-const TAG_RULES = [
-  ['content', /^(content|data)\//],
-  ['html',    /^(html\/|index\.template\.html$)/],
-  ['docs',    /(^docs\/)|\.md$/i],
-  ['src',     /^(src\/|sw\.js|serve\.js)/],
-  ['tools',   /^tools\//],
-  ['tests',   /^tests\//],
-  ['ci',      /^\.github\/workflows\//],
-  ['config',  /(^|\/)(package\.json|eslint\.config\.[^.]+|jsconfig\.json|tsconfig\.json|vercel\.json|feature-plan\.json|manifest\.webmanifest)$|^\.githooks\//],
-];
-
-function fileTags(f) {
-  const tags = TAG_RULES.filter(([, re]) => re.test(f)).map(([t]) => t);
-  return tags.length ? tags : ['unknown'];
-}
+const { fileTags } = require('./path_tags.js');
 
 // ── 단계별 필요 태그 — 이 태그의 파일이 1개라도 바뀌면 그 단계를 실행한다 ──
 // STEP_NEEDS에 없는 단계(impact)는 항상 실행 (자체가 변경 분석이라 경량)
@@ -114,7 +100,7 @@ function planSteps(files) {
 function npmGate(id, query, desc) {
   const s = findStep(query);
   if (!s) throw new Error(`단계 레지스트리에 없음: ${query}`);
-  return { id, bin: s.bin, args: s.args, shell: s.shell, desc };
+  return { id, bin: s.bin, args: s.args, shell: s.shell, desc, prio: s.prio || 'p1' };
 }
 const nodeGate = (id, script, desc) =>
   ({ id, bin: 'node', args: [script, '--ref', REF], shell: false, desc });
@@ -126,7 +112,7 @@ const STEP_DEFS = () => ({
   docs:     { id: 'docs', bin: 'node', args: ['tools/check/run.js', '--preset', 'docs', '--ref', REF], shell: false, desc: '문서 정합 (diff 스코프 단계는 변경 파일 대상)' },
   html:     npmGate('html', 'html', 'index.html 조립 신선도'),
   lint:     npmGate('lint', 'lint', 'ESLint'),
-  posind:   { id: 'posind', bin: 'node', args: ['tools/check/check_position_independence.js', '--ref', REF], shell: false, inProcess: 'tools/check/check_position_independence.js', desc: '교재 좌표 비의존 (ID-05)' },
+  posind:   { id: 'posind', bin: 'node', args: ['tools/check/check_position_independence.js', '--ref', REF], shell: false, inProcess: 'tools/check/check_position_independence.js', desc: '교재 좌표 비의존 (ID-05)', prio: 'p1' },
   impact:   { id: 'impact', bin: 'node', args: ['tools/check/impact_tests.js', '--ref', REF, '--run'], shell: false, desc: '영향 테스트 (@spec 역산)' },
   docsync:  nodeGate('docsync', 'tools/check/check_doc_sync.js', '문서 동기화'),
   testfirst: nodeGate('testfirst', 'tools/check/check_test_first.js', '테스트 선행'),
@@ -232,20 +218,26 @@ function main() {
 
   const secs = (ms) => (ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${ms}ms`);
   let blocked = null;
+  const warnings = [];
   const passedIds = [...skipped];
   runSteps(steps, {
     jobs: 4,
     cwd: ROOT,
-    failFast: true,
+    failFast: 'p0',
     onResult: (r) => {
       const s = r.step;
       if (r.ok) {
         passedIds.push(s.id);
         console.log(`\n▶ ${s.desc}  ✅ 통과 (${secs(r.ms)})`);
       } else {
-        blocked = s;
         const tail = (r.output || '').trim().split('\n').slice(-15).join('\n');
-        console.log(`\n▶ ${s.desc}  ❌ 실패 (exit ${r.status}, ${secs(r.ms)})\n${tail}`);
+        if ((s.prio || 'p1') === 'p0') {
+          blocked = s;
+          console.log(`\n▶ ${s.desc}  ❌ P0 차단 실패 (exit ${r.status}, ${secs(r.ms)})\n${tail}`);
+        } else {
+          warnings.push(s);
+          console.log(`\n▶ ${s.desc}  ⚠ P1 경고 — 실행 계속 (exit ${r.status}, ${secs(r.ms)})\n${tail}`);
+        }
       }
     },
   }).then(() => {
@@ -254,6 +246,7 @@ function main() {
       process.exit(1);
     }
     saveCache(sig, passedIds);
+    if (warnings.length) console.log(`\n⚠ P1 경고 ${warnings.length}건 누적: ${warnings.map((s) => s.id).join(', ')} — 푸시는 계속, 정정 권장`);
     console.log(`\n✓ pre-push 통과 (tier:${plan.tier})`);
   }).catch((err) => { console.error(err); process.exit(2); });
 }

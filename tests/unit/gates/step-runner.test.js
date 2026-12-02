@@ -99,6 +99,31 @@ test('failFast — 첫 실패 이후 단계는 실행되지 않는다', async ()
   assert.ok(!fs.existsSync(marker), '실패 이후 단계는 실행되지 않아야 함');
 });
 
+
+
+test('failFast:p0 — P1 실패는 누적하고 P0 실패에서만 중단', async () => {
+  const p1 = { ...sleepStep(5, { fail: true, tag: 'p1-fail' }), prio: 'p1' };
+  const p0 = { ...sleepStep(5, { fail: true, tag: 'p0-fail' }), prio: 'p0' };
+  const after = sleepStep(5, { tag: 'after' });
+  const ran = [];
+  const results = await runSteps([p1, after, p0], {
+    jobs: 1,
+    failFast: 'p0',
+    onResult: (r) => ran.push(r.step.desc),
+  });
+  assert.deepEqual(ran, ['p1-fail', 'after', 'p0-fail']);
+  assert.equal(results.length, 3);
+
+  const ran2 = [];
+  const results2 = await runSteps([p0, after], {
+    jobs: 1,
+    failFast: 'p0',
+    onResult: (r) => ran2.push(r.step.desc),
+  });
+  assert.deepEqual(ran2, ['p0-fail']);
+  assert.equal(results2.length, 1);
+});
+
 test('inProcess — run() 계약 모듈은 spawn 없이 직접 실행', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'step-runner-ip-'));
   const modPath = path.join(dir, 'fake_checker.js');

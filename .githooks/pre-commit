@@ -7,9 +7,11 @@
 #   3. check:html  — html/views 파셜 편집 후 build:html 누락 차단
 #   4. check:secrets — 추적 파일의 시크릿 패턴(개인키·service_role·토큰) 커밋 차단
 #   5. check:enc     — U+FFFD 치환 문자 유입 차단 (저장 시 이모지 변조 사고 방지)
-#   6. check:orphans — 미참조 자산(고아 자산) 유입 차단
+#   6. autoderive — html·콘텐츠·SPEC 변경의 파생물 자동 재생성·동승 (GT-01)
 #   7. check:filenames — 파일명 대소문자 규약 신규 위반 차단 (CI 전용 검사를 로컬 선행)
 #   8. check:testfirst — 로직(src/·ref-pipeline/) 스테이징 시 테스트 동반 (Docs-First)
+#
+# check:orphans는 주간 배치로 이동 — 커밋당 ~50초 고정비 제거 (GT-03)
 #
 # 우회: git commit --no-verify  또는  SKIP_PRECOMMIT=1 git commit
 
@@ -19,9 +21,16 @@ fi
 
 if command -v npm.cmd >/dev/null 2>&1; then NPM="npm.cmd"; else NPM="npm"; fi
 
+echo "▶ pre-commit 파생물 자동 재생성 (GT-01)"
+node tools/check/autoderive.js --staged || {
+    echo "✗ 커밋 차단: 파생물 자동 재생성 실패"
+    echo "  우회: SKIP_AUTODERIVE=1 git commit"
+    exit 1
+}
+
 echo "▶ pre-commit 오류 게이트 (check:types + lint)"
 
-for check in check:types lint check:html check:secrets check:enc check:orphans check:filenames; do
+for check in check:types lint check:html check:secrets check:enc check:filenames; do
     echo "  - npm run $check"
     $NPM run "$check" --silent || {
         echo "✗ 커밋 차단: $check 실패 — IDE에 표시되는 오류를 먼저 해소하세요"
@@ -49,16 +58,7 @@ node tools/check/check_test_first.js --staged || {
     exit 1
 }
 
-# TRACE_MATRIX 신선도 — 상이면 차단 대신 자동 재생성+스테이징으로 복구
-# (배포 루프에서 가장 빈번하던 원격 실패 원인을 로컬 자동 복구로 전환, DSN-90)
-if ! node tools/build/build_trace_matrix.js --check >/dev/null 2>&1; then
-    echo "  - TRACE_MATRIX 자동 재생성"
-    node tools/build/build_trace_matrix.js >/dev/null 2>&1 || {
-        echo "✗ 커밋 차단: TRACE_MATRIX 재생성 실패"
-        exit 1
-    }
-    git add docs/dev/TRACE_MATRIX.md
-fi
+# TRACE_MATRIX를 포함한 생성물 재생성은 autoderive가 입력 변경 기준으로 수행한다 (GT-01).
 
 # specrefs — @spec 태그 파싱·스테일 참조를 푸시 전 로컬에서 차단 (~1초)
 echo "  - node tools/check/check_spec_refs.js"

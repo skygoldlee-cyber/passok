@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: `GT-01~08`(신규 제안 — 본 문서 §5) · `CQ-07`(AI 산출물 게이트) · `DA-15`(시험 리터럴 하드코딩 금지 — contentind 게이트의 정본)
 > **관련 문서**: DOC-REF-14 (GATE_MAP — 게이트 4층 구조 정본) · DOC-DSN-62 (프론트엔드 확장성 — 메타작업 비중 지적의 맥락)
-> **작성**: 2026-12-01 · **성격**: 실측 감사 기반 개혁 설계안 — 승인 후 §7 순서로 구현
+> **작성**: 2026-12-01 · **상태**: Phase 1 구현 반영(2026-12-02 — GT-01·02·03·07) · **성격**: 실측 감사 기반 개혁 설계안
 > **결론**: **게이트 190단계의 비용은 "버그 검출"이 아니라 "신선도 복구 연쇄"에 집중 — pre-commit 자동 재생성으로 신선도형 게이트의 실패 자체를 구조적으로 소멸시키고, P0는 46→15로 압축, 우회율 19%의 docsync·testfirst는 재설계**
 
 ## 1. 배경·질의 경위
@@ -89,7 +89,7 @@
 
 | ID | 요구사항 | Phase |
 |----|---------|-------|
-| GT-01 | **파생물 자동 재생성 훅** — pre-commit이 스테이징된 파일 경로로 파생물 의존을 해석해(`push_gate.js`의 경로 태그 재사용) 필요한 build 단계만 실행하고 산출물을 같은 커밋에 자동 스테이징. 대상: html 파셜→build:html, 교재/문제은행→build:data, SPEC·@spec·문서 헤더→build:trace, exams.json·landing 템플릿→build:landing. 재생성 실패 시 커밋 차단(현행과 동일 결과), 성공 시 신선도 게이트 입력이 항상 정합 | Phase 1 |
+| GT-01 | **파생물 자동 재생성 훅** — pre-commit이 스테이징된 파일 경로로 파생물 의존을 해석해(`push_gate.js`의 경로 태그 재사용) 필요한 build 단계만 실행하고, git 추적 중인 산출물은 같은 커밋에 자동 스테이징하며 gitignore 산출물(index.html·landing.html·data/ 등)은 로컬 신선도를 갱신. 대상: html 파셜→build:html, 교재/문제은행→build:data, SPEC·@spec·문서 헤더→build:trace, exams.json·landing 템플릿→build:landing. 재생성 실패 시 커밋 차단(현행과 동일 결과), 성공 시 신선도 게이트 입력이 항상 정합 | Phase 1 |
 | GT-02 | **P0 압축 재분류** — steps.js의 P0를 15개로 압축: lint·types·imports·unit·dom·parser·diffcov·escape·mobilesafe·uistyle·secrets·storage·binary·vendor·perf·assets(16개 — 세부 조정 허용). 강등: posind·contentind·zlayer·filenames·domainmap·toolslayout·specrefs·testfirst·docsync·ci:html 등. CI의 `failFast` 차단은 P0만, P1 실패는 경고 누적 표시 | Phase 1 |
 | GT-03 | **docs:orphans 주간화** — check:all·pre-commit에서 제외, `audit:weekly` 스크립트(신규 신설 — audit:doclinks·specfresh 등 저빈도 감사와 동반)로 이동. 50초 실행 비용은 유지하되 빈도를 1/300으로 | Phase 1 |
 | GT-04 | **testfirst·docsync 재설계** — ①대상 범위 축소: docsync는 src/ 의미 변경(주석·공백·테스트 전용 diff는 이미 면제) 중 뷰·라우팅·저장소 계약 변경에만 발화하도록 파일 패턴 정밀화 ②우회 통계 공개: gate_bypasses.jsonl을 주간 리포트로 집계해 `[no-docs]`·`[no-test]` 상위 커밋 유형 노출 — 우회가 구조적(게이트 과민)인지 습관적(회피)인지 데이터로 판정 후 차단 등급 재결정 | Phase 2 |
@@ -112,7 +112,8 @@
             SPEC.md·@spec 태그 파일·문서 헤더               → build:trace
             (매핑 없으면 no-op — 순수 src/ 변경 등)
          ③ 필요 단계만 순차 실행 (build:data는 자체 체인 내장)
-         ④ 산출물 git add → 커밋에 동승
+         ④ git 추적 중인 산출물은 git add → 커밋에 동승
+            (index.html·landing.html·data/ 등 gitignore 산출물은 로컬만 갱신)
          ⑤ 빌드 실패 시 커밋 차단 + 오류 출력 (현행 게이트와 동일 효과)
 ```
 
@@ -136,7 +137,7 @@
 
 | Phase | 항목 | 검증 |
 |---|---|---|
-| 1 | GT-01 훅 자동 재생성 · GT-02 P0 재분류 · GT-03 orphans 주간화 · GT-07 규칙 명문화 | ①훅 설치 상태에서 html 파셜 편집→커밋 시 index.html 동승 확인 ②경로 매핑 없는 커밋에서 no-op 확인 ③GATE_MAP 4층 구조표 갱신 ④`check:ci` 통과 |
+| 1 | GT-01 훅 자동 재생성 · GT-02 P0 재분류 · GT-03 orphans 주간화 · GT-07 규칙 명문화 | ①훅 설치 상태에서 html 파셜 편집→커밋 경로의 build:html 실행과 로컬 index.html 갱신 확인(파일 자체는 gitignore라 커밋 미동승) ②경로 매핑 없는 커밋에서 no-op 확인 ③GATE_MAP 4층 구조표 갱신 ④`check:ci` 통과 |
 | 2 | GT-04 우회 게이트 재설계 · GT-05 gateutil 확장 · GT-06 docs:misc 통합 | ①gateutil 리포트에 P0/P1 검출/복구 분류 출력 ②docs:misc 실패 시 내부 체커명 보고 확인 |
 | 3 | GT-08 TRACE 정책 재평가 (조건부) | GT-01의 30일 운영 데이터 — 재생성 커밋 소멸·우회율로 판정 |
 

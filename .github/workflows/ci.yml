@@ -108,24 +108,36 @@ jobs:
         run: npm run check:imports
 
       - name: Supabase schema applied probe (선언 테이블 프로덕션 존재)
+        id: supabase
+        continue-on-error: true
         run: npm run check:supabase
 
       - name: RLS anonymous penetration probe (익명 유출·쓰기·스푸핑·RPC 차단)
+        id: rls
+        continue-on-error: true
         run: npm run check:rls
 
       - name: Position-independence gate (교재 좌표 비의존 식별자·저장 키)
+        id: posind
+        continue-on-error: true
         run: npm run check:posind
 
       - name: Content-independence gate (시험/교재 식별자 하드코딩 차단, DA-15)
+        id: contentind
+        continue-on-error: true
         run: npm run check:contentind
 
       - name: Docs path + document ID check
         run: npm run check:docs -- --ref origin/main --jobs 4
 
       - name: Domain map (파일 계층 분류)
+        id: domainmap
+        continue-on-error: true
         run: npm run check:domainmap
 
       - name: UI text coverage
+        id: uitext
+        continue-on-error: true
         run: npm run check:uitext
 
       - name: Mobile safety convention (다이얼로그·버튼 행 규약)
@@ -138,30 +150,46 @@ jobs:
         run: npm run check:uistyle
 
       - name: Theme contrast audit (텍스트 토큰 WCAG 대비)
+        id: contrast
+        continue-on-error: true
         run: npm run check:contrast
 
       - name: z-index layer contract (앱 크롬 대역 보호, UX-SET-06)
+        id: zlayer
+        continue-on-error: true
         run: npm run check:zlayer
 
       - name: Filename case convention (CODE_CONVENTIONS §2.1)
+        id: filenames
+        continue-on-error: true
         run: npm run check:filenames
 
       # dependabot PR은 package(-lock).json 변경만 발생시켜 이 게이트가 항상 실패한다 —
       # 봇은 문서 갱신·[no-docs] 마크가 불가하므로 PR 작성자 기준으로 면제한다.
       - name: Doc sync gate (소스 변경 시 문서 갱신 강제)
+        id: docsync
+        continue-on-error: true
         if: github.event.pull_request.user.login != 'dependabot[bot]'
         run: node tools/check/check_doc_sync.js --ref origin/main
 
       - name: Test-first gate (로직 변경 시 테스트 동반 강제)
+        id: testfirst
+        continue-on-error: true
         run: node tools/check/check_test_first.js --ref origin/main
 
       - name: SPEC refs + test gap check
+        id: specrefs
+        continue-on-error: true
         run: npm run check:specrefs
 
       - name: TRACE MATRIX freshness
+        id: trace
+        continue-on-error: true
         run: npm run check:trace
 
       - name: index.html 조립 신선도
+        id: htmlfresh
+        continue-on-error: true
         run: npm run check:html
 
       - name: Content traceability (교재/문제은행 변경 게이트)
@@ -204,11 +232,21 @@ jobs:
         run: npm run check:perf
 
       - name: Study quality audit (기준선 회귀)
+        id: studyq
+        continue-on-error: true
         run: node tools/audit/audit_study_quality.js --check
 
       - name: PR impact report
+        id: impact
+        continue-on-error: true
         if: github.event_name == 'pull_request'
         run: node tools/check/impact_tests.js --ref origin/main
+
+      - name: P1/P2 warning summary (GT-02)
+        if: always()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node tools/check/ci_p1_summary.js
 
   # E2E는 test 잡과 병렬로 돌린다 — serve.js가 무상태 정적 서빙이라 프로젝트별
   # 분리에 안전. 레그당 ~110 시나리오 + workers:2 (playwright.config.js).
