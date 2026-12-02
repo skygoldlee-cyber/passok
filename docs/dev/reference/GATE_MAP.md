@@ -47,7 +47,7 @@
 | `docs` | `npm run check:docs` | 문서 정합 묶음 (경로·ID·명령·플랜·저장소·수치·인코딩 + 저신호 6종 통합 `docs:misc`) — 고아 자산은 weekly로 이동 | docs/ 편집 후 |
 | `refs` | `npm run check:refs` | 참조자료 4계층 + 득표 귀속 | ref_md·PDF 변경 후 |
 | `freshness` | `npm run check:fresh` | 생성물 신선도 묶음 (html·trace·data·drill·emb·docs_md) | 빌드 산출물 의심 시 |
-| `weekly` | `npm run audit:weekly` | 주간 저빈도 감사 — 고아 자산·SPEC/문서 노후 후보·게이트 효용/우회 리포트 (GT-03~05) | full-gate 월요일 자동·수동 점검 |
+| `weekly` | `npm run audit:weekly` | 주간 저빈도 감사 — 고아 자산·SPEC/문서 노후 후보·게이트 효용/우회·TRACE 정책 관측 리포트 (GT-03~05·GT-08) | full-gate 월요일 자동·수동 점검 |
 
 **단일 단계**: `npm run check -- --step <id>` — `--list`로 id 조회. `--ref <ref>`는 diff 스코프 단계를 변경 파일 대상으로 축소. `--jobs N` 병렬도 조정.
 

@@ -136,7 +136,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `audit:onboard` | P2 | 감사 | `node tools/check/check_exam_onboard.js` | 시험 팩 온보딩·승격 진단 (comingSoon↔콘텐츠 정합·필수 선언·선택 자산) |
 | `audit:ce06` | P2 | 감사 | `node tools/audit/audit_ce06.js` | CE-06 가독성·정보 밀도 감사 — 문장·문단·표·목록·도식 규약 위반 지표 (원문 인용 섹션 면제, 비차단) |
 | `audit:tools` | P2 | 감사 | `node tools/audit/audit_tool_usage.js` | tools/ 도달성·죽은 단계 감사 — 진입점→import 그래프 도달 불가 파일·프리셋 미소속 단계 |
-| `audit:gateutil` | P2 | 감사 | `node tools/audit/audit_gate_utility.js` | 전 단계 효용 감사 — 실행 텔레메트리·기준선·실패 유형(검출/신선도 복구)·우회 통계 (GT-05) |
+| `audit:gateutil` | P2 | 감사 | `node tools/audit/audit_gate_utility.js` | 전 단계 효용 감사 — 실행 텔레메트리·기준선·실패 유형(검출/신선도 복구)·우회 통계·TRACE 정책 관측 (GT-05/GT-08) |
 | `audit:size` | P2 | 감사 | `node tools/audit/audit_exam_size.js` | 시험 팩 콘텐츠 규모 리포트 — 팩별 추적 MB·예산 사용률·구성 (외부화·퇴역 판단 자료) |
 | `audit:scorecard` | P2 | 감사 | `node tools/audit/audit_content_scorecard.js` | 콘텐츠 검수 스코어카드 — 팩별 문항·해설·인용·정답누락·교재 본문량 + 보강 우선순위 (--exam=과목 상세) |
 | `audit:stale` | P2 | 감사 | `node tools/ai/ai_stale_scan.js` | 법령 개정 영향 — 미커밋 ref_md 변경 hunk 범위 인용 문항 재검증 대기 목록 (AI-12) |

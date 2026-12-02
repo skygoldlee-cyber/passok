@@ -24,7 +24,7 @@
  * 사용: node tools/audit/audit_gate_utility.js [--days N] [--until ISO] [--json]   (npm run audit:gates)
  */
 
-// @spec GT-05 — 전 단계 게이트 효용·실패 유형 분류 감사
+// @spec GT-05, GT-08 — 전 단계 게이트 효용·실패 유형 분류 및 TRACE 정책 관측 감사
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -45,6 +45,11 @@ const UNTIL = (() => {
 })();
 
 const STATE_REF_RE = /tools\/state\/([\w.-]+\.(?:json|jsonl|md))/g;
+// GT-01 autoderive가 처음 커밋된 시각 (4bfee9ebed, 2026-12-02T11:11:34+09:00).
+// GT-08은 이 시점 이후 30일의 운영 지표로 TRACE_MATRIX 추적 정책을 재평가한다.
+const GT01_ROLLOUT_TS = Date.parse('2026-12-02T02:11:34Z');
+const TRACE_FILE = 'docs/dev/TRACE_MATRIX.md';
+const TRACE_STEP_IDS = new Set(['ci:trace', 'content:trace', 'trace']);
 
 /** 레지스트리 미등록 시절의 단계 id를 canonical 쿼리로 환산 — 순수 함수. */
 function canonicalRunId(r) {
@@ -195,6 +200,62 @@ function classifyFailureOutcomes({ runLines, commits = [], now = Date.now(), day
     return out;
 }
 
+/** GT-08 TRACE_MATRIX 추적 정책 재평가 입력 — GT-01 rollout 이후 운영 지표만 집계한다.
+ *  재생성 전용 커밋(traceOnly)은 TRACE_MATRIX만 바꾼 커밋, 동승(traceCo)은 원천 변경과
+ *  같은 커밋에 들어간 경우다. 30일이 지나기 전에는 판정이 아니라 관측값 축적만 한다. */
+function collectTracePolicyStats({ commits = [], runLines = [], bypassLines = [], rolloutTs = null, now = Date.now(), requiredDays = 30 }) {
+    const days = Number.isFinite(requiredDays) && requiredDays > 0 ? requiredDays : 30;
+    if (!Number.isFinite(rolloutTs)) {
+        return {
+            observed: false, decisionReady: false, rolloutTs: null, dueTs: null, elapsedDays: 0,
+            requiredDays: days, commits: 0, traceCommits: 0, traceCoCommits: 0, traceOnlyCommits: 0,
+            traceOnlyRate: 0, traceStepRuns: 0, traceStepFails: 0, autoderiveBypasses: 0,
+        };
+    }
+    const dueTs = rolloutTs + days * 86400e3;
+    const inOperatingWindow = (ts) => Number.isFinite(ts) && ts > rolloutTs && ts <= now;
+    const post = commits.filter((c) => inOperatingWindow(c.ts));
+    const traceCommits = post.filter((c) => (c.files || []).includes(TRACE_FILE));
+    const traceOnly = traceCommits.filter((c) => c.files.length > 0 && c.files.every((f) => f === TRACE_FILE));
+
+    let traceStepRuns = 0, traceStepFails = 0;
+    for (const line of runLines) {
+        if (!String(line).trim()) continue;
+        let r;
+        try { r = JSON.parse(line); } catch { continue; }
+        const ts = new Date(r.ts).getTime();
+        if (!inOperatingWindow(ts) || !TRACE_STEP_IDS.has(canonicalRunId(r))) continue;
+        traceStepRuns++;
+        if (!r.ok) traceStepFails++;
+    }
+
+    let autoderiveBypasses = 0;
+    for (const line of bypassLines) {
+        if (!String(line).trim()) continue;
+        let r;
+        try { r = JSON.parse(line); } catch { continue; }
+        const ts = new Date(r.ts).getTime();
+        if (r.gate === 'autoderive' && inOperatingWindow(ts)) autoderiveBypasses++;
+    }
+
+    return {
+        observed: true,
+        decisionReady: now >= dueTs,
+        rolloutTs,
+        dueTs,
+        elapsedDays: Math.max(0, (now - rolloutTs) / 86400e3),
+        requiredDays: days,
+        commits: post.length,
+        traceCommits: traceCommits.length,
+        traceCoCommits: traceCommits.length - traceOnly.length,
+        traceOnlyCommits: traceOnly.length,
+        traceOnlyRate: post.length ? traceOnly.length / post.length : 0,
+        traceStepRuns,
+        traceStepFails,
+        autoderiveBypasses,
+    };
+}
+
 function fmtDate(ts) {
     return ts ? new Date(ts).toISOString().slice(0, 10) : '—';
 }
@@ -256,6 +317,21 @@ function cliMain() {
     const bypassLines = fs.existsSync(BYPASS_LOG) ? fs.readFileSync(BYPASS_LOG, 'utf8').split('\n') : [];
     const bypass = collectBypassStats({ lines: bypassLines, now, days: DAYS, subjectBySha });
 
+    // GT-08은 30일 판정이므로 사용자가 --days를 짧게 줘도 rollout까지 별도 소급한다.
+    // 실패 유형 분류용 commits는 기존 윈도우 의미를 유지하고, 정책 관측만 별도 커밋 목록을 사용한다.
+    let policyCommits = commits;
+    if (cutoff > GT01_ROLLOUT_TS) {
+        try {
+            const rawPolicy = execFileSync('git', ['log', `--since=${new Date(GT01_ROLLOUT_TS).toISOString()}`, ...untilArgs,
+                '--reverse', '--format=@@%H|%cI|%s', '--name-only'],
+                { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+            policyCommits = parseCommitLog(rawPolicy);
+        } catch { /* git 없는 환경 — 기존 윈도우 커밋으로 폴백 */ }
+    }
+    const tracePolicy = collectTracePolicyStats({
+        commits: policyCommits, runLines, bypassLines, rolloutTs: GT01_ROLLOUT_TS, now, requiredDays: 30,
+    });
+
     if (JSON_OUT) {
         console.log(JSON.stringify({
             generated_at: new Date().toISOString(),
@@ -264,6 +340,7 @@ function cliMain() {
             steps: rows,
             failure_outcomes: failureOutcomes,
             bypass,
+            trace_policy: tracePolicy,
         }, null, 2));
         process.exit(0);
     }
@@ -330,10 +407,23 @@ function cliMain() {
         const types = Object.entries(b.types || {}).sort((a, b2) => b2[1] - a[1]).map(([t, c]) => `${t} ${c}회`).join(' · ');
         console.log(`   ${b.gate.padEnd(16)} 최근 ${DAYS}일 ${b.window}회 (${mechs}) · 누적 ${b.total}회${types ? ` · 커밋 타입: ${types}` : ''}`);
     }
+
+    console.log('\n■ GT-08 TRACE 정책 재평가 관측 — GT-01 운영 지표 (판정 윈도우 30일)');
+    if (!tracePolicy.observed) {
+        console.log('   rollout 시각 미확인 — 관측 불가');
+    } else {
+        const rate = `${Math.round(tracePolicy.traceOnlyRate * 1000) / 10}%`;
+        console.log(`   관측 ${tracePolicy.elapsedDays.toFixed(1)}/${tracePolicy.requiredDays}일 · 판정 가능일 ${fmtDate(tracePolicy.dueTs)}`
+            + ` · 상태: ${tracePolicy.decisionReady ? '판정 입력 충족' : '데이터 축적 중'}`);
+        console.log(`   rollout 이후 커밋 ${tracePolicy.commits}건 · TRACE 동승 ${tracePolicy.traceCoCommits}건`
+            + ` · 재생성 전용 ${tracePolicy.traceOnlyCommits}건(${rate}) · autoderive 우회 ${tracePolicy.autoderiveBypasses}회`);
+        console.log(`   trace 단계 실행 ${tracePolicy.traceStepRuns}회 · 실패 ${tracePolicy.traceStepFails}회`
+            + ' — 추적 해제 전환 판정은 30일 데이터 확보 후 수행');
+    }
     console.log('\nℹ️ advisory 리포트 — 차단 없음 (종료 0). 판정 휴리스틱은 참고용.');
     process.exit(0);
 }
 
-module.exports = { collectStepStats, collectBypassStats, parseCommitLog, classifyFailureOutcomes, commitType, canonicalRunId };
+module.exports = { collectStepStats, collectBypassStats, parseCommitLog, classifyFailureOutcomes, commitType, canonicalRunId, collectTracePolicyStats };
 
 if (require.main === module) cliMain();

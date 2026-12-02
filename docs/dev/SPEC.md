@@ -1677,7 +1677,7 @@ UI/UX 요구사양은 기능 요구사양과 달리 단위 테스트만으로는
 | GT-05 | **audit:gateutil 전 단계 확장 + 실패 유형 자동 분류** — P0/P1 포함 커버, 실패 시점 이후 첫 커밋이 fix/코드 변경이면 "검출"·재실행 통과면 "신선도 복구"로 분류해 게이트별 검출 가치 자동 계량. 착수 전 기준선 스냅샷을 tools/state에 보존 (본 개혁의 효과 계측 경로) | ✅ 구현 (2026-12-02 — 전 단계 커버·실패 유형 분류·`gate_efficiency_baseline.json` 기준선, DOC-DSN-63 Phase 2) |
 | GT-06 | **docs:misc 통합** — featflags·seedkeys·notes·ciparity·runbooks·webp 6종(각 312회 무실패)을 단일 단계 래퍼로 병합 — 개별 체커는 유지, 실패 시 내부 체커명 보고로 진단성 유지. 단계 수 자체의 인지 비용 절감 | ✅ 구현 (2026-12-02 — `docs:misc` 단일 래퍼·실패 체커명 보고, DOC-DSN-63 Phase 2) |
 | GT-07 | **게이트 추가 규칙 (one-in-one-out)** — steps.js 신규 단계 등록은 기존 단계 하나의 제거·통합과 동반. AGENTS.md 작업 절차에 명문화 — 게이트 190단계의 재팽창 방지 | ✅ 구현 (2026-12-02 — AGENTS.md one-in-one-out 규칙, DOC-DSN-63 Phase 1) |
-| GT-08 | **TRACE_MATRIX 추적 정책 재평가** — GT-01의 30일 운영 데이터(재생성 커밋 소멸·우회율) 후 git 추적 해제 + CI 빌드 대조 전환 실익 재측정. specrefs 양방향 검증 체인 의존 확인이 선행 조건 | 보류 (예약 — DOC-DSN-63 §5·§7, Phase 3 조건부) |
+| GT-08 | **TRACE_MATRIX 추적 정책 재평가** — GT-01의 30일 운영 데이터(재생성 커밋 소멸·우회율) 후 git 추적 해제 + CI 빌드 대조 전환 실익 재측정. specrefs 양방향 검증 체인 의존 확인이 선행 조건. `audit:gateutil`이 rollout 이후 TRACE 동승/재생성 전용 커밋·trace 실패·autoderive 우회를 자동 집계 | 🟡 부분 구현 (2026-12-02 — specrefs 의존성 확인·GT-08 관측 계측 구현, DOC-DSN-63 Phase 3. 30일 운영 데이터 확보 후 최종 판정) |
 
 ---
 

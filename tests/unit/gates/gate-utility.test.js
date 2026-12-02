@@ -1,12 +1,12 @@
 // tests/unit/gates/gate-utility.test.js — 게이트 효용 감사 판정 로직 고정
-// @spec GT-05
+// @spec GT-05, GT-08
 // collectStepStats의 dormant/silent/noisy/ok 분류를 고정한다 — audit_gate_utility는
 // advisory 도구지만 판정 회귀는 리뷰 판단을 오도하므로 테스트로 고정.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import auditMod from '../../../tools/audit/audit_gate_utility.js';
 
-const { collectStepStats, collectBypassStats, parseCommitLog, classifyFailureOutcomes, canonicalRunId } = auditMod;
+const { collectStepStats, collectBypassStats, parseCommitLog, classifyFailureOutcomes, canonicalRunId, collectTracePolicyStats } = auditMod;
 const NOW = Date.parse('2026-10-26T00:00:00Z');
 const step = (id) => ({ id, desc: `desc ${id}`, prio: 'p2' });
 const run = (id, ok, ts = '2026-10-20T00:00:00Z', ms = 100) =>
@@ -116,4 +116,52 @@ test('GT-05: canonicalRunId — 레지스트리 미등록 시절의 synthetic id
     assert.equal(canonicalRunId({ id: 'step:check:cplx', via: 'step:cplx' }), 'cplx');
     assert.equal(canonicalRunId({ id: 'step:check:any', via: 'step:check:any' }), 'any');
     assert.equal(canonicalRunId({ id: 'content:unit', via: 'preset:ci' }), 'content:unit');
+});
+
+test('GT-08: collectTracePolicyStats — 동승·재생성 전용 커밋과 trace 실패·우회를 rollout 이후만 집계', () => {
+    const rolloutTs = Date.parse('2026-12-02T02:11:34Z');
+    const now = Date.parse('2026-12-20T00:00:00Z');
+    const commits = [
+        { sha: 'before', ts: rolloutTs - 1000, subject: 'chore: 이전', files: ['docs/dev/TRACE_MATRIX.md'] },
+        { sha: 'rollout', ts: rolloutTs, subject: 'feat(gates): Phase 1', files: ['tools/check/autoderive.js', 'docs/dev/TRACE_MATRIX.md'] },
+        { sha: 'feature', ts: Date.parse('2026-12-03T00:00:00Z'), subject: 'feat: 기능', files: ['src/a.js', 'docs/dev/TRACE_MATRIX.md'] },
+        { sha: 'regen', ts: Date.parse('2026-12-04T00:00:00Z'), subject: 'chore: TRACE_MATRIX 재생성', files: ['docs/dev/TRACE_MATRIX.md'] },
+        { sha: 'plain', ts: Date.parse('2026-12-05T00:00:00Z'), subject: 'docs: 문서', files: ['docs/dev/SPEC.md'] },
+    ];
+    const runLines = [
+        JSON.stringify({ ts: '2026-12-03T00:00:00Z', id: 'ci:trace', ok: true, ms: 100 }),
+        JSON.stringify({ ts: '2026-12-04T00:00:00Z', id: 'content:trace', ok: false, ms: 100 }),
+        JSON.stringify({ ts: '2026-12-04T01:00:00Z', id: 'content:unit', ok: false, ms: 100 }),
+        JSON.stringify({ ts: '2026-12-01T00:00:00Z', id: 'ci:trace', ok: false, ms: 100 }),
+    ];
+    const bypassLines = [
+        JSON.stringify({ ts: '2026-12-03T00:00:00Z', gate: 'autoderive', mechanism: 'env' }),
+        JSON.stringify({ ts: '2026-12-03T00:00:00Z', gate: 'test-first', mechanism: 'env' }),
+        JSON.stringify({ ts: '2026-12-01T00:00:00Z', gate: 'autoderive', mechanism: 'env' }),
+    ];
+    const out = collectTracePolicyStats({ commits, runLines, bypassLines, rolloutTs, now, requiredDays: 30 });
+    assert.equal(out.observed, true);
+    assert.equal(out.commits, 3); // rollout 커밋 자체는 운영 관측에서 제외
+    assert.equal(out.traceCommits, 2);
+    assert.equal(out.traceCoCommits, 1);
+    assert.equal(out.traceOnlyCommits, 1);
+    assert.equal(out.traceOnlyRate, 1 / 3);
+    assert.equal(out.traceStepRuns, 2);
+    assert.equal(out.traceStepFails, 1);
+    assert.equal(out.autoderiveBypasses, 1);
+    assert.equal(out.decisionReady, false);
+    assert.equal(out.dueTs, rolloutTs + 30 * 86400e3);
+});
+
+test('GT-08: collectTracePolicyStats — 30일 경과 시 판정 입력 충족, rollout 부재 시 미관측', () => {
+    const rolloutTs = Date.parse('2026-12-02T02:11:34Z');
+    const ready = collectTracePolicyStats({
+        commits: [], runLines: [], bypassLines: [], rolloutTs,
+        now: rolloutTs + 30 * 86400e3, requiredDays: 30,
+    });
+    assert.equal(ready.decisionReady, true);
+    assert.equal(ready.elapsedDays, 30);
+    const missing = collectTracePolicyStats({ commits: [], runLines: [], bypassLines: [], rolloutTs: null });
+    assert.equal(missing.observed, false);
+    assert.equal(missing.decisionReady, false);
 });

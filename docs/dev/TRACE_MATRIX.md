@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: 0b1ff94887c1dece
+> 입력 해시: 7299c11a43ee4dc2
 > 생성: 2026-12-02 · 원천: SPEC.md(795개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 795개 — 문서 연결 563 · 소스 연결 652 · 테스트 연결 695 · 보고서 연결 109
+**커버리지 요약**: 요구사항 795개 — 문서 연결 563 · 소스 연결 653 · 테스트 연결 696 · 보고서 연결 109
 
 ---
 
@@ -1089,7 +1089,7 @@
 | GT-05 | ✅ 구현 (2026-12-02 — 전 단계 커버·실패 유형 분류·`gate_efficiency_baseline.json` 기준선, DOC-DSN-63 Phase 2) | 테스트 | DOC-DSN-63 | tools/audit/audit_gate_utility.js | tests/unit/gates/gate-utility.test.js | — | — |
 | GT-06 | ✅ 구현 (2026-12-02 — `docs:misc` 단일 래퍼·실패 체커명 보고, DOC-DSN-63 Phase 2) | 테스트 | DOC-DSN-63 | tools/check/check_docs_misc.js | tests/unit/gates/docs-misc.test.js | — | — |
 | GT-07 | ✅ 구현 (2026-12-02 — AGENTS.md one-in-one-out 규칙, DOC-DSN-63 Phase 1) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
-| GT-08 | 보류 (예약 — DOC-DSN-63 §5·§7, Phase 3 조건부) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-08 | 🟡 부분 구현 (2026-12-02 — specrefs 의존성 확인·GT-08 관측 계측 구현, DOC-DSN-63 Phase 3. 30일 운영 데이터 확보 후 최종 판정) | 테스트 | DOC-DSN-63 | tools/audit/audit_gate_utility.js | tests/unit/gates/gate-utility.test.js | — | — |
 
 ---
 
