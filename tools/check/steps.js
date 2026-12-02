@@ -62,16 +62,11 @@ const DOCS_STEPS = [
   nodeStep('docs:inventory', 'tools/check/check_inventory.js', '문서', '디렉토리 구조 정합 (AGENTS·ARCHITECTURE 트리 ↔ 실물)'),
   nodeStep('docs:commands', 'tools/check/check_npm_commands.js', '문서', 'npm 명령 정합 (스크립트 ↔ 문서 인용 양방향)'),
   nodeStep('docs:plan', 'tools/check/check_plan_features.js', '문서', 'feature-plan 키 ↔ 코드 사용 ↔ 로드맵 정합'),
-  nodeStep('docs:featflags', 'tools/check/check_feature_flags.js', '문서', 'exams.json features 키 ↔ 코드 사용 정합'),
+  nodeStep('docs:misc', 'tools/check/check_docs_misc.js', '문서', '저빈도 문서 게이트 통합 — featflags·seedkeys·notes·ciparity·runbooks·webp (GT-06)'),
   nodeStep('docs:storage', 'tools/check/check_storage_access.js', '문서', 'localStorage 직접 접근 탐지 (storage.js 우회 차단)', { diffScoped: true, prio: 'p0' }),
-  nodeStep('docs:seedkeys', 'tools/check/check_seed_keys.js', '문서', '테스트 시드 키 ↔ GLOBAL_KEYS 스코프 정합 (스코프 시드 무력화 차단)'),
-  nodeStep('docs:notes', 'tools/check/check_release_notes.js', '문서', '릴리스 노트 스키마·버전 해시·APP_VERSION 정합'),
   nodeStep('docs:teststats', 'tools/check/check_test_stats.js', '문서', '문서 테스트 수치 ↔ test_stats.json 실측 정합 (스테일 수치 차단 — stats:stamp으로 갱신)'),
   nodeStep('docs:enc', 'tools/check/check_replacement_char.js', '인코딩', 'U+FFFD 치환 문자 잔존 — 저장 시 이모지 변조 유입 차단 (replacement_char_baseline.json 단조 감소)', { diffScoped: true }),
-  nodeStep('docs:ciparity', 'tools/check/check_ci_parity.js', '문서', 'ci.yml 워크플로 ↔ check:ci 프리셋 양방향 정합'),
-  nodeStep('docs:runbooks', 'tools/check/check_runbook_links.js', '문서', '런북 링크·앵커 정본 도달 검증 + WHEN_THINGS_BREAK 증상 행 커버리지'),
   nodeStep('docs:binary', 'tools/check/check_binary.js', '자산', '대형·외부화 대상 바이너리 신규 유입 차단 (참조자료 PDF·500KB+ 바이너리 — DOC-RBK-12 정착 가드)', { diffScoped: true, prio: 'p0' }),
-  nodeStep('docs:webp', 'tools/check/check_webp_only.js', '자산', '배포 이미지 webp 강제 — 서빙 이미지는 .webp만, png/jpg는 마스터(vercelignore)·예외만'),
   nodeStep('docs:navicons', 'tools/check/check_nav_icons.js', '문서', '메뉴 아이콘 고유성 — 사이드바·모바일 탭·설정/도움말 영역 기능별 고유 아이콘 강제'),
   nodeStep('docs:toolslayout', 'tools/check/check_tools_layout.js', '분류', 'tools/ 배치 규약 — 감사 도구 audit_*은 tools/audit/ 전용'),
   nodeStep('docs:cmdref', 'tools/build/build_command_reference.js', '문서', 'COMMANDS.md 명령 카탈로그 신선도 (스크립트·단계 변경 시 build:commands 필요)', { args: ['--check'] }),
@@ -205,7 +200,7 @@ const AUDIT_STEPS = [
   nodeStep('audit:onboard', 'tools/check/check_exam_onboard.js', '감사', '시험 팩 온보딩·승격 진단 (comingSoon↔콘텐츠 정합·필수 선언·선택 자산)', { prio: 'p2' }),
   nodeStep('audit:ce06', 'tools/audit/audit_ce06.js', '감사', 'CE-06 가독성·정보 밀도 감사 — 문장·문단·표·목록·도식 규약 위반 지표 (원문 인용 섹션 면제, 비차단)', { prio: 'p2' }),
   nodeStep('audit:tools', 'tools/audit/audit_tool_usage.js', '감사', 'tools/ 도달성·죽은 단계 감사 — 진입점→import 그래프 도달 불가 파일·프리셋 미소속 단계', { prio: 'p2' }),
-  nodeStep('audit:gateutil', 'tools/audit/audit_gate_utility.js', '감사', 'P2 단계 효용 감사 — 실행 텔레메트리·기준선 갱신 이력으로 미발화/고빈도 게이트 식별', { prio: 'p2' }),
+  nodeStep('audit:gateutil', 'tools/audit/audit_gate_utility.js', '감사', '전 단계 효용 감사 — 실행 텔레메트리·기준선·실패 유형(검출/신선도 복구)·우회 통계 (GT-05)', { prio: 'p2' }),
   nodeStep('audit:size', 'tools/audit/audit_exam_size.js', '감사', '시험 팩 콘텐츠 규모 리포트 — 팩별 추적 MB·예산 사용률·구성 (외부화·퇴역 판단 자료)', { prio: 'p2' }),
   nodeStep('audit:scorecard', 'tools/audit/audit_content_scorecard.js', '감사', '콘텐츠 검수 스코어카드 — 팩별 문항·해설·인용·정답누락·교재 본문량 + 보강 우선순위 (--exam=과목 상세)', { prio: 'p2' }),
   nodeStep('audit:stale', 'tools/ai/ai_stale_scan.js', '감사', '법령 개정 영향 — 미커밋 ref_md 변경 hunk 범위 인용 문항 재검증 대기 목록 (AI-12)', { prio: 'p2' }),
@@ -218,6 +213,7 @@ const WEEKLY_STEPS = [
   STEP_ORPHANS,
   npmStep('audit:specfresh', 'audit:specfresh', '감사', 'SPEC 활성 행 중 코드 미참조 후보 점검', { prio: 'p2' }),
   npmStep('audit:doclinks', 'audit:doclinks', '감사', 'docs/dev 미참조 문서 후보 점검', { prio: 'p2' }),
+  nodeStep('audit:gateutil', 'tools/audit/audit_gate_utility.js', '감사', '게이트 효용·실패 유형·우회 커밋 타입 주간 리포트 (GT-04/GT-05)', { prio: 'p2' }),
 ];
 
 // ── 실패 복구 안내 (run.js 요약의 근본원인 그룹핑) ─────────────────────
@@ -242,7 +238,7 @@ const REMEDIES = {
   'content:id-migration': 'npm.cmd run build:data — ID 이관 맵 미재생성',
   'content:refformat': 'node tools/sync/fix_refmd_glyphs.js (PUA·잔재 치환) · node tools/sync/reflow_flat_lines.js (평탄화 분할)',
   'refs:format': 'node tools/sync/fix_refmd_glyphs.js (PUA·잔재 치환) · node tools/sync/reflow_flat_lines.js (평탄화 분할)',
-  'docs:notes': 'npm.cmd run fix:notes — APP_VERSION을 최신 노트 버전으로 정합 (version.js 한쪽 변경 머지의 스탬프 어긋남)',
+  'docs:misc': '실패한 내부 체커를 확인해 개별 복구 — notes는 npm.cmd run fix:notes, 나머지는 해당 check:* 출력의 복구 명령',
 };
 
 // ── 프리셋 해석 ───────────────────────────────────────────────────────
@@ -274,7 +270,7 @@ function resolveSteps(preset, opts = {}) {
 /** --step 조회용 통합 레지스트리 (프리셋 간 id 중복은 같은 명령이므로 첫 등록 유지) */
 function allSteps() {
   const map = new Map();
-  for (const s of [STEP_HTML, STEP_LANDING, ...contentSteps({}), BUILD_STEP, ...DOCS_STEPS, ...CI_STEPS, ...REFS_STEPS, ...AUDIT_STEPS, ...WEEKLY_STEPS]) {
+  for (const s of [STEP_LINT, STEP_TYPES, STEP_ANY, STEP_UIA, STEP_CPLX, STEP_HTML, STEP_LANDING, STEP_DOMAINMAP, STEP_VENDOR, STEP_UITEXT, STEP_REFPIPE, STEP_STUDYQ, STEP_ENV, STEP_SUPABASE, STEP_RLS, STEP_ORPHANS, ...contentSteps({}), BUILD_STEP, ...DOCS_STEPS, ...CI_STEPS, ...REFS_STEPS, ...AUDIT_STEPS, ...WEEKLY_STEPS]) {
     if (!map.has(s.id)) map.set(s.id, s);
   }
   return [...map.values()];

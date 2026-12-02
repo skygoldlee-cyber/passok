@@ -1,5 +1,5 @@
 // tests/unit/test-first.test.js — 테스트 선행 게이트(tools/check/check_test_first.js) 분류 로직 검증
-// @spec none (게이트 도구 — 정적 검증)
+// @spec GT-04
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import checker from '../../../tools/check/check_test_first.js';

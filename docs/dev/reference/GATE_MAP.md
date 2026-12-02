@@ -42,12 +42,12 @@
 | 프리셋 | 명령 | 내용 | 언제 |
 |---|---|---|---|
 | `all` | `npm run check:all` | lint·types·html + docs + domainmap + content 전체 | 배포 전 완전 점검 (`--quick`=DOM 테스트 생략) |
-| `ci` | `npm run check:ci` | CI 워크플로 로컬 재현 (24단계) | 푸시 전 자신 없을 때 (`-- --affected`=영향 테스트만) |
-| `content` | `npm run check:content` | 콘텐츠 추적 27단계 (manifest·인용·신선도·링크·카드) | 교재·문제은행·참조자료 편집 후 (`-- --build`=build:data 선행) |
-| `docs` | `npm run check:docs` | 문서 정합 묶음 (경로·ID·명령·플랜·저장소·CI패리티·수치·인코딩) — 고아 자산은 weekly로 이동 | docs/ 편집 후 |
+| `ci` | `npm run check:ci` | CI 워크플로 로컬 재현 (32단계) | 푸시 전 자신 없을 때 (`-- --affected`=영향 테스트만) |
+| `content` | `npm run check:content` | 콘텐츠 추적 묶음 (manifest·인용·신선도·링크·카드) | 교재·문제은행·참조자료 편집 후 (`-- --build`=build:data 선행) |
+| `docs` | `npm run check:docs` | 문서 정합 묶음 (경로·ID·명령·플랜·저장소·수치·인코딩 + 저신호 6종 통합 `docs:misc`) — 고아 자산은 weekly로 이동 | docs/ 편집 후 |
 | `refs` | `npm run check:refs` | 참조자료 4계층 + 득표 귀속 | ref_md·PDF 변경 후 |
 | `freshness` | `npm run check:fresh` | 생성물 신선도 묶음 (html·trace·data·drill·emb·docs_md) | 빌드 산출물 의심 시 |
-| `weekly` | `npm run audit:weekly` | 주간 저빈도 감사 — 고아 자산·SPEC/문서 노후 후보 (GT-03) | full-gate 월요일 자동·수동 점검 |
+| `weekly` | `npm run audit:weekly` | 주간 저빈도 감사 — 고아 자산·SPEC/문서 노후 후보·게이트 효용/우회 리포트 (GT-03~05) | full-gate 월요일 자동·수동 점검 |
 
 **단일 단계**: `npm run check -- --step <id>` — `--list`로 id 조회. `--ref <ref>`는 diff 스코프 단계를 변경 파일 대상으로 축소. `--jobs N` 병렬도 조정.
 
@@ -58,8 +58,9 @@
 | `check:html` | 파셜(html/views·template) 편집 후 조립 안 함 | `npm run build:html` |
 | `check:datafresh`/`drillfresh`/`embfresh`/`docbundles` | 원본 편집 후 빌드 산출물 미재생 | `npm run build:data` (emb는 `build:embeddings`, 문서는 `node tools/build/build_doc_bundles.js` — build:data 체인 미포함). **순서 주의**: datafresh는 생성물 경로에 미커밋·미추적 변경이 있으면 즉시 중단 — 빌드 → 생성물 커밋 → 재검증 순서 |
 | `check:storage` | src/에서 localStorage 직접 접근 | `src/core/storage.js`의 get/set 경유로 수정 |
-| `check:docsync` | 코드만 바꾸고 문서 갱신 없음 | docs/ 또는 CHANGES.md 갱신 (면제는 `[no-docs]`) |
-| `check:testfirst` | 로직 변경에 테스트 미동반 | 관련 테스트 추가 (주석·공백 전용 diff는 자동 면제, 기타 면제는 `[no-test]` — 우회는 gate_bypasses.jsonl에 누적) |
+| `check:docsync` | 뷰·라우팅·저장소 계약 등 문서화 대상 변경에 문서 갱신 없음 (주석 전용 diff는 자동 면제) | docs/ 또는 CHANGES.md 갱신 (면제는 `[no-docs]` — 우회는 gate_bypasses.jsonl에 누적) |
+| `check:testfirst` | 로직 변경에 테스트 미동반 | 관련 테스트 추가 (주석·공백·마크업 전용 diff는 자동 면제, 기타 면제는 `[no-test]` — 우회는 gate_bypasses.jsonl에 누적) |
+| `docs:misc` | 저신호 문서 게이트 통합 중 내부 체커 실패 (featflags·seedkeys·notes·ciparity·runbooks·webp) | 출력의 실패 체커 id를 확인해 개별 복구 — notes는 `npm run fix:notes`, 나머지는 해당 체커 안내 |
 | `check:domainmap` | watchedDirs 내 파일이 미분류 | domain-map.json 패턴에 신규 파일 선언 |
 | `check:featflags`/`check:plan` | 미선언 feature 키 사용 | exams.json/features 또는 feature-plan.json 선언 |
 | `check:imports` | import/export 불일치 | 누락 export 추가 또는 잘못된 import 정리 |
@@ -78,6 +79,7 @@
 
 > **스케줄 게이트**: `vendor-check.yml`이 주 1회 `check:vendor -- --latest`를 실행 — 뒤처진 vendored 패키지를 이슈로 보고(exit 2). 자동 갱신은 하지 않고 `sync:vendor -- <key>` 수동 절차로 연결 (DOC-DSN-20).
 4. 신규 게이트는 **실패 가능성이 구체적일 때만** 추가 — 실행시간 총량은 리포트 하단 "최다 소요"에서 감시
+5. **one-in-one-out (GT-07)** — steps.js에 신규 단계를 등록할 때는 기존 단계 하나의 제거·통합을 같은 커밋에 동반시킨다. 저신호 문서 검사는 `docs:misc` 통합 단계(GT-06)에 편입하는 방식을 우선 검토한다. 게이트 효용·우회율은 주간 `audit:weekly`의 `audit:gateutil` 리포트로 재측정한다.
 
 ## 5. 더 깊은 문서
 

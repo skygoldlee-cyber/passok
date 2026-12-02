@@ -114,7 +114,19 @@ test('GT-03: docs:orphans는 docs·all 프리셋이 아니라 weekly 감사에 �
     assert.equal(ids('weekly').has('docs:orphans'), true);
     assert.equal(ids('weekly').has('audit:specfresh'), true);
     assert.equal(ids('weekly').has('audit:doclinks'), true);
+    assert.equal(ids('weekly').has('audit:gateutil'), true);
 });
+
+test('GT-06: 문서 저신호 6종은 docs:misc 단일 단계로 통합된다', () => {
+    const ids = new Set(resolveSteps('docs', {}).map((s) => s.id));
+    assert.equal(ids.has('docs:misc'), true);
+    for (const id of ['docs:featflags', 'docs:seedkeys', 'docs:notes', 'docs:ciparity', 'docs:runbooks', 'docs:webp']) {
+        assert.equal(ids.has(id), false, `${id}가 docs 프리셋에 남아 있음`);
+    }
+    const misc = resolveSteps('docs', {}).find((s) => s.id === 'docs:misc');
+    assert.equal(misc.args[0], 'tools/check/check_docs_misc.js');
+});
+
 
 test('복구 안내 — DERIVED_IDS·REMEDIES가 실제 단계 id를 가리킴', () => {
   const ids = new Set(allSteps().map((s) => s.id));
@@ -129,6 +141,8 @@ test('단계 조회 — id·스크립트명·npm 이름으로 findStep 검색', 
   assert.equal(findStep('manifest')?.id, 'content:manifest');
   assert.equal(findStep('check_manifest.js')?.id, 'content:manifest');
   assert.equal(findStep('check:manifest')?.id, 'content:manifest');
-  assert.equal(findStep('docs:ciparity')?.id, 'docs:ciparity');
+  assert.equal(findStep('docs:misc')?.id, 'docs:misc');
+  assert.equal(findStep('cplx')?.id, 'cplx');
+  assert.equal(findStep('check:any')?.id, 'any');
   assert.equal(findStep('없는단계'), undefined);
 });

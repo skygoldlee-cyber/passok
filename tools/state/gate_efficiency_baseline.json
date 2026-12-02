@@ -1,0 +1,2015 @@
+{
+  "generated_at": "2026-12-02T02:47:51.237Z",
+  "window_end": "2026-12-01T03:32:34.000Z",
+  "window_days": 90,
+  "steps": [
+    {
+      "id": "lint",
+      "desc": "ESLint — 에러 0 필수",
+      "prio": "p0",
+      "runs": 84,
+      "fails": 2,
+      "failRate": 0.023809523809523808,
+      "lastRunTs": 1796179519264,
+      "avgMs": 1926,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "types",
+      "desc": "tsc --noEmit (jsconfig checkJs — JSDoc 타입 진단)",
+      "prio": "p0",
+      "runs": 89,
+      "fails": 4,
+      "failRate": 0.0449438202247191,
+      "lastRunTs": 1796179519264,
+      "avgMs": 3157,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "any",
+      "desc": "noImplicitAny 잔여 래칫 — 파일별 에러 수 단조 감소 (TS 점진 전환 Phase 1, ADR-0015)",
+      "prio": "p1",
+      "runs": 34,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006787768,
+      "avgMs": 3561,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "uia",
+      "desc": "noUncheckedIndexedAccess 잔여 래칫 — 파일별 에러 수 단조 감소 (TS 점진 전환 Phase 2, ADR-0015)",
+      "prio": "p1",
+      "runs": 34,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006787768,
+      "avgMs": 3735,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "cplx",
+      "desc": "순환복잡도 래칫 — 파일별 {count,max,sum} 비증가 (COMPLEXITY_BACKLOG.md 정본: tools/state/complexity_baseline.json)",
+      "prio": "p1",
+      "runs": 36,
+      "fails": 6,
+      "failRate": 0.16666666666666666,
+      "lastRunTs": 1796006787768,
+      "avgMs": 2492,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "html",
+      "desc": "index.html 조립 신선도 (파셜 편집 시 build:html 필요)",
+      "prio": "p1",
+      "runs": 83,
+      "fails": 10,
+      "failRate": 0.12048192771084337,
+      "lastRunTs": 1796011352720,
+      "avgMs": 69,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "landing",
+      "desc": "landing.html 조립 신선도 (템플릿·exams.json 편집 시 build:landing 필요)",
+      "prio": "p1",
+      "runs": 84,
+      "fails": 12,
+      "failRate": 0.14285714285714285,
+      "lastRunTs": 1796011352721,
+      "avgMs": 80,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "domainmap",
+      "desc": "파일 계층 분류 강제 (domain-map.json)",
+      "prio": "p1",
+      "runs": 89,
+      "fails": 3,
+      "failRate": 0.033707865168539325,
+      "lastRunTs": 1796179519264,
+      "avgMs": 831,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "vendor",
+      "desc": "vendor 매니페스트 ↔ 파일 해시·버전 정합 (BP-13, 무단 교체·미등록 파일 차단)",
+      "prio": "p0",
+      "runs": 83,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 795,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "uitext",
+      "desc": "UI 텍스트 커버리지 (data-uitext ↔ manifest.uiText)",
+      "prio": "p1",
+      "runs": 83,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 597,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "refpipe",
+      "desc": "ref-pipeline pytest — md2doc 변환 회귀 (마커·표 병합·mermaid 임베드 — Python 부재 시 스킵)",
+      "prio": "p1",
+      "runs": 32,
+      "fails": 1,
+      "failRate": 0.03125,
+      "lastRunTs": 1796006787768,
+      "avgMs": 11260,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "studyq",
+      "desc": "학습 품질 감사 — 스마트학습 배분·맞춤학습 추천 규칙 정합 (기준선 회귀 게이트)",
+      "prio": "p2",
+      "runs": 77,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857988,
+      "avgMs": 106,
+      "stateFiles": [
+        "tools/state/study_quality_report.json"
+      ],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "env",
+      "desc": ".env 시크릿 신선도 — 만료 토큰·미선언·빈 키 탐지 (.env 부재 시 스킵 — CI에는 .env 없음, LOCAL_ONLY)",
+      "prio": "p2",
+      "runs": 85,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 58,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "supabase",
+      "desc": "Supabase 스키마 적용 상태 — schema.sql 선언 테이블의 프로덕션 존재 프로브 (미적용 시 차단, 네트워크 불가 시 경고+통과)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 2806,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "rls",
+      "desc": "RLS 익명 침투 검증 — anon 키로 select 유출·insert·스푸핑·RPC 차단 실측 (허용 시 차단, 네트워크 불가 시 경고+통과)",
+      "prio": "p1",
+      "runs": 6,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 2479,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "docs:orphans",
+      "desc": "미참조 자산(고아 자산) 점검 — orphan_assets_baseline.json 예외 명단",
+      "prio": "p1",
+      "runs": 318,
+      "fails": 1,
+      "failRate": 0.0031446540880503146,
+      "lastRunTs": 1796176900602,
+      "avgMs": 51084,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:manifest",
+      "desc": "manifest 선언 ↔ 파일/과목 자산 정합성",
+      "prio": "p1",
+      "runs": 115,
+      "fails": 2,
+      "failRate": 0.017391304347826087,
+      "lastRunTs": 1796179519248,
+      "avgMs": 379,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:structure",
+      "desc": "교재/문제은행 파일 ↔ manifest·sw.js MD_ASSETS 구조 드리프트",
+      "prio": "p1",
+      "runs": 106,
+      "fails": 1,
+      "failRate": 0.009433962264150943,
+      "lastRunTs": 1796179519250,
+      "avgMs": 225,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:citations",
+      "desc": "문제은행 → 교재 #L라인번호 인용 동기화 상태",
+      "prio": "p1",
+      "runs": 107,
+      "fails": 1,
+      "failRate": 0.009345794392523364,
+      "lastRunTs": 1796179519251,
+      "avgMs": 4314,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:numbering",
+      "desc": "교재 십진법 번호체계 — 구식 잔재·연속성·계층·중복 (표준↔이야기 동기화는 경고)",
+      "prio": "p1",
+      "runs": 113,
+      "fails": 5,
+      "failRate": 0.04424778761061947,
+      "lastRunTs": 1796179519251,
+      "avgMs": 206,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:answers",
+      "desc": "문제 정답 ↔ 인용 근거 구절 의미적 지지 (정답 미지지 기준선 게이트)",
+      "prio": "p1",
+      "runs": 107,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519251,
+      "avgMs": 206,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:refsubjects",
+      "desc": "ref_md 문서의 과목 귀속 vs 실제 인용 득표 (정보 단계 — 불일치는 참고 보고)",
+      "prio": "p2",
+      "runs": 110,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519251,
+      "avgMs": 246,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:reflayout",
+      "desc": "참조자료 폴더/레지스트리 정합성",
+      "prio": "p1",
+      "runs": 112,
+      "fails": 3,
+      "failRate": 0.026785714285714284,
+      "lastRunTs": 1796179519251,
+      "avgMs": 757,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:reffresh",
+      "desc": "참조자료 PDF 해시 ↔ ref_md 변환본 (PDF 교체 감지)",
+      "prio": "p1",
+      "runs": 112,
+      "fails": 1,
+      "failRate": 0.008928571428571428,
+      "lastRunTs": 1796179519251,
+      "avgMs": 149,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:size",
+      "desc": "시험 팩 콘텐츠 크기 예산 — 팩 성장은 budget_mb 수동 상향 필요 (content_size_baseline.json)",
+      "prio": "p1",
+      "runs": 14,
+      "fails": 2,
+      "failRate": 0.14285714285714285,
+      "lastRunTs": 1796179519251,
+      "avgMs": 2047,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:refimg",
+      "desc": "ref_md 이미지 ↔ refimg_hashes 매니페스트·gitignore 선언 정합 (DOC-RBK-25 — 선언 시험만)",
+      "prio": "p1",
+      "runs": 12,
+      "fails": 2,
+      "failRate": 0.16666666666666666,
+      "lastRunTs": 1796179519251,
+      "avgMs": 936,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:reflines",
+      "desc": "교재/문제은행 (LNN) 참조 라인 ↔ ref_md 실제 내용",
+      "prio": "p1",
+      "runs": 112,
+      "fails": 2,
+      "failRate": 0.017857142857142856,
+      "lastRunTs": 1796179519251,
+      "avgMs": 1056,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:refformat",
+      "desc": "ref_md 추출 잔재·평탄화 형식 — lone CR·제어문자·PUA 글리프·초장문 줄 차단",
+      "prio": "p1",
+      "runs": 113,
+      "fails": 15,
+      "failRate": 0.13274336283185842,
+      "lastRunTs": 1796179519251,
+      "avgMs": 762,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:drillfresh",
+      "desc": "드릴 번들 ↔ 문제은행 번들 (build:drills 필요 감지)",
+      "prio": "p1",
+      "runs": 116,
+      "fails": 4,
+      "failRate": 0.034482758620689655,
+      "lastRunTs": 1796179519251,
+      "avgMs": 363,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:embfresh",
+      "desc": "임베딩 manifest.inputs(sha1) ↔ 원본 번들 (build:embeddings 필요 감지 — SEM-05)",
+      "prio": "p1",
+      "runs": 113,
+      "fails": 8,
+      "failRate": 0.07079646017699115,
+      "lastRunTs": 1796179519251,
+      "avgMs": 215,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:combo",
+      "desc": "복수정답형(combo) 드릴 데이터 정합성",
+      "prio": "p1",
+      "runs": 106,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519251,
+      "avgMs": 164,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:id-migration",
+      "desc": "카드/퀴즈 ID 스냅샷 ↔ 콘텐츠 (build:data 누락·진도 손실 감지)",
+      "prio": "p1",
+      "runs": 108,
+      "fails": 1,
+      "failRate": 0.009259259259259259,
+      "lastRunTs": 1796179519251,
+      "avgMs": 270,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:datafresh",
+      "desc": "data/·생성물 ↔ 원본 (빌드 체인 실행 후 git diff — build:data 누락 감지)",
+      "prio": "p1",
+      "runs": 124,
+      "fails": 29,
+      "failRate": 0.23387096774193547,
+      "lastRunTs": 1796179519251,
+      "avgMs": 4119,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:linklint",
+      "desc": "렌더 출력 링크 린트 — 원시 경로·좌표/파일명 라벨·QA 스탬프·미승인 외부 링크 노출 탐지",
+      "prio": "p1",
+      "runs": 108,
+      "fails": 7,
+      "failRate": 0.06481481481481481,
+      "lastRunTs": 1796179519251,
+      "avgMs": 11967,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:parser",
+      "desc": "빌드 파서 ↔ 런타임 파서 출력 등가성",
+      "prio": "p0",
+      "runs": 92,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006787768,
+      "avgMs": 384,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:imports",
+      "desc": "src/ ES 모듈 import/export 교차 검증",
+      "prio": "p0",
+      "runs": 100,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006787768,
+      "avgMs": 880,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:posind",
+      "desc": "교재 좌표 비의존 — 위치 기반 식별자·저장 키 정적 탐지 (ID-05)",
+      "prio": "p1",
+      "runs": 91,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006787768,
+      "avgMs": 150,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:contentind",
+      "desc": "로직 콘텐츠 독립 — 시험 id·과목 키 리터럴 하드코딩 정적 탐지 (DA-15)",
+      "prio": "p1",
+      "runs": 91,
+      "fails": 1,
+      "failRate": 0.01098901098901099,
+      "lastRunTs": 1796006787768,
+      "avgMs": 234,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:assets",
+      "desc": "sw.js SHELL_ASSETS/DATA_ASSETS 파일 존재",
+      "prio": "p0",
+      "runs": 91,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006787768,
+      "avgMs": 76,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:cards",
+      "desc": "카드 품질 감사 (짧은 설명·중복·참조 링크)",
+      "prio": "p2",
+      "runs": 107,
+      "fails": 1,
+      "failRate": 0.009345794392523364,
+      "lastRunTs": 1796179519251,
+      "avgMs": 289,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:docbundles",
+      "desc": "docs_md 번들 ↔ 원본 문서 신선도 (build_doc_bundles 필요 감지)",
+      "prio": "p1",
+      "runs": 115,
+      "fails": 14,
+      "failRate": 0.12173913043478261,
+      "lastRunTs": 1796179519251,
+      "avgMs": 129,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:refmap",
+      "desc": "TEXTBOOK_REFERENCE_MAPPING §2 표 ↔ 교재 📌출처 ref_md 링크 (build:refmap 필요 감지)",
+      "prio": "p1",
+      "runs": 115,
+      "fails": 2,
+      "failRate": 0.017391304347826087,
+      "lastRunTs": 1796179519251,
+      "avgMs": 77,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:textbookdocs",
+      "desc": "교재 갱신 ↔ 판본:textbook 문서 (교재 교체 후 방치 문서 감지)",
+      "prio": "p1",
+      "runs": 113,
+      "fails": 1,
+      "failRate": 0.008849557522123894,
+      "lastRunTs": 1796179519251,
+      "avgMs": 1190,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:metasections",
+      "desc": "메타 섹션 규약 기준선 — reader 미렌더 패턴 미매칭 메타 의심 헤딩 신규 유입 차단 (TS-17)",
+      "prio": "p1",
+      "runs": 107,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519251,
+      "avgMs": 198,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:glossarysignal",
+      "desc": "저신호 일반명사 기준선 — 자동 추출 단일어 키워드의 정의 카드 노출 감시 (BP-14)",
+      "prio": "p2",
+      "runs": 107,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519251,
+      "avgMs": 86,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:docpaths",
+      "desc": "README·AGENTS·docs/*.md 경로 참조 존재 검증 (스테일 탐지)",
+      "prio": "p1",
+      "runs": 92,
+      "fails": 2,
+      "failRate": 0.021739130434782608,
+      "lastRunTs": 1796006787768,
+      "avgMs": 321,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:manualsync",
+      "desc": "사용자 매뉴얼 도움말 표 ↔ index.template.html 도움말 메뉴 구성 대조 (UI-문서 drift 탐지)",
+      "prio": "p1",
+      "runs": 49,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006787768,
+      "avgMs": 56,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "content:specrefs",
+      "desc": "SPEC ID ↔ 코드 @spec 태그 양방향 정합성 (스테일 참조 탐지)",
+      "prio": "p1",
+      "runs": 136,
+      "fails": 20,
+      "failRate": 0.14705882352941177,
+      "lastRunTs": 1796095924926,
+      "avgMs": 458,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:trace",
+      "desc": "TRACE_MATRIX 입력 해시 신선도 (SPEC·@spec·문서 헤더 변경 시 재생성 강제)",
+      "prio": "p1",
+      "runs": 123,
+      "fails": 14,
+      "failRate": 0.11382113821138211,
+      "lastRunTs": 1796095923989,
+      "avgMs": 1380,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:unit",
+      "desc": "유닛 테스트 (node --test)",
+      "prio": "p0",
+      "runs": 94,
+      "fails": 24,
+      "failRate": 0.2553191489361702,
+      "lastRunTs": 1796006787768,
+      "avgMs": 6534,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:dom",
+      "desc": "DOM 테스트 (vitest + jsdom)",
+      "prio": "p0",
+      "runs": 89,
+      "fails": 7,
+      "failRate": 0.07865168539325842,
+      "lastRunTs": 1796006787768,
+      "avgMs": 28253,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "content:build",
+      "desc": "build:data — data/ 번들 전체 재생성 (+인용 라인 동기화)",
+      "prio": "p1",
+      "runs": 0,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 0,
+      "avgMs": 0,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "dormant"
+    },
+    {
+      "id": "docs:paths",
+      "desc": "README·AGENTS·docs/*.md 경로 참조 존재 검증",
+      "prio": "p1",
+      "runs": 341,
+      "fails": 11,
+      "failRate": 0.03225806451612903,
+      "lastRunTs": 1796179481422,
+      "avgMs": 330,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:ids",
+      "desc": "문서 ID 누락·중복·범위·판본 헤더 검증",
+      "prio": "p1",
+      "runs": 333,
+      "fails": 9,
+      "failRate": 0.02702702702702703,
+      "lastRunTs": 1796179481423,
+      "avgMs": 174,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:registry",
+      "desc": "문서 ID 레지스트리·인덱스 카운트 ↔ 실물 양방향 정합",
+      "prio": "p1",
+      "runs": 114,
+      "fails": 6,
+      "failRate": 0.05263157894736842,
+      "lastRunTs": 1796179481423,
+      "avgMs": 342,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:textbook",
+      "desc": "교재 갱신 ↔ 판본:textbook 문서 신선도",
+      "prio": "p1",
+      "runs": 323,
+      "fails": 2,
+      "failRate": 0.006191950464396285,
+      "lastRunTs": 1796179481423,
+      "avgMs": 1287,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:inventory",
+      "desc": "디렉토리 구조 정합 (AGENTS·ARCHITECTURE 트리 ↔ 실물)",
+      "prio": "p1",
+      "runs": 325,
+      "fails": 12,
+      "failRate": 0.036923076923076927,
+      "lastRunTs": 1796179481423,
+      "avgMs": 95,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:commands",
+      "desc": "npm 명령 정합 (스크립트 ↔ 문서 인용 양방향)",
+      "prio": "p1",
+      "runs": 326,
+      "fails": 5,
+      "failRate": 0.015337423312883436,
+      "lastRunTs": 1796179481423,
+      "avgMs": 185,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:plan",
+      "desc": "feature-plan 키 ↔ 코드 사용 ↔ 로드맵 정합",
+      "prio": "p1",
+      "runs": 322,
+      "fails": 1,
+      "failRate": 0.003105590062111801,
+      "lastRunTs": 1796179481423,
+      "avgMs": 156,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:misc",
+      "desc": "저빈도 문서 게이트 통합 — featflags·seedkeys·notes·ciparity·runbooks·webp (GT-06)",
+      "prio": "p1",
+      "runs": 2,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179481423,
+      "avgMs": 1662,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "docs:storage",
+      "desc": "localStorage 직접 접근 탐지 (storage.js 우회 차단)",
+      "prio": "p0",
+      "runs": 323,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179481423,
+      "avgMs": 247,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "docs:teststats",
+      "desc": "문서 테스트 수치 ↔ test_stats.json 실측 정합 (스테일 수치 차단 — stats:stamp으로 갱신)",
+      "prio": "p1",
+      "runs": 323,
+      "fails": 1,
+      "failRate": 0.0030959752321981426,
+      "lastRunTs": 1796179481423,
+      "avgMs": 232,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:enc",
+      "desc": "U+FFFD 치환 문자 잔존 — 저장 시 이모지 변조 유입 차단 (replacement_char_baseline.json 단조 감소)",
+      "prio": "p1",
+      "runs": 322,
+      "fails": 1,
+      "failRate": 0.003105590062111801,
+      "lastRunTs": 1796179481423,
+      "avgMs": 1656,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:binary",
+      "desc": "대형·외부화 대상 바이너리 신규 유입 차단 (참조자료 PDF·500KB+ 바이너리 — DOC-RBK-12 정착 가드)",
+      "prio": "p0",
+      "runs": 322,
+      "fails": 2,
+      "failRate": 0.006211180124223602,
+      "lastRunTs": 1796179481423,
+      "avgMs": 152,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:navicons",
+      "desc": "메뉴 아이콘 고유성 — 사이드바·모바일 탭·설정/도움말 영역 기능별 고유 아이콘 강제",
+      "prio": "p1",
+      "runs": 265,
+      "fails": 3,
+      "failRate": 0.011320754716981131,
+      "lastRunTs": 1796179481423,
+      "avgMs": 63,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "docs:toolslayout",
+      "desc": "tools/ 배치 규약 — 감사 도구 audit_*은 tools/audit/ 전용",
+      "prio": "p1",
+      "runs": 191,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179481423,
+      "avgMs": 62,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "docs:cmdref",
+      "desc": "COMMANDS.md 명령 카탈로그 신선도 (스크립트·단계 변경 시 build:commands 필요)",
+      "prio": "p1",
+      "runs": 192,
+      "fails": 1,
+      "failRate": 0.005208333333333333,
+      "lastRunTs": 1796179481423,
+      "avgMs": 155,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "ci:hooks",
+      "desc": "Git 훅 설치 여부 (미설치 시 로컬 게이트 우회 경고)",
+      "prio": "p2",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519262,
+      "avgMs": 508,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:secrets",
+      "desc": "추적 파일 시크릿 패턴 스캔",
+      "prio": "p0",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 944,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:imports",
+      "desc": "ES 모듈 import/export 교차 검증",
+      "prio": "p0",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 1242,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:posind",
+      "desc": "교재 좌표 비의존 — 위치 기반 식별자·저장 키 정적 탐지 (ID-05)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 556,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:contentind",
+      "desc": "로직 콘텐츠 독립 — 시험 id·과목 키 리터럴 하드코딩 정적 탐지 (DA-15)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 594,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:docs",
+      "desc": "문서 정합 묶음 (docs 프리셋 위임)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 28818,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:mobilesafe",
+      "desc": "모바일 잘림 규약 (다이얼로그·버튼 행 줄바꿈)",
+      "prio": "p0",
+      "runs": 10,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 676,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:escape",
+      "desc": "HTML 이스케이프 싱크 규약 (innerHTML 미이스케이프 보간)",
+      "prio": "p0",
+      "runs": 9,
+      "fails": 1,
+      "failRate": 0.1111111111111111,
+      "lastRunTs": 1796179519264,
+      "avgMs": 647,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "ci:uistyle",
+      "desc": "UI 스타일 규약 — 인라인 style·JS display 조작·인라인 핸들러·네이티브 다이얼로그 금지",
+      "prio": "p0",
+      "runs": 11,
+      "fails": 1,
+      "failRate": 0.09090909090909091,
+      "lastRunTs": 1796179519264,
+      "avgMs": 674,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "ci:contrast",
+      "desc": "테마 토큰 WCAG 대비 — 텍스트용 시맨틱 색 ↔ 배경 (AA 4.5·의미 전달 3.0)",
+      "prio": "p1",
+      "runs": 6,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 631,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:zlayer",
+      "desc": "z-index 계층 계약 — 앱 크롬 대역 보호·금지 대역 차단 (UX-SET-06)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 607,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:filenames",
+      "desc": "파일명 대소문자 규약 — 영역별 kebab/snake/SCREAMING 패턴, 신규 위반 차단 (CODE_CONVENTIONS §2.1)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 687,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:docsync",
+      "desc": "소스 변경 시 문서 갱신 강제",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 374,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:testfirst",
+      "desc": "로직 변경 시 테스트 동반 강제",
+      "prio": "p1",
+      "runs": 14,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 857,
+      "stateFiles": [
+        "tools/state/gate_bypasses.json"
+      ],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:specrefs",
+      "desc": "SPEC↔@spec 스테일 참조 + 테스트 갭 기준선",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 792,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:trace",
+      "desc": "TRACE_MATRIX 입력 해시 신선도",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 1,
+      "failRate": 0.14285714285714285,
+      "lastRunTs": 1796179519264,
+      "avgMs": 951,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "ok"
+    },
+    {
+      "id": "ci:html",
+      "desc": "index.html 조립 신선도 (파셜 편집 시 build:html 필요)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 581,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:content",
+      "desc": "콘텐츠 추적 단계 전체 (content 프리셋 위임)",
+      "prio": "p1",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 22679,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:unit",
+      "desc": "유닛 테스트 (node --test)",
+      "prio": "p0",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 6907,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:assets",
+      "desc": "SHELL_ASSETS/DATA_ASSETS 파일 존재",
+      "prio": "p0",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 630,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:parser",
+      "desc": "빌드 파서 ↔ 런타임 파서 등가성",
+      "prio": "p0",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 1382,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:perf",
+      "desc": "SHELL_ASSETS 크기 예산 상한",
+      "prio": "p0",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 967,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:studyq",
+      "desc": "학습 품질 감사 — 스마트학습 배분·맞춤학습 추천 규칙 정합 (기준선 회귀 게이트)",
+      "prio": "p2",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 162,
+      "stateFiles": [
+        "tools/state/study_quality_report.json"
+      ],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "ci:diffcov",
+      "desc": "변경 라인 차등 커버리지 — diff 헝크 브랜치 ≥80%·신규 ≥85% (리포트 부재 시 스킵)",
+      "prio": "p0",
+      "runs": 7,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796179519264,
+      "avgMs": 248,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "refs:layout",
+      "desc": "참조자료 4계층 정합성 — 전 시험 (PDF 폴더↔ref_md↔references.json↔규칙)",
+      "prio": "p1",
+      "runs": 3,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1795491493040,
+      "avgMs": 997,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "refs:subjects",
+      "desc": "ref_md 인용 득표 ↔ 과목 귀속 교차 검증",
+      "prio": "p2",
+      "runs": 3,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1795491493041,
+      "avgMs": 281,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "refs:fresh",
+      "desc": "참조자료 PDF 해시 ↔ ref_md 신선도 (PDF 교체 감지)",
+      "prio": "p1",
+      "runs": 3,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1795491493041,
+      "avgMs": 141,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "refs:lines",
+      "desc": "교재 (LNN)/📌출처 조문 ↔ ref_md 실제 내용",
+      "prio": "p1",
+      "runs": 3,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1795491493041,
+      "avgMs": 1120,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "refs:format",
+      "desc": "ref_md 추출 잔재·평탄화 형식 — lone CR·제어문자·PUA·초장문 줄 차단",
+      "prio": "p1",
+      "runs": 3,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1795491493041,
+      "avgMs": 1374,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "refs:merge",
+      "desc": "ref_md joinWraps 병합 품질 감사",
+      "prio": "p2",
+      "runs": 4,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 288,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:combo",
+      "desc": "복수정답형 품질 감사 (정답 유일성·중복 진술집합·모순쌍·위치편향)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 1004,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:syllabus",
+      "desc": "출제기준 정합 감사 — 교재 과목·챕터 ↔ 출제기준 문서 대조 (문서부재·미반영 리포트)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 1599,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:adlint",
+      "desc": "광고 문구 사전 커버리지 감사 (FO-68)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 519,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:lawurls",
+      "desc": "law.go.kr 라이브 링크 검증 (외부 드리프트 — 네트워크 필요)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 3628,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:onboard",
+      "desc": "시험 팩 온보딩·승격 진단 (comingSoon↔콘텐츠 정합·필수 선언·선택 자산)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 721,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:ce06",
+      "desc": "CE-06 가독성·정보 밀도 감사 — 문장·문단·표·목록·도식 규약 위반 지표 (원문 인용 섹션 면제, 비차단)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 315,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:tools",
+      "desc": "tools/ 도달성·죽은 단계 감사 — 진입점→import 그래프 도달 불가 파일·프리셋 미소속 단계",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 364,
+      "stateFiles": [
+        "tools/state/step_runs.json"
+      ],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:gateutil",
+      "desc": "전 단계 효용 감사 — 실행 텔레메트리·기준선·실패 유형(검출/신선도 복구)·우회 통계 (GT-05)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 359,
+      "stateFiles": [
+        "tools/state/step_runs.json",
+        "tools/state/gate_bypasses.json"
+      ],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:size",
+      "desc": "시험 팩 콘텐츠 규모 리포트 — 팩별 추적 MB·예산 사용률·구성 (외부화·퇴역 판단 자료)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 996,
+      "stateFiles": [
+        "tools/state/content_size_baseline.json"
+      ],
+      "lastBaselineTs": 1795493323000,
+      "baselineUpdates": 11,
+      "verdict": "noisy"
+    },
+    {
+      "id": "audit:scorecard",
+      "desc": "콘텐츠 검수 스코어카드 — 팩별 문항·해설·인용·정답누락·교재 본문량 + 보강 우선순위 (--exam=과목 상세)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 778,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:stale",
+      "desc": "법령 개정 영향 — 미커밋 ref_md 변경 hunk 범위 인용 문항 재검증 대기 목록 (AI-12)",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796006857989,
+      "avgMs": 177,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:specfresh",
+      "desc": "SPEC 활성 행 중 코드 미참조 후보 점검",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796176900603,
+      "avgMs": 1005,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    },
+    {
+      "id": "audit:doclinks",
+      "desc": "docs/dev 미참조 문서 후보 점검",
+      "prio": "p2",
+      "runs": 1,
+      "fails": 0,
+      "failRate": 0,
+      "lastRunTs": 1796176900603,
+      "avgMs": 677,
+      "stateFiles": [],
+      "lastBaselineTs": 0,
+      "baselineUpdates": 0,
+      "verdict": "silent"
+    }
+  ],
+  "failure_outcomes": {
+    "content:docbundles": {
+      "detected": 0,
+      "freshness": 14,
+      "unknown": 0,
+      "total": 14,
+      "reasons": {
+        "rerun-pass": 14
+      }
+    },
+    "content:trace": {
+      "detected": 0,
+      "freshness": 14,
+      "unknown": 0,
+      "total": 14,
+      "reasons": {
+        "rerun-pass": 14
+      }
+    },
+    "content:unit": {
+      "detected": 0,
+      "freshness": 24,
+      "unknown": 0,
+      "total": 24,
+      "reasons": {
+        "rerun-pass": 24
+      }
+    },
+    "landing": {
+      "detected": 0,
+      "freshness": 12,
+      "unknown": 0,
+      "total": 12,
+      "reasons": {
+        "rerun-pass": 12
+      }
+    },
+    "content:datafresh": {
+      "detected": 0,
+      "freshness": 29,
+      "unknown": 0,
+      "total": 29,
+      "reasons": {
+        "rerun-pass": 29
+      }
+    },
+    "content:citations": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "content:numbering": {
+      "detected": 0,
+      "freshness": 5,
+      "unknown": 0,
+      "total": 5,
+      "reasons": {
+        "rerun-pass": 5
+      }
+    },
+    "content:linklint": {
+      "detected": 0,
+      "freshness": 7,
+      "unknown": 0,
+      "total": 7,
+      "reasons": {
+        "rerun-pass": 7
+      }
+    },
+    "content:cards": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "docs:binary": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "content:reflayout": {
+      "detected": 0,
+      "freshness": 3,
+      "unknown": 0,
+      "total": 3,
+      "reasons": {
+        "rerun-pass": 3
+      }
+    },
+    "docs:inventory": {
+      "detected": 0,
+      "freshness": 12,
+      "unknown": 0,
+      "total": 12,
+      "reasons": {
+        "rerun-pass": 12
+      }
+    },
+    "content:specrefs": {
+      "detected": 0,
+      "freshness": 20,
+      "unknown": 0,
+      "total": 20,
+      "reasons": {
+        "rerun-pass": 20
+      }
+    },
+    "html": {
+      "detected": 0,
+      "freshness": 10,
+      "unknown": 0,
+      "total": 10,
+      "reasons": {
+        "rerun-pass": 10
+      }
+    },
+    "content:embfresh": {
+      "detected": 0,
+      "freshness": 8,
+      "unknown": 0,
+      "total": 8,
+      "reasons": {
+        "rerun-pass": 8
+      }
+    },
+    "docs:paths": {
+      "detected": 0,
+      "freshness": 11,
+      "unknown": 0,
+      "total": 11,
+      "reasons": {
+        "rerun-pass": 11
+      }
+    },
+    "docs:commands": {
+      "detected": 0,
+      "freshness": 5,
+      "unknown": 0,
+      "total": 5,
+      "reasons": {
+        "rerun-pass": 5
+      }
+    },
+    "content:docpaths": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "content:dom": {
+      "detected": 0,
+      "freshness": 7,
+      "unknown": 0,
+      "total": 7,
+      "reasons": {
+        "rerun-pass": 7
+      }
+    },
+    "content:drillfresh": {
+      "detected": 0,
+      "freshness": 4,
+      "unknown": 0,
+      "total": 4,
+      "reasons": {
+        "rerun-pass": 4
+      }
+    },
+    "docs:plan": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "docs:navicons": {
+      "detected": 0,
+      "freshness": 3,
+      "unknown": 0,
+      "total": 3,
+      "reasons": {
+        "rerun-pass": 3
+      }
+    },
+    "types": {
+      "detected": 0,
+      "freshness": 4,
+      "unknown": 0,
+      "total": 4,
+      "reasons": {
+        "rerun-pass": 4
+      }
+    },
+    "docs:enc": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "domainmap": {
+      "detected": 0,
+      "freshness": 3,
+      "unknown": 0,
+      "total": 3,
+      "reasons": {
+        "rerun-pass": 3
+      }
+    },
+    "docs:ids": {
+      "detected": 0,
+      "freshness": 9,
+      "unknown": 0,
+      "total": 9,
+      "reasons": {
+        "rerun-pass": 9
+      }
+    },
+    "content:structure": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "lint": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "ci:trace": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "docs:cmdref": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "content:manifest": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "docs:teststats": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "cplx": {
+      "detected": 0,
+      "freshness": 6,
+      "unknown": 0,
+      "total": 6,
+      "reasons": {
+        "rerun-pass": 6
+      }
+    },
+    "docs:registry": {
+      "detected": 0,
+      "freshness": 6,
+      "unknown": 0,
+      "total": 6,
+      "reasons": {
+        "rerun-pass": 6
+      }
+    },
+    "docs:orphans": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "ci:escape": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "ci:uistyle": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "refpipe": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "content:contentind": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "docs:textbook": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "content:reflines": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "content:id-migration": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "content:refmap": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "content:textbookdocs": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "content:reffresh": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    },
+    "content:refformat": {
+      "detected": 0,
+      "freshness": 15,
+      "unknown": 0,
+      "total": 15,
+      "reasons": {
+        "rerun-pass": 15
+      }
+    },
+    "content:refimg": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "content:size": {
+      "detected": 0,
+      "freshness": 2,
+      "unknown": 0,
+      "total": 2,
+      "reasons": {
+        "rerun-pass": 2
+      }
+    },
+    "docs:runbooks": {
+      "detected": 0,
+      "freshness": 1,
+      "unknown": 0,
+      "total": 1,
+      "reasons": {
+        "rerun-pass": 1
+      }
+    }
+  },
+  "bypass": [
+    {
+      "gate": "test-first",
+      "total": 73,
+      "window": 73,
+      "mech": {
+        "commit-mark": 55,
+        "env": 18
+      },
+      "types": {}
+    }
+  ]
+}

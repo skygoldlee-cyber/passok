@@ -1,12 +1,12 @@
-// tests/unit/gates/gate-utility.test.js — P2 게이트 효용 감사 판정 로직 고정
-// @spec none (검증 인프라 테스트)
+// tests/unit/gates/gate-utility.test.js — 게이트 효용 감사 판정 로직 고정
+// @spec GT-05
 // collectStepStats의 dormant/silent/noisy/ok 분류를 고정한다 — audit_gate_utility는
 // advisory 도구지만 판정 회귀는 리뷰 판단을 오도하므로 테스트로 고정.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import auditMod from '../../../tools/audit/audit_gate_utility.js';
 
-const { collectStepStats } = auditMod;
+const { collectStepStats, collectBypassStats, parseCommitLog, classifyFailureOutcomes, canonicalRunId } = auditMod;
 const NOW = Date.parse('2026-10-26T00:00:00Z');
 const step = (id) => ({ id, desc: `desc ${id}`, prio: 'p2' });
 const run = (id, ok, ts = '2026-10-20T00:00:00Z', ms = 100) =>
@@ -55,4 +55,65 @@ test('collectStepStats — 기준선 잦은 갱신(≥6)은 noisy', () => {
         baselineInfo: { 'tools/state/b.json': { lastTs: NOW, updates: 8 } },
     });
     assert.equal(out[0].verdict, 'noisy');
+});
+
+
+test('GT-05: parseCommitLog — git log --name-only 출력을 커밋 단위로 해석', () => {
+    const parsed = parseCommitLog([
+        '@@aaa111|2026-10-20T10:05:00Z|fix(core): 저장 오류 수정',
+        'src/core/storage.js',
+        'tests/unit/x.test.js',
+        '',
+        '@@bbb222|2026-10-20T10:20:00Z|chore: TRACE_MATRIX 재생성',
+        'docs/dev/TRACE_MATRIX.md',
+    ].join('\n'));
+    assert.equal(parsed.length, 2);
+    assert.equal(parsed[0].sha, 'aaa111');
+    assert.equal(parsed[0].subject, 'fix(core): 저장 오류 수정');
+    assert.deepEqual(parsed[0].files, ['src/core/storage.js', 'tests/unit/x.test.js']);
+    assert.equal(parsed[1].files[0], 'docs/dev/TRACE_MATRIX.md');
+});
+
+test('GT-05: classifyFailureOutcomes — 검출·신선도 복구·미분류를 구분', () => {
+    const runLines = [
+        JSON.stringify({ ts: '2026-10-20T10:00:00Z', id: 'rerun-pass', ok: false, ms: 10 }),
+        JSON.stringify({ ts: '2026-10-20T10:04:00Z', id: 'rerun-pass', ok: true, ms: 10 }),
+        JSON.stringify({ ts: '2026-10-20T10:00:00Z', id: 'detected', ok: false, ms: 10 }),
+        JSON.stringify({ ts: '2026-10-20T10:05:30.000Z', id: 'regenerated', ok: false, ms: 10 }),
+        JSON.stringify({ ts: '2026-10-20T10:07:00.000Z', id: 'open', ok: false, ms: 10 }),
+    ];
+    const commits = [
+        { sha: 'fix1', ts: Date.parse('2026-10-20T10:05:00Z'), subject: 'fix(core): 저장 오류 수정', files: ['src/core/storage.js'] },
+        { sha: 'gen1', ts: Date.parse('2026-10-20T10:06:00Z'), subject: 'chore: TRACE_MATRIX 재생성', files: ['docs/dev/TRACE_MATRIX.md'] },
+    ];
+    const out = classifyFailureOutcomes({ runLines, commits, now: NOW, days: 90 });
+    assert.equal(out['rerun-pass'].freshness, 1);
+    assert.equal(out['rerun-pass'].detected, 0);
+    assert.equal(out.detected.detected, 1);
+    assert.equal(out.regenerated.freshness, 1);
+    assert.equal(out.open.unknown, 1);
+});
+
+test('GT-04: collectBypassStats — 커밋 마크 우회를 타입별로 집계', () => {
+    const lines = [
+        JSON.stringify({ ts: '2026-10-20T10:00:00Z', gate: 'test-first', mechanism: 'commit-mark', sha: 'aaa111' }),
+        JSON.stringify({ ts: '2026-10-20T11:00:00Z', gate: 'test-first', mechanism: 'commit-mark', sha: 'bbb222' }),
+        JSON.stringify({ ts: '2026-10-20T12:00:00Z', gate: 'doc-sync', mechanism: 'env' }),
+    ];
+    const out = collectBypassStats({
+        lines, now: NOW, days: 90,
+        subjectBySha: { aaa111: 'fix(quiz): 오답 수정', bbb222: 'docs: 문서 갱신' },
+    });
+    const tf = out.find((r) => r.gate === 'test-first');
+    assert.equal(tf.window, 2);
+    assert.equal(tf.types.fix, 1);
+    assert.equal(tf.types.docs, 1);
+    const ds = out.find((r) => r.gate === 'doc-sync');
+    assert.equal(ds.mech.env, 1);
+});
+
+test('GT-05: canonicalRunId — 레지스트리 미등록 시절의 synthetic id를 사용자 쿼리로 환산', () => {
+    assert.equal(canonicalRunId({ id: 'step:check:cplx', via: 'step:cplx' }), 'cplx');
+    assert.equal(canonicalRunId({ id: 'step:check:any', via: 'step:check:any' }), 'any');
+    assert.equal(canonicalRunId({ id: 'content:unit', via: 'preset:ci' }), 'content:unit');
 });

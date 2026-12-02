@@ -29,7 +29,7 @@
  *     다르면 트리거에서 제외 (코드 주석 처리·문자열 내용 변경은 여전히 트리거)
  */
 
-// @spec none (테스트 선행 게이트)
+// @spec GT-04 — 테스트 선행 게이트 우회 텔레메트리
 const { execSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
@@ -231,7 +231,7 @@ function logBypass(mechanism, detail = {}) {
 }
 
 /** 면제 커밋 우회 — 이미 기록된 sha는 재집계하지 않는다 (--ref 재실행 중복 방지). */
-function logBypassCommits(shas) {
+function logBypassCommits(exempted) {
     try {
         const seen = new Set();
         if (fs.existsSync(BYPASS_LOG)) {
@@ -239,10 +239,10 @@ function logBypassCommits(shas) {
                 try { const r = JSON.parse(l); if (r.gate === 'test-first' && r.sha) seen.add(r.sha); } catch { }
             }
         }
-        const fresh = shas.filter((s) => !seen.has(s));
+        const fresh = exempted.filter((e) => !seen.has(e.sha));
         if (fresh.length) {
             const ts = new Date().toISOString();
-            _appendBypass(fresh.map((sha) => ({ ts, gate: 'test-first', mechanism: 'commit-mark', sha })));
+            _appendBypass(fresh.map((e) => ({ ts, gate: 'test-first', mechanism: 'commit-mark', sha: e.sha, subject: e.subject })));
         }
     } catch { /* 텔레메트리 실패는 게이트 판정과 무관 */ }
 }
@@ -355,7 +355,7 @@ function run(mode, ref) {
         console.log('✅ 테스트 선행 게이트 우회 — SKIP_TESTFIRST=1');
         return 0;
     }
-    if (exempted.length) logBypassCommits(exempted.map((e) => e.sha));
+    if (exempted.length) logBypassCommits(exempted);
     if (!files.length) {
         console.log('✅ 테스트 선행 게이트 통과 — 분석할 변경 없음');
         return 0;
@@ -410,4 +410,4 @@ if (isDirectRun) {
     process.exit(main());
 }
 
-module.exports = { TRIGGERS, TESTS, BYPASS_MARK, GENERATED_SRC, isTrigger, isTest, analyze, parseStatusLine, run, main, stripJsComments, stripPyComments, normSource, isCommentOnlyDiff, isCommentOnlyChange, isMarkupOnlyChange, logBypass, BYPASS_LOG };
+module.exports = { TRIGGERS, TESTS, BYPASS_MARK, GENERATED_SRC, isTrigger, isTest, analyze, parseStatusLine, run, main, stripJsComments, stripPyComments, normSource, isCommentOnlyDiff, isCommentOnlyChange, isMarkupOnlyChange, diffTexts, logBypass, BYPASS_LOG };

@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: d463a9e1ebb9f3ec
+> 입력 해시: 0b1ff94887c1dece
 > 생성: 2026-12-02 · 원천: SPEC.md(795개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 795개 — 문서 연결 563 · 소스 연결 649 · 테스트 연결 692 · 보고서 연결 109
+**커버리지 요약**: 요구사항 795개 — 문서 연결 563 · 소스 연결 652 · 테스트 연결 695 · 보고서 연결 109
 
 ---
 
@@ -1085,9 +1085,9 @@
 | GT-01 | ✅ 구현 (2026-12-02 — autoderive·path_tags·pre-commit, DOC-DSN-63 Phase 1) | 테스트 | DOC-DSN-63 | tools/check/autoderive.js<br>tools/check/path_tags.js | tests/unit/gates/autoderive.test.js | — | — |
 | GT-02 | ✅ 구현 (2026-12-02 — P0 16종 재분류·pre-push failFast:p0·ci.yml P1/P2 continue-on-error 요약, DOC-DSN-63 Phase 1) | 테스트 | DOC-DSN-63 | tools/check/ci_p1_summary.js<br>tools/check/run.js<br>tools/check/steps.js | tests/unit/gates/check-runner.test.js | — | — |
 | GT-03 | ✅ 구현 (2026-12-02 — audit:weekly·full-gate 주간 실행, DOC-DSN-63 Phase 1) | 테스트 | DOC-DSN-63 | tools/check/steps.js | tests/unit/gates/check-runner.test.js | — | — |
-| GT-04 | 보류 (예약 — DOC-DSN-63 §5, Phase 2) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
-| GT-05 | 보류 (예약 — DOC-DSN-63 §5, Phase 2) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
-| GT-06 | 보류 (예약 — DOC-DSN-63 §5, Phase 2) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
+| GT-04 | ✅ 구현 (2026-12-02 — docsync 계약 표면 정밀화·주석 전용 diff 면제·우회 커밋 타입 주간 집계, DOC-DSN-63 Phase 2) | 테스트 | DOC-DSN-63 | tools/check/check_doc_sync.js<br>tools/check/check_test_first.js | tests/unit/gates/doc-sync.test.js<br>tests/unit/gates/test-first.test.js | — | — |
+| GT-05 | ✅ 구현 (2026-12-02 — 전 단계 커버·실패 유형 분류·`gate_efficiency_baseline.json` 기준선, DOC-DSN-63 Phase 2) | 테스트 | DOC-DSN-63 | tools/audit/audit_gate_utility.js | tests/unit/gates/gate-utility.test.js | — | — |
+| GT-06 | ✅ 구현 (2026-12-02 — `docs:misc` 단일 래퍼·실패 체커명 보고, DOC-DSN-63 Phase 2) | 테스트 | DOC-DSN-63 | tools/check/check_docs_misc.js | tests/unit/gates/docs-misc.test.js | — | — |
 | GT-07 | ✅ 구현 (2026-12-02 — AGENTS.md one-in-one-out 규칙, DOC-DSN-63 Phase 1) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
 | GT-08 | 보류 (예약 — DOC-DSN-63 §5·§7, Phase 3 조건부) | 문서 검토 | DOC-DSN-63 | — | — | — | — |
 
