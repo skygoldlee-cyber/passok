@@ -1,7 +1,7 @@
 # 📋 요구사양 명세서 (Software Requirements Specification)
 
 > **프로젝트**: PassOK — 멀티시험 스마트 학습 플랫폼 (첫 콘텐츠 팩: 맞춤형화장품 조제관리사 = 앱명 Passmula)
-> **버전**: 1.35 (2026-12-01 기준 — 게이트 효율 개혁 §7.9 신설 + GT-01~08 보류(예약) 등록 — DOC-DSN-63)
+> **버전**: 1.36 (2026-12-03 기준 — 멀티모델 LLM 라우팅 설계 + AI-47~53 보류(예약) 등록 — DOC-DSN-64)
 > **버전 규약**: 본문 요구사항의 추가·변경·제거 시 마이너 버전을 갱신하고 변경 내역은 `CHANGES.md`에 기록한다 — 기준선은 커밋 해시로 확정한다
 > **상태 수명 주기 규약**: 요구사항 표의 마지막 셀(상태)은 아래 값 중 하나를 사용한다. 폐기·통합된 ID는 **영구 소각** — 같은 접두사 시퀀스에서 번호를 재사용하지 않는다 (역사적 참조·git 이력이 ID를 가리키므로).
 >
@@ -204,7 +204,7 @@
 | 3.24 | **학습 품질 감사** | 주간 배분·학습 진단 추천의 규칙 정합 자동 감사 | SQ-01~SQ-04 (4) |
 | 3.25 | **의미 유사도** | 빌드타임 문장 임베딩 → 정적 번들 — 유사 진술·이웃 인덱스 | SEM-01~SEM-08 (8) |
 | 3.26 | **관리자** | 관리자 권한 모델·피드백 인박스·오류 대시보드·사용자 관리·운영 CLI·로컬 대시보드·Pro 현황 리포트·Discord 운영 알림·조회 봇·커뮤니티 공지·기관 활동 | AD-01~AD-13 (13) |
-| 3.27 | **AI 제작 지원** | author-time AI 초안 생성·검토 파이프라인 — `tmp/ai_drafts/` → 사람 리뷰 → content/ 편입 + PassLoop 런타임 계열 | AI-01~AI-46 (45) |
+| 3.27 | **AI 제작 지원** | author-time AI 초안 생성·검토 파이프라인 — `tmp/ai_drafts/` → 사람 리뷰 → content/ 편입 + PassLoop 런타임 계열 + 멀티모델 라우팅·원가 계측 | AI-01~AI-53 (52) |
 | 3.28 | **주관식 연습** | 서술형 답안 작성·자기채점 루브릭·자동저장 | WP-01~WP-08 (8) |
 | 3.29 | **서비스 소개 (랜딩)** | `/landing.html` 정적 소개 페이지 — 시험 카드·체험 데모(퀴즈·학습계획)·설치 CTA·SEO/OG·프로모션 진입점 | LP-01~LP-14 (14) |
 | 3.30 | **개인 맞춤 고도화** | 개념 단위 약점 진단·개인화 스케줄·합격 예측 — 기존 자산(FSRS·BKT·진술 추적·임베딩)의 조합 계층 `src/passloop/core/personalization.js` | PS-01~PS-11 (11) |
@@ -774,6 +774,14 @@
 | AI-44 | 통합 학습 노트 — 분석 뷰 "내 노트" 카드: `reader_notes`(TR-30) 섹션 메모를 최신순 교차 나열(최대 8건, 제목·미리보기·수정시각) + "섹션으로" 버튼으로 `openSubjectSection` 회귀 링크. 메모 부재 시 온보딩 안내, 로컬 전용 (DOC-DSN-56 §3.6) | 🟡 부분 (목록 뷰 완료 — 노트→드릴 진입 훅은 후속) |
 | AI-45 | `ai:verify` — LLM 팩트체크 도구 (설계: DOC-DSN-57 §4.2): 문항(발문·정답·해설)↔인용 ref_md, 교재 섹션 본문↔📌출처 ref_md의 의미적 지지 관계를 LLM으로 판정 (supported/contradicted/unverifiable + 사유). 배치 리포트 + 오류율 기준선 로그. `check:answers`(CQ-06)의 토큰 매칭이 통과시키는 의미적 오류·교재 본문 미검증 공백을 보완 — 샘플링·증분(해시 변경분) 모드로 비용 제어 | 미구현 (로드맵 — DOC-DSN-57 설계안) |
 | AI-46 | **AI 프로비넌스** (설계: DOC-DSN-57 §4.3): `tmp/ai_drafts` → `content/` 편입 시 배치별 산출물을 `tools/ai/provenance_log.jsonl`에 {itemId·batchId·model·date·본문 sha}로 영구 기록 — 편입 시 메타 제거 후에도 AI 기원 추적 유지. 배치 롤백 스코프·`ai:stale` 재검증 타겟팅·모델별 오류율 상관·CQ-08 zero-tolerance 스코프의 기반 | 미구현 (로드맵 — DOC-DSN-57 설계안) |
+
+| AI-47 | **작업 계층·라우팅 정책 정본** (설계: DOC-DSN-64 §5): `runtime|authoring` 표면 × 작업(kind/도구)별 primary 모델·허용 fallback·품질 티어·max output·timeout·배치 허용·개인정보 허용 등급 선언. 단순 분류는 저비용 티어, 법령 검증·최종 검수는 상위 티어로 제한하고 정책 외 임의 모델 호출 금지. 초기에는 정적 배포물 정책 | 미구현 (로드맵 — DOC-DSN-64 설계안) |
+| AI-48 | **공급자 어댑터 표준화** (설계: DOC-DSN-64 §5): Gemini 외 OpenAI Responses API·DeepSeek OpenAI-compatible API 지원. author-time Node/runtime Deno 어댑터는 분리하되 `{text, usage, model, provider, latencyMs}` 반환 계약과 공통 JSON 스키마 검증을 통일. GPT-6 계열은 기존 chat/completions 경로가 아닌 Responses 경로로 연결 | 미구현 (로드맵 — DOC-DSN-64 설계안) |
+| AI-49 | **토큰·원가 사용량 로그** (설계: DOC-DSN-64 §7): runtime은 provider·model·요청/실제 모델·fallback 단계·입력/출력/캐시/추론 토큰·추정 원가·지연·성공/실패 코드를 service-role 전용 로그로 기록, author-time은 `_llm_usage.jsonl`을 동일 필드 계약으로 확장. 프롬프트·응답 본문은 저장 금지, 가격표는 effective-from/to 버전 데이터로 관리. **개정(2026-12-03)**: 원가는 로그 행에 저장하지 않고 분석 시점에 토큰×가격표로 계산 — 가격 정정 소급·Edge/Node 이중 유지 해소 (§7.1 개정) | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포만 대기** — PAT에 edge_functions 권한 부여 후 `supabase functions deploy ai-proxy` 필요) |
+| AI-50 | **예산 상한·회로 차단** (설계: DOC-DSN-64 §5): 기존 사용자별 일일 쿼터(AI-26)에 더해 서비스 전체 일일 추정 원가·모델별 월 예산·작업별 호출 상한과 업스트림 연속 실패 회로 차단을 둔다. Pro 무제한도 서비스 원가 회로 차단은 우회하지 못함 | 미구현 (로드맵 — DOC-DSN-64 설계안) |
+| AI-51 | **모델 평가 하네스** (설계: DOC-DSN-64 §9): 시험별·과목별·문형별 층화 골든셋(초기 100~200건, 이후 확장)으로 JSON 스키마 통과율·인용 유효율·check:answers 통과율·사람 채택률·리뷰 수정률·중복 폐기율·호출당 비용·지연·폴백률을 비교하고 `model_eval_log.jsonl`에 기록. 운영 라우팅은 최소 표본 통과 후에만 허용 | 🟡 부분 (첫 인스턴스 `ai:thinkeval` — thinking on/off 양팔 파일럿, DOC-DSN-64 §10.2. 골든셋 체계화는 후속) |
+| AI-52 | **공급자별 데이터 전송 정책** (설계: DOC-DSN-64 §8): task별 `public-content`·`learning-metadata`·`personal-data`·`facility-sensitive` 등급과 공급자별 허용 등급을 선언. carework 기관·대상자 정보는 승인 공급자+마스킹 후만 전송하고, 학습 사용 가능한 무료 tier는 운영 데이터에 사용 금지. 신규 공급자 활성화 전 개인정보 처리 방침·국외 이전 고지 갱신 | 미구현 (로드맵 — DOC-DSN-64 설계안) |
+| AI-53 | **BYOK·CSP 정합** (설계: DOC-DSN-64 §5): 브라우저 직접 BYOK 지원 공급자 목록을 확정하고 `connect-src`·설정 UI를 일치시킨다. 서버 경유 전용 공급자는 BYOK 선택지에서 제거하거나 비활성 사유를 표시. BYOK 키는 디바이스 로컬 저장·백업/동기 제외 유지. **결정(2026-12-03)**: SPEC WP-07이 문서화한 3개 공급자(openai·anthropic·gemini) 직접 BYOK를 유지하는 방향 — vercel.json connect-src에 api.openai.com·api.anthropic.com 추가해 CSP 정합 해소 | ✅ (CSP 정합 — 배포 반영 시 프로덕션 적용) |
 
 ### 3.28 주관식 연습 자기채점 (Written Practice)
 

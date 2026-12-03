@@ -196,7 +196,10 @@
     "audit:size": "node tools/audit/audit_exam_size.js",
     "audit:scorecard": "node tools/audit/audit_content_scorecard.js",
     "check:provenance": "node tools/check/check_doc_provenance.js",
-    "build:textbook-print": "node tools/build/build_textbook_print.js"
+    "build:textbook-print": "node tools/build/build_textbook_print.js",
+    "ai:thinkeval": "node tools/ai/ai_thinking_eval.js",
+    "ai:cost": "node tools/ai/ai_cost_report.js",
+    "report:ai": "node tools/supabase/report_ai_cost.js"
   },
   "keywords": [
     "cosmetics",

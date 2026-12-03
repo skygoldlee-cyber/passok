@@ -1,5 +1,6 @@
 // src/written-grading.js — 주관식 연습 AI 보조 채점 (설계 §4 2단계)
 // @spec WP-07~08
+// @spec AI-53 — BYOK 3공급자(openai·anthropic·gemini) 직접 호출 지원, vercel.json connect-src 정합
 // ============================================================
 // 사용자 제공 API 키로 브라우저에서 LLM을 직접 호출해 서술·계산형 답안을
 // 채점기준(rubric) 항목별로 평가한다. 공급자 계약은 tools/ai/llm_client.js와

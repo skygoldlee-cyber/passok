@@ -411,7 +411,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `npm run scaffold:exam` | `node tools/build/scaffold_exam.js` | 신규 시험 팩 스캐폴더 (Phase B, MULTI_EXAM_DB_DESIGN §7) |
 | `npm run scaffold:chapter` | `node tools/build/scaffold_chapter.js` | 참조자료→교재 챕터 스캐폴더 (CS-11 도출 계약) |
 
-### `report:*` — 8개
+### `report:*` — 9개
 
 | 스크립트 | 실행 내용 | 설명 |
 |---|---|---|
@@ -423,6 +423,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `npm run report:user` | `node tools/check/user_report.js` | 사용자 조회 리포트 (ADMIN_DESIGN.md §5 Phase 1) |
 | `npm run report:glossary` | `node tools/build/extract_glossary_candidates.js` | 따옴표 정의 + 항목 기호 정의 + 교재 헤딩 정의 |
 | `npm run report:pro` | `node tools/check/pro_report.js` | Pro 현황 리포트 (AD-09) |
+| `npm run report:ai` | `node tools/supabase/report_ai_cost.js` | runtime ai_usage_logs 사용량·원가 리포트 (AI-49) |
 
 ### `admin:*` — 4개
 
@@ -433,7 +434,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `npm run admin:discord` | `node tools/deploy/register_admin_bot.js` | Discord 슬래시 명령 일괄 등록 (AD-11) |
 | `npm run admin:facility-backup` | `node tools/supabase/dump_facility.js` | 기관(facility) 테이블 백업·복원 (DOC-RBK-24 §2~§3 절차 도구) |
 
-### `ai:*` — 22개
+### `ai:*` — 24개
 
 | 스크립트 | 실행 내용 | 설명 |
 |---|---|---|
@@ -459,6 +460,8 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `npm run ai:adphrases` | `node tools/ai/ai_adphrases.js` | 광고문구 사전 확장 후보 초안 생성 (cosmetic 전용 — ad-lint.js 사전) |
 | `npm run ai:adoption` | `node tools/ai/ai_adoption.js` | AI 배치 채택률 리포트 |
 | `npm run ai:proxy:secrets` | `node tools/supabase/sync_ai_proxy_secrets.js` | .env의 AI 프록시 설정을 Supabase secrets로 동기화 |
+| `npm run ai:thinkeval` | `node tools/ai/ai_thinking_eval.js` | thinkingBudget 3개 arm(default/low/off) 비교 실험 하네스 |
+| `npm run ai:cost` | `node tools/ai/ai_cost_report.js` | author-time LLM 사용량·원가 리포트 (AI-49) |
 
 ---
 

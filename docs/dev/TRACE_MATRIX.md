@@ -4,8 +4,8 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: 7299c11a43ee4dc2
-> 생성: 2026-12-02 · 원천: SPEC.md(795개 ID) + @spec 태그 + 문서 헤더
+> 입력 해시: f0c9892eb8c2b813
+> 생성: 2026-12-03 · 원천: SPEC.md(802개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
 |----|------|------|
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 795개 — 문서 연결 563 · 소스 연결 653 · 테스트 연결 696 · 보고서 연결 109
+**커버리지 요약**: 요구사항 802개 — 문서 연결 571 · 소스 연결 656 · 테스트 연결 699 · 보고서 연결 109
 
 ---
 
@@ -313,9 +313,9 @@
 | CQ-03 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_card_quality.js | tests/unit/gates/audit-quality.test.js | — | — |
 | CQ-04 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_card_quality.js | tests/unit/gates/audit-quality.test.js | — | — |
 | CQ-05 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_combo.js<br>tools/check/check_combo_pilot.js | tests/unit/gates/audit-quality.test.js | — | — |
-| CQ-06 | ✅ | 테스트 | DOC-DSN-33<br>DOC-DSN-57 | tools/check/check_answer_overlap.js<br>tools/sync/fix_answer_quotes.js<br>tools/sync/fix_citation_targets.js | tests/unit/gates/answer-overlap.test.js | — | — |
-| CQ-07 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-59<br>DOC-DSN-60<br>…외 2개 | — | — | — | — |
-| CQ-08 | 미구현 (로드맵 — DOC-DSN-57 설계안, AI-46 의존) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58 | — | — | — | — |
+| CQ-06 | ✅ | 테스트 | DOC-DSN-33<br>DOC-DSN-57<br>DOC-DSN-64 | tools/check/check_answer_overlap.js<br>tools/sync/fix_answer_quotes.js<br>tools/sync/fix_citation_targets.js | tests/unit/gates/answer-overlap.test.js | — | — |
+| CQ-07 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-59<br>DOC-DSN-60<br>…외 3개 | — | — | — | — |
+| CQ-08 | 미구현 (로드맵 — DOC-DSN-57 설계안, AI-46 의존) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
 
 ## 3.18 Formula OS — 실전 배합 작업실
 
@@ -529,7 +529,7 @@
 | ID | 상태 | 검증 수단 | 문서 | 소스 | 테스트 | 보고서 | 출처 |
 |----|------|-----------|------|------|--------|--------|------|
 | AI-01 | ✅ | 테스트 | DOC-DSN-53<br>DOC-RBK-16 | tools/ai/ai_apply.js<br>tools/ai/ai_ce06_refine.js<br>tools/ai/ai_textbook.js<br>tools/ai/lib/ai_common.js<br>…외 1개 | tests/unit/content/ai-textbook.test.js<br>tests/unit/content/ai-tools.test.js | — | — |
-| AI-02 | ✅ | 테스트 | DOC-RBK-16 | tools/ai/ai_distractors.js<br>tools/ai/ai_draft_questions.js<br>tools/ai/ai_explain.js<br>tools/ai/ai_lint.js<br>…외 5개 | tests/unit/content/ai-tools.test.js | — | — |
+| AI-02 | ✅ | 테스트 | DOC-DSN-64<br>DOC-RBK-16 | tools/ai/ai_distractors.js<br>tools/ai/ai_draft_questions.js<br>tools/ai/ai_explain.js<br>tools/ai/ai_lint.js<br>…외 5개 | tests/unit/content/ai-tools.test.js | — | — |
 | AI-03 | ✅ | 테스트 | DOC-DSN-57<br>DOC-RBK-16 | tools/ai/ai_draft_questions.js<br>tools/ai/ai_explain.js<br>tools/ai/ai_stmt_feedback.js<br>tools/ai/ai_textbook.js<br>…외 2개 | tests/unit/content/ai-textbook.test.js<br>tests/unit/content/ai-tools.test.js | — | — |
 | AI-04 | ✅ | 테스트 | DOC-RBK-16 | tools/ai/ai_apply.js<br>tools/ai/ai_explain.js | tests/unit/content/ai-tools.test.js | — | — |
 | AI-05 | ✅ | 테스트 | DOC-RBK-16 | tools/ai/ai_apply.js<br>tools/ai/ai_draft_questions.js<br>tools/ai/lib/textbook.js | tests/unit/content/ai-tools.test.js | — | — |
@@ -552,18 +552,18 @@
 | AI-22 | ✅ | 테스트 | DOC-RBK-16 | src/content/data-loader.js<br>tools/ai/ai_cards.js | tests/unit/content/ai-tools.test.js | — | — |
 | AI-23 | ✅ | 테스트 | DOC-DSN-57<br>DOC-RBK-16 | tools/ai/ai_adoption.js | tests/unit/content/ai-tools.test.js | — | — |
 | AI-24 | ✅ | 테스트 | DOC-DSN-53 | tools/ai/ai_textbook.js | tests/unit/content/ai-textbook.test.js | — | — |
-| AI-25 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-USR-18 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/unit/engine/ai-client.test.js | — | — |
-| AI-26 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-USR-18 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
-| AI-27 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-USR-18 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
-| AI-28 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-USR-18 | src/ai/ai-client.js<br>src/telemetry/usage-telemetry.js | tests/unit/engine/ai-client.test.js | — | — |
-| AI-29 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 2개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
-| AI-30 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 1개 | src/ai/ai-client.js<br>src/ai/gen-gate.js<br>tools/supabase/functions/ai-proxy/index.ts | tests/unit/engine/ai-client.test.js<br>tests/unit/engine/gen-gate.test.js | — | — |
+| AI-25 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/unit/engine/ai-client.test.js | — | — |
+| AI-26 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
+| AI-27 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
+| AI-28 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | src/ai/ai-client.js<br>src/telemetry/usage-telemetry.js | tests/unit/engine/ai-client.test.js | — | — |
+| AI-29 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 3개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
+| AI-30 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 2개 | src/ai/ai-client.js<br>src/ai/gen-gate.js<br>tools/supabase/functions/ai-proxy/index.ts | tests/unit/engine/ai-client.test.js<br>tests/unit/engine/gen-gate.test.js | — | — |
 | AI-32 | ✅ | 테스트 | — | src/study/spaced-repetition.js<br>tools/ai/ai_seed_eval.js<br>tools/ai/lib/difficulty.js | tests/dom/study/study-spacedrep.dom.test.js<br>tests/unit/engine/seed-eval.test.js | — | — |
 | AI-33 | ✅ | 테스트 | — | — | tests/dom/study/study-aicoach.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
 | AI-34 | ✅ | 테스트 | — | src/study/weak-items.js | tests/unit/engine/weak-items.test.js | — | — |
 | AI-35 | ✅ | 테스트 | — | — | tests/dom/study/study-aicoach.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
 | AI-36 | ✅ | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | — | tests/dom/study/study-aicoach.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
-| AI-37 | ✅ | 테스트 | — | src/ai/gen-gate.js | tests/unit/engine/gen-gate.test.js | — | — |
+| AI-37 | ✅ | 테스트 | DOC-DSN-64 | src/ai/gen-gate.js | tests/unit/engine/gen-gate.test.js | — | — |
 | AI-38 | ✅ | 테스트 | — | — | tests/unit/engine/ai-client.test.js | — | — |
 | AI-39 | ✅ | 테스트 | — | tools/ai/ai_trap.js<br>tools/ai/lib/traps.js<br>tools/build/plugins/exams.plugin.js | tests/unit/ai/traps.test.js | — | — |
 | AI-40 | 🟡 부분 (단계 2 — 실제 백업 데이터 valid 판정 후 계수 확정) | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | src/passloop/core/mastery.js<br>src/passloop/index.js<br>src/passloop/ports.js<br>src/study/passloop-adapter.js<br>…외 2개 | tests/dom/study/study-mastery.dom.test.js<br>tests/unit/passloop/mastery.test.js | — | — |
@@ -571,8 +571,15 @@
 | AI-42 | 미구현 (로드맵) | 문서 검토 | DOC-DSN-56<br>DOC-DSN-58 | — | — | — | — |
 | AI-43 | 🟡 부분 (도구·런타임 완료 — 정본 편입 후 노출 검증) | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | src/reader/quickcheck.js<br>tools/ai/ai_quickcheck.js | tests/dom/reader/quickcheck.dom.test.js | — | — |
 | AI-44 | 🟡 부분 (목록 뷰 완료 — 노트→드릴 진입 훅은 후속) | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | — | tests/dom/study/study-notes.dom.test.js | — | — |
-| AI-45 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58 | — | — | — | — |
-| AI-46 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58 | — | — | — | — |
+| AI-45 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
+| AI-46 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
+| AI-47 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
+| AI-48 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
+| AI-49 | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포만 대기** — PAT에 edge_functions 권한 부여 후 `supabase functions deploy ai-proxy` 필요) | 테스트 | DOC-DSN-64 | tools/ai/ai_cost_report.js<br>tools/ai/lib/cost_calc.js<br>tools/supabase/report_ai_cost.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-50 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
+| AI-51 | 🟡 부분 (첫 인스턴스 `ai:thinkeval` — thinking on/off 양팔 파일럿, DOC-DSN-64 §10.2. 골든셋 체계화는 후속) | 테스트 | DOC-DSN-64 | tools/ai/ai_thinking_eval.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-52 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
+| AI-53 | ✅ (CSP 정합 — 배포 반영 시 프로덕션 적용) | 테스트 | DOC-DSN-64 | src/written/written-grading.js | tests/unit/app/security.test.js | — | — |
 
 ## 3.28 주관식 연습 자기채점
 
@@ -1206,6 +1213,7 @@
 | DOC-DSN-61 | docs/dev/design/WEBTOON_TEXTBOOK_DESIGN.md | AI-29, CQ-07, CS-13, DA-15, ID-05, SO-01, SO-06, ST-01, ST-02, ST-03, ST-04, ST-05, ST-06, ST-07, TR-27, WT-01, WT-02, WT-03, WT-04, WT-05, WT-06, WT-07, WT-08, WT-09, WT-10 |
 | DOC-DSN-62 | docs/dev/design/FRONTEND_SCALING_REVIEW.md | DA-13, DA-15, S-05 |
 | DOC-DSN-63 | docs/dev/design/GATE_EFFICIENCY_REFORM.md | CQ-07, DA-15, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-08 |
+| DOC-DSN-64 | docs/dev/design/LLM_MULTI_MODEL_DESIGN.md | AI-02, AI-25, AI-26, AI-27, AI-28, AI-29, AI-30, AI-37, AI-45, AI-46, AI-47, AI-48, AI-49, AI-50, AI-51, AI-52, AI-53, CQ-06, CQ-07, CQ-08 |
 | DOC-IDX-01 | docs/README.md | — |
 | DOC-IDX-02 | docs/exams/cosmetic/README.md | — |
 | DOC-IDX-03 | docs/assets/README.md | — |

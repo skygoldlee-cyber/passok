@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "doc": "LLM 모델 가격표 정본 — AI-49 (DOC-DSN-64 §7.2). 단가는 USD/1M tokens. effectiveFrom~To(미포함) 버전 관리 — 가격 변경 시 기존 행에 effectiveTo를 닫고 새 행을 추가한다 (과거 로그 소급 오염 방지). thinking 토큰은 output에 합산 과금되는 것이 Gemini 계약.",
+    "updated": "2026-12-03"
+  },
+  "prices": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "inputPerMtok": 0.75,
+      "outputPerMtok": 3.75,
+      "effectiveFrom": "2026-10-01",
+      "effectiveTo": "2026-12-31",
+      "note": "2026년 프로모션가 — 출력은 thinking 토큰 포함 과금"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "inputPerMtok": 1.5,
+      "outputPerMtok": 7.5,
+      "effectiveFrom": "2026-12-31",
+      "effectiveTo": null,
+      "note": "2027 표준가 — 프로모션 종료로 2배"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "inputPerMtok": 0.15,
+      "outputPerMtok": 0.6,
+      "effectiveFrom": "2024-07-18",
+      "effectiveTo": null,
+      "note": "author-time 과거 로그(gpt-4o-mini dry-run 외 실호출 없음) 대조용"
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-4-5-20251001",
+      "inputPerMtok": 1.0,
+      "outputPerMtok": 5.0,
+      "effectiveFrom": "2025-10-01",
+      "effectiveTo": null,
+      "note": "미확인 스냅샷 — 실제 청구 전 공식 가격 확인 필요"
+    }
+  ]
+}

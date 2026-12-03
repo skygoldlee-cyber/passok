@@ -1,0 +1,130 @@
+// tests/unit/ai/llm-cost.test.js — LLM 원가 계산·평가 하네스 순수부 (AI-49, AI-51)
+// @spec AI-49 — 가격표 effectiveFrom~To 버전·공급자 usage 정규화·thinking 출력 합산 과금·미등록 모델 unpriced
+// @spec AI-51 — 평가 하네스 기계 채점 순수부 (환각 숫자 프록시·문장 수·초안 파서 적합성 채점)
+
+import { test, describe, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const _tmpDirs = [];
+after(() => { for (const d of _tmpDirs) fs.rmSync(d, { recursive: true, force: true }); });
+function tmpDir() { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'llmcost-')); _tmpDirs.push(d); return d; }
+
+const require = createRequire(import.meta.url);
+const { costOf, priceFor, normalizeUsage } = require('../../../tools/ai/lib/cost_calc.js');
+const { gradeDraft, sentenceCount, foreignNumbers } = require('../../../tools/ai/ai_thinking_eval.js');
+
+const GEMINI_USAGE = { promptTokenCount: 1000, candidatesTokenCount: 200, thoughtsTokenCount: 300 };
+
+describe('normalizeUsage — 공급자별 usage 정규화 (AI-49)', () => {
+    test('gemini — promptTokenCount/candidatesTokenCount/thoughtsTokenCount', () => {
+        const n = normalizeUsage('gemini', GEMINI_USAGE);
+        assert.deepEqual(n, { inputTokens: 1000, outputTokens: 200, thinkingTokens: 300 });
+    });
+    test('openai — prompt_tokens/completion_tokens + reasoning_details', () => {
+        const n = normalizeUsage('openai', { prompt_tokens: 500, completion_tokens: 100, completion_tokens_details: { reasoning_tokens: 50 } });
+        assert.deepEqual(n, { inputTokens: 500, outputTokens: 100, thinkingTokens: 50 });
+    });
+    test('anthropic — input_tokens/output_tokens', () => {
+        const n = normalizeUsage('anthropic', { input_tokens: 700, output_tokens: 150 });
+        assert.deepEqual(n, { inputTokens: 700, outputTokens: 150, thinkingTokens: 0 });
+    });
+    test('usage 부재 — 0으로 정규화 (throw 없음)', () => {
+        assert.deepEqual(normalizeUsage('gemini', undefined), { inputTokens: 0, outputTokens: 0, thinkingTokens: 0 });
+    });
+});
+
+describe('priceFor — effectiveFrom~To 버전 해석 (AI-49)', () => {
+    test('프로모션 기간 — 2026-12-30은 $0.75/$3.75', () => {
+        const p = priceFor('gemini', 'gemini-3.8-flash', '2026-12-30T00:00:00Z');
+        assert.equal(p.inputPerMtok, 0.75);
+        assert.equal(p.outputPerMtok, 3.75);
+    });
+    test('표준가 — 2027-01-01부터 $1.5/$7.5 (effectiveTo 경계 배타)', () => {
+        const p = priceFor('gemini', 'gemini-3.8-flash', '2027-01-01T00:00:00Z');
+        assert.equal(p.inputPerMtok, 1.5);
+        assert.equal(p.outputPerMtok, 7.5);
+    });
+    test('미등록 모델 — null (0원 오인 방지)', () => {
+        assert.equal(priceFor('gemini', 'no-such-model', '2026-12-01'), null);
+    });
+});
+
+describe('costOf — 추정 원가 (AI-49)', () => {
+    test('thinking은 출력에 합산 과금 — billed = input×단가 + (output+thinking)×단가', () => {
+        // 입력 1000×0.75/1M + 출력 (200+300)×3.75/1M = 0.00075 + 0.001875
+        const c = costOf('gemini', 'gemini-3.8-flash', GEMINI_USAGE, '2026-12-01T00:00:00Z');
+        assert.ok(Math.abs(c.costUsd - (0.00075 + 0.001875)) < 1e-9, `cost=${c.costUsd}`);
+    });
+    test('2027 표준가는 동일 사용량의 정확히 2배', () => {
+        const a = costOf('gemini', 'gemini-3.8-flash', GEMINI_USAGE, '2026-12-01T00:00:00Z');
+        const b = costOf('gemini', 'gemini-3.8-flash', GEMINI_USAGE, '2027-01-15T00:00:00Z');
+        assert.ok(Math.abs(b.costUsd - a.costUsd * 2) < 1e-9);
+    });
+    test('미등록 모델 — costUsd null + unpriced 플래그', () => {
+        const c = costOf('gemini', 'future-model-x', GEMINI_USAGE);
+        assert.equal(c.costUsd, null);
+        assert.equal(c.unpriced, true);
+    });
+});
+
+describe('foreignNumbers — 미입력 숫자 환각 프록시 (AI-51)', () => {
+    test('입력에 없는 2자리+ 숫자만 검출', () => {
+        const out = foreignNumbers('정답은 42이고 기간은 30일입니다', '문항에 42가 나옴');
+        assert.deepEqual(out, ['30']);
+    });
+    test('입력에 있는 숫자·1자리 숫자는 미검출', () => {
+        assert.deepEqual(foreignNumbers('7%에서 14%로', '7%와 14%가 근거'), []);
+    });
+});
+
+describe('sentenceCount — 문장 수 프록시 (AI-51)', () => {
+    test('종결어미+마침표 기준 카운트', () => {
+        assert.ok(sentenceCount('정답입니다. 오답은 틀렸습니다.') >= 2);
+    });
+    test('빈 문자열도 throw 없이 1 반환', () => {
+        assert.equal(sentenceCount(''), 1);
+    });
+});
+
+describe('gradeDraft — 초안 기계 채점 (AI-51)', () => {
+    function fixtureBook() {
+        // 40라인 교재 — 인용 L30은 유효, L99는 범위 초과
+        const f = path.join(tmpDir(), 'book.md');
+        fs.writeFileSync(f, Array.from({ length: 40 }, (_, i) => `라인 ${i + 1}`).join('\n'));
+        return f;
+    }
+    const DRAFT = `### Q1. 고령사회 기준으로 옳은 것은?
+① 3% ② 5% ③ 7% ④ 14% ⑤ 30%
+
+**Q1답**
+> **정답: ④**
+> **근거 라인: L30**
+> **해설**: 14% 이상이면 고령사회이다.
+`;
+    test('정상 초안 — 파서 적합·인용 유효·규칙 위반 0', () => {
+        const g = gradeDraft(DRAFT, fixtureBook());
+        assert.equal(g.generated, 1);
+        assert.equal(g.parserOk, 1);
+        assert.equal(g.citationValid, 1);
+        assert.equal(g.citationTotal, 1);
+        assert.equal(g.forbiddenStems, 0);
+        assert.equal(g.negativeStems, 0);
+    });
+    test('인용 범위 초과·금지 발문·부정 발문 검출', () => {
+        const bad = DRAFT.replace('L30', 'L99')
+            .replace('고령사회 기준으로 옳은 것은?', '아래 본문에서 옳지 않은 것은?');
+        const g = gradeDraft(bad, fixtureBook());
+        assert.equal(g.citationValid, 0, 'L99는 40라인 파일에서 무효');
+        assert.equal(g.forbiddenStems, 1, '본문·아래 금지 표현');
+        assert.equal(g.negativeStems, 1, '옳지 않은 부정 발문');
+    });
+    test('파싱 불가 텍스트도 throw 없이 0 집계', () => {
+        const g = gradeDraft('이것은 문제 형식이 아닌 텍스트', fixtureBook());
+        assert.equal(g.generated, 0);
+        assert.equal(g.parserOk, 0);
+    });
+});

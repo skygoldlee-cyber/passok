@@ -347,8 +347,17 @@ const KINDS: Record<string, {
     },
 };
 
-async function callGemini(prompt: string, system: string, schema: object, maxTokens: number): Promise<unknown | null> {
+type GeminiCall = {
+    parsed: unknown | null;
+    usage: { input: number; output: number; thinking: number; cacheRead: number };
+    latencyMs: number;
+    status: "success" | "schema_error" | "http";
+};
+
+async function callGemini(prompt: string, system: string, schema: object, maxTokens: number): Promise<GeminiCall> {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+    const t0 = Date.now();
+    const zero = { input: 0, output: 0, thinking: 0, cacheRead: 0 };
     const res = await fetch(url, {
         method: "POST",
         headers: { "x-goog-api-key": GOOGLE_API_KEY, "Content-Type": "application/json" },
@@ -363,14 +372,33 @@ async function callGemini(prompt: string, system: string, schema: object, maxTok
             },
         }),
     });
-    if (!res.ok) return null; // 업스트림 오류 본문은 로그하지 않는다
+    const latencyMs = Date.now() - t0;
+    if (!res.ok) return { parsed: null, usage: zero, latencyMs, status: "http" }; // 업스트림 오류 본문은 로그하지 않는다
     const data = await res.json();
+    // AI-49 — usageMetadata 계측 (프롬프트·응답 본문이 아니라 토큰 수만)
+    const um = data?.usageMetadata ?? {};
+    const usage = {
+        input: Number(um.promptTokenCount) || 0,
+        output: Number(um.candidatesTokenCount) || 0,
+        thinking: Number(um.thoughtsTokenCount) || 0,
+        cacheRead: Number(um.cachedContentTokenCount) || 0,
+    };
     const text = ((data?.candidates?.[0]?.content?.parts) ?? [])
         .map((p: { text?: string }) => p.text ?? "").join("");
     try {
-        return JSON.parse(text);
+        return { parsed: JSON.parse(text), usage, latencyMs, status: "success" };
     } catch {
-        return null;
+        return { parsed: null, usage, latencyMs, status: "schema_error" };
+    }
+}
+
+/** AI-49 — 호출 메타데이터 기록. 실패해도 사용자 응답을 막지 않는다 (분석용 부가 로그) */
+// deno-lint-ignore no-explicit-any — supabase-js 클라이언트의 thenable builder는 구조적 타입이 안 맞아 any로 받음
+async function logUsage(admin: any, row: object): Promise<void> {
+    try {
+        await admin.from("ai_usage_logs").insert(row);
+    } catch {
+        // 로그 실패는 서비스 실패가 아니다 — 계측이 사용자 경로를 깨면 안 됨
     }
 }
 
@@ -422,9 +450,25 @@ Deno.serve(async (req: Request) => {
         return json({ ok: false, code: "quota", remaining: 0 }, 429);
     }
 
-    // 5) Gemini 호출 → 정규화 응답
-    const raw = await callGemini(prompt, k.system, k.schema, k.maxTokens ?? MAX_OUTPUT_TOKENS);
-    const result = raw && k.read(raw);
+    // 5) Gemini 호출 → 정규화 응답 (+ AI-49 사용량 메타데이터 기록)
+    const call = await callGemini(prompt, k.system, k.schema, k.maxTokens ?? MAX_OUTPUT_TOKENS);
+    const result = call.parsed && k.read(call.parsed);
+    await logUsage(admin, {
+        user_id: user.id,
+        surface: "runtime",
+        kind,
+        provider: "gemini",
+        model: GEMINI_MODEL,
+        requested_model: GEMINI_MODEL,
+        fallback_step: 0,
+        input_tokens: call.usage.input,
+        output_tokens: call.usage.output,
+        thinking_tokens: call.usage.thinking,
+        cache_read_tokens: call.usage.cacheRead,
+        latency_ms: call.latencyMs,
+        status: result ? call.status : (call.status === "success" ? "schema_error" : call.status),
+        error_code: result ? null : "upstream",
+    });
     if (!result) return json({ ok: false, code: "upstream" }, 502);
     return json({ ok: true, ...result, remaining: isPro ? null : remaining });
 });

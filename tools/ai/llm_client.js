@@ -19,6 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const { DRAFT_DIR } = require('./lib/ai_common.js');
+const { costOf } = require('./lib/cost_calc.js');
 
 const PROVIDERS = {
     openai: {
@@ -57,9 +58,13 @@ const PROVIDERS = {
         modelEnv: 'GEMINI_MODEL',
         defaultModel: 'gemini-3.8-flash',
         // key는 쿼리 파라미터 — buildUrl에서 처리
-        buildBody: (model, system, prompt) => ({
+        // thinkingBudget: 미설정 시 generationConfig 자체를 넣지 않아 기존 동작 동일.
+        // GEMINI_THINKING_BUDGET env 또는 complete() opts.thinkingBudget으로 제어
+        // (0=thinking 끔 — DOC-DSN-64 §10.1: 과금 출력의 38.9%가 thinking인 실측에서 온 절감 레버)
+        buildBody: (model, system, prompt, maxTokens, thinkingBudget) => ({
             contents: [{ parts: [{ text: prompt }] }],
             ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+            ...(thinkingBudget != null ? { generationConfig: { thinkingConfig: { thinkingBudget } } } : {}),
         }),
         headers: () => ({}),
         extract: j => ({
@@ -96,7 +101,16 @@ function logUsage(rec) {
  * 텍스트 완성. dryRun/키 부재 시 API를 호출하지 않고 {dryRun:true} 반환.
  * @returns {Promise<{text,usage}|{dryRun:true,prompt:string}>}
  */
-async function complete(prompt, { system, maxTokens = 2000, dryRun = false, retries = 3 } = {}) {
+/** thinkingBudget 해석 — opts 우선, 없으면 GEMINI_THINKING_BUDGET env. 둘 다 없으면 null(미설정=기존 동작) */
+function resolveThinkingBudget(opt) {
+    if (opt != null) return opt;
+    const env = process.env.GEMINI_THINKING_BUDGET;
+    if (env == null || env === '') return null;
+    const n = parseInt(env, 10);
+    return Number.isFinite(n) ? n : null;
+}
+
+async function complete(prompt, { system, maxTokens = 2000, dryRun = false, retries = 3, thinkingBudget } = {}) {
     const prov = PROVIDERS[providerName()];
     if (!prov) throw new Error(`지원하지 않는 AI_PROVIDER: ${providerName()}`);
     if (dryRun || !apiKey()) {
@@ -104,8 +118,9 @@ async function complete(prompt, { system, maxTokens = 2000, dryRun = false, retr
         return { dryRun: true, prompt };
     }
     const model = modelName();
+    const budget = resolveThinkingBudget(thinkingBudget);
     const url = prov.buildUrl ? prov.buildUrl(model, apiKey()) : prov.url;
-    const body = prov.buildBody(model, system, prompt, maxTokens);
+    const body = prov.buildBody(model, system, prompt, maxTokens, budget);
     const headers = { 'Content-Type': 'application/json', ...prov.headers(apiKey()) };
 
     let lastErr;
@@ -120,7 +135,14 @@ async function complete(prompt, { system, maxTokens = 2000, dryRun = false, retr
             if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
             const json = await res.json();
             const out = prov.extract(json);
-            logUsage({ provider: providerName(), model, usage: out.usage, promptChars: prompt.length });
+            // AI-49 — 정규화 토큰·추정 원가를 로그에 동봉 (원시 usage도 유지 — 재계산 대비)
+            const cost = costOf(providerName(), model, out.usage);
+            logUsage({
+                provider: providerName(), model, usage: out.usage, promptChars: prompt.length,
+                inputTokens: cost.inputTokens, outputTokens: cost.outputTokens, thinkingTokens: cost.thinkingTokens,
+                ...(cost.costUsd != null ? { costUsd: +cost.costUsd.toFixed(8) } : { unpriced: true }),
+                ...(budget != null ? { thinkingBudget: budget } : {}),
+            });
             return { text: out.text, usage: out.usage };
         } catch (e) {
             lastErr = e;

@@ -1,5 +1,6 @@
 // tests/unit/security.test.js — 보안 불변식 (정적 검증)
 // @spec S-01,S-07,S-08
+// @spec AI-53 — CSP connect-src ↔ BYOK 공급자 endpoint 정합
 // CSP script-src 정책, 배포 보안 헤더, window 브리지 위임 경로를 고정한다.
 
 import { test } from 'node:test';
@@ -96,3 +97,14 @@ test('S-08: HTML의 data-click 핸들러명이 브리지·네임스페이스에 
   });
   assert.deepEqual(missing, [], `해석 불가 핸들러: ${missing.join(', ')}`);
 });
+
+test('AI-53: connect-src가 BYOK 공급자 endpoint와 정합이다 (openai·anthropic·gemini)', () => {
+  const csp = headerValue('Content-Security-Policy') || '';
+  const connectSrc = (csp.match(/connect-src([^;]*)/) || [, ''])[1];
+  // src/written/written-grading.js PROVIDERS의 브라우저 직접 호출 호스트 —
+  // CSP에 없으면 배포 환경에서 해당 BYOK 공급자가 차단된다 (문서화 계약 WP-07과 불일치)
+  for (const host of ['https://api.openai.com', 'https://api.anthropic.com', 'https://generativelanguage.googleapis.com']) {
+    assert.ok(connectSrc.includes(host), `connect-src에 ${host} 없음`);
+  }
+});
+

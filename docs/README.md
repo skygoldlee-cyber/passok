@@ -93,11 +93,11 @@ docs/
 ├── README.md                    ← 본 파일 (문서 인덱스 + 읽기 순서)
 ├── DOC_CONVENTIONS.md           ← 문서 규약 정본 — 분류·명칭·배치·헤더·ID·생명주기 (DOC-DEV-08)
 ├── CODE_CONVENTIONS.md          ← 코드 규약 정본 — 파일 계층·명칭·금지 패턴·추적성 (DOC-DEV-09)
-├── dev/                         ← 플랫폼 공통 개발 문서 (116개)
+├── dev/                         ← 플랫폼 공통 개발 문서 (117개)
 │   ├── 수위 문서 (6개)         ← ARCHITECTURE·SPEC·CHANGES·TRACE_MATRIX·COMPLEXITY_BACKLOG·UIUX_외주전달_패키지
 │   ├── adr/                   ← 아키텍처 결정 기록 (20개 — README + ADR 19건)
 │   ├── runbooks/              ← 실행 절차·운영 런북 (25개)
-│   ├── design/                ← 설계·계획·평가 문서 (41개)
+│   ├── design/                ← 설계·계획·평가 문서 (42개)
 │   ├── reference/             ← 명세·로직·참조 문서 (19개 + images/)
 │   └── evals/                 ← 프로젝트 평가 보고서 아카이브 (4개 — §9 스냅샷 이력)
 ├── user/                      ← 앱 공용 사용자 문서 (2개 — 사용자 매뉴얼·개인정보처리방침 + images/ — 런타임 fetch·배포 대상)
@@ -248,6 +248,7 @@ UI/UX 작업의 문서 계열 — 역할 분담과 읽기 순서는 "무엇을(S
 | [WEBTOON_TEXTBOOK_DESIGN.md](dev/design/WEBTOON_TEXTBOOK_DESIGN.md) | 웹툰형·이야기형 교재 개선 설계 — 화자 모델 webtoon.json v2 주입·슬롯 id 주소 체계·표면 역할 분리·오답→컷 연동·생성형 컷 삽화(배경 생성+SVG 합성) (DOC-DSN-61, 설계안, WT-01~10) |
 | [FRONTEND_SCALING_REVIEW.md](dev/design/FRONTEND_SCALING_REVIEW.md) | 프론트엔드 확장성 검토 — Astryx·shadcn/ui 적합성 판정(React 전용 불가) + Vanilla ESM 한계 실측 진단 + 무-빌드 유지 A→B→C→D 점진 경로 (DOC-DSN-62, 검토 보고서) |
 | [GATE_EFFICIENCY_REFORM.md](dev/design/GATE_EFFICIENCY_REFORM.md) | 게이트 효율 개혁 설계 — 검출형·신선도형·예방형 3분류, pre-commit 자동 재생성 + P0 압축 + 우회 게이트 재설계 (DOC-DSN-63, 설계안, GT-01~08) |
+| [LLM_MULTI_MODEL_DESIGN.md](dev/design/LLM_MULTI_MODEL_DESIGN.md) | 멀티모델 LLM 라우팅 설계 — 기존 ai-proxy·tools/ai 분리 확장, 공급자 어댑터·원가 계측·평가 하네스·데이터 전송 정책 (DOC-DSN-64, 설계안, AI-47~53) |
 | [CHANGES.md](dev/CHANGES.md) | 코드 변경 이력 (Changelog) — 변경의 이유와 맥락 |
 
 ### 제품 전략·기획
@@ -475,6 +476,7 @@ UI/UX 작업의 문서 계열 — 역할 분담과 읽기 순서는 "무엇을(S
 | DOC-DSN-61 | `docs/dev/design/WEBTOON_TEXTBOOK_DESIGN.md` |
 | DOC-DSN-62 | `docs/dev/design/FRONTEND_SCALING_REVIEW.md` |
 | DOC-DSN-63 | `docs/dev/design/GATE_EFFICIENCY_REFORM.md` |
+| DOC-DSN-64 | `docs/dev/design/LLM_MULTI_MODEL_DESIGN.md` |
 | DOC-REF-01 | `docs/dev/reference/COMBO_STUDY_STRATEGY.md` |
 | DOC-REF-02 | `docs/dev/reference/DEV_ENVIRONMENT.md` |
 | DOC-REF-03 | `docs/dev/reference/FLASHCARD_LOGIC.md` |

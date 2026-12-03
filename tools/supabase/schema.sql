@@ -291,6 +291,45 @@ revoke execute on function public.ai_usage_consume(uuid, text) from anon, public
 grant execute on function public.ai_usage_consume(uuid, text) to service_role;
 
 -- ============================================================
+-- ai_usage_logs: AI 호출 상세 메타데이터 (AI-49 — LLM_MULTI_MODEL_DESIGN §7.1)
+--   - ai_usage(카운터)와 분리된 분석용 로그 — provider·model·토큰·지연·성공/실패
+--   - 비용(cost)은 저장하지 않는다: 토큰이 원본 데이터이고, 원가는 분석 시점에
+--     llm_prices.json effectiveFrom~To 버전으로 계산한다 — 가격 정정이 소급
+--     적용되고 Edge/Node 간 가격표 이중 유지 문제가 없음 (설계 §7.1 개정)
+--   - 프롬프트·응답 본문·문항 원문·수험생 답안은 절대 저장하지 않는다
+--     (AI_COACH_DESIGN §2 프라이버시 계약 — 메타데이터만)
+--   - 정책 없음 = 클라이언트 전면 차단, service_role(Edge Function)만 기록
+-- ============================================================
+create table if not exists public.ai_usage_logs (
+  id                bigint generated always as identity primary key,
+  user_id           uuid not null references auth.users(id) on delete cascade,
+  surface           text not null default 'runtime'
+                    check (surface in ('runtime')),
+  kind              text not null check (char_length(kind) between 1 and 40),
+  provider          text not null check (char_length(provider) between 1 and 40),
+  model             text not null check (char_length(model) between 1 and 120),
+  requested_model   text check (requested_model is null or char_length(requested_model) between 1 and 120),
+  fallback_step     int not null default 0 check (fallback_step >= 0),
+  input_tokens      int not null default 0 check (input_tokens >= 0),
+  output_tokens     int not null default 0 check (output_tokens >= 0),
+  thinking_tokens   int not null default 0 check (thinking_tokens >= 0),
+  cache_read_tokens int not null default 0 check (cache_read_tokens >= 0),
+  latency_ms        int check (latency_ms is null or latency_ms >= 0),
+  status            text not null default 'success'
+                    check (status in ('success','schema_error','timeout','quota','http','error')),
+  error_code        text check (error_code is null or char_length(error_code) <= 60),
+  created_at        timestamptz not null default now()
+);
+
+alter table public.ai_usage_logs enable row level security;
+-- 의도적으로 정책을 만들지 않는다 — RLS 활성 + 정책 부재 = 클라이언트 전면 차단
+
+create index if not exists ai_usage_logs_created_idx
+  on public.ai_usage_logs (created_at);            -- 기간별 비용 리포트 (AI-49)
+create index if not exists ai_usage_logs_kind_created_idx
+  on public.ai_usage_logs (kind, created_at);      -- kind별 호출 단가 분석
+
+-- ============================================================
 -- 조회 인덱스 — 관리자 리포트·시간순 조회의 seq scan 방지
 --   report:user(pro_codes.redeemed_by·feedback.user_id)
 --   report:pro(profiles.pro_expires_at 버킷)
