@@ -379,9 +379,29 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 |---|---|
 | AI-49 author-time | ✅ 완료 — `llm_prices.json` 가격표 정본 + `lib/cost_calc.js` 정규화 계산기 + `_llm_usage.jsonl` 원가 필드 + `ai:cost` 리포트(과거 로그 소급 계산 확인: 누적 $38.70) |
 | AI-49 runtime | ✅ 배포 완료(2026-12-04) — 스키마 운영+테스트 적용 + ai-proxy 계측 버전 프로덕션 배포, 401 인증 게이트 정상. 첫 실호출 적재 후 `report:ai` 검증 예정 (배포 절차: DEPLOYMENT_GUIDE §8) |
-| AI-53 BYOK/CSP | ✅ 완료 — connect-src 3개 공급자 정합. 정적 배포 시 프로덕션 반영 |
+| AI-53 BYOK/CSP | ✅ 완료·프로덕션 반영(2026-12-04 배포 v20261204-0ca0eca) — connect-src 3개 공급자 정합, 브라우저 BYOK OpenAI·Anthropic 차단 해소 |
 | AI-51 골든셋·하네스 | 🟡 체계화(2026-12-04) — `ai_golden_build.js`(seed deterministic 층화 추출, 6개 active 시험 115건 입력 동결) + `ai_modeleval.js`(§9.2 기계 지표 + 비용 cost_calc + p50/p95 지연) + 평가 루프 eval_tasks.js 공용화. 기준선 `baseline-gemini38flash-think0` 기록. 미달: check:answers 연동·채택률 지표·500건 확장 |
 | AI-47/48/50/52 | 미착수 — 다음 단계 |
+
+### 10.4 잔여 작업·다음 세션 시작점 (2026-12-04 세션 종료 시점 기록)
+
+**즉시 재개 가능한 다음 단계 — AI-48 author-time 어댑터 (사용자 키 액션 대기)**
+
+1. 사용자: DeepSeek API 키 발급(platform.deepseek.com) → `.env`에 추가. OpenAI 키는 선택(Responses 경로 검증용)
+2. 이후 세션 순서: ① llm_client에 OpenAI Responses·DeepSeek 어댑터 추가(기존 PROVIDERS 골격 확장, diff 작음) ② 같은 골든셋으로 모델별 실행 — `npm run ai:modeleval -- --tag deepseek-chat` 등($0.07/회) ③ model_eval_log.jsonl 대조로 작업별 저가 전환 가능 여부 판단
+3. 주의: DeepSeek는 §8 데이터 정책상 개인정보·carework 민감 데이터 제외, 공개 콘텐츠 제작 작업만 시험 (AI-52 정책 정본이 선행이면 더 안전)
+
+**관찰된 미해결 신호**
+
+- draft 부정 발문 청크당 1건(6개 시험 골든셋 기준선) — carework 단독 thinkeval 실험에선 0이었음. 시험별 발문 규칙상 허용 유형인지 위반인지 확인 필요. 상세: `tmp/ai_drafts/model_eval/2026-12-04T02-52-39*` 스팟 리뷰
+
+**후속 로드맵 잔여**
+
+- AI-51 미달분: check:answers 통과율 연동·채택률 지표·골든셋 500건 확장
+- AI-47 작업 계층·라우팅 정책 정본 / AI-50 예산 상한·회로 차단 / AI-52 공급자별 데이터 전송 정책
+- runtime: ai-proxy 첫 실호출 적재 후 `npm run report:ai` 검증 (현재 실사용 0건 — 사용자 채택 대기)
+- 법령 검증 성격 작업 도입 시 thinking off 재실험 필요 (§10.2 경계 영역)
+- 미결 사항 7: Gemini 키 paid tier 여부 AI Studio 콘솔 확인 (가격표 정확도에 영향)
 
 ## 11. 비목표
 
