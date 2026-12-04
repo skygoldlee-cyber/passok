@@ -373,13 +373,14 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 - `ai:verify` 등 검증 작업 도입 시 thinking on/off 재실험
 - 채택률 상관 분석 — thinking off 전환 후 첫 실배치의 사람 채택률 vs §10.1 시대 baseline
 
-## 10.3 구현 현황 (2026-12-03)
+## 10.3 구현 현황 (2026-12-04)
 
 | 항목 | 상태 |
 |---|---|
 | AI-49 author-time | ✅ 완료 — `llm_prices.json` 가격표 정본 + `lib/cost_calc.js` 정규화 계산기 + `_llm_usage.jsonl` 원가 필드 + `ai:cost` 리포트(과거 로그 소급 계산 확인: 누적 $38.70) |
 | AI-49 runtime | ✅ 배포 완료(2026-12-04) — 스키마 운영+테스트 적용 + ai-proxy 계측 버전 프로덕션 배포, 401 인증 게이트 정상. 첫 실호출 적재 후 `report:ai` 검증 예정 (배포 절차: DEPLOYMENT_GUIDE §8) |
 | AI-53 BYOK/CSP | ✅ 완료 — connect-src 3개 공급자 정합. 정적 배포 시 프로덕션 반영 |
+| AI-51 골든셋·하네스 | 🟡 체계화(2026-12-04) — `ai_golden_build.js`(seed deterministic 층화 추출, 6개 active 시험 115건 입력 동결) + `ai_modeleval.js`(§9.2 기계 지표 + 비용 cost_calc + p50/p95 지연) + 평가 루프 eval_tasks.js 공용화. 기준선 `baseline-gemini38flash-think0` 기록. 미달: check:answers 연동·채택률 지표·500건 확장 |
 | AI-47/48/50/52 | 미착수 — 다음 단계 |
 
 ## 11. 비목표

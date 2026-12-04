@@ -434,7 +434,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `npm run admin:discord` | `node tools/deploy/register_admin_bot.js` | Discord 슬래시 명령 일괄 등록 (AD-11) |
 | `npm run admin:facility-backup` | `node tools/supabase/dump_facility.js` | 기관(facility) 테이블 백업·복원 (DOC-RBK-24 §2~§3 절차 도구) |
 
-### `ai:*` — 24개
+### `ai:*` — 26개
 
 | 스크립트 | 실행 내용 | 설명 |
 |---|---|---|
@@ -462,6 +462,8 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `npm run ai:proxy:secrets` | `node tools/supabase/sync_ai_proxy_secrets.js` | .env의 AI 프록시 설정을 Supabase secrets로 동기화 |
 | `npm run ai:thinkeval` | `node tools/ai/ai_thinking_eval.js` | thinkingBudget 3개 arm(default/low/off) 비교 실험 하네스 |
 | `npm run ai:cost` | `node tools/ai/ai_cost_report.js` | author-time LLM 사용량·원가 리포트 (AI-49) |
+| `npm run ai:golden` | `node tools/ai/ai_golden_build.js` | AI-51 골든셋 추출기 (DOC-DSN-64 §9.1) |
+| `npm run ai:modeleval` | `node tools/ai/ai_modeleval.js` | AI-51 골든셋 모델 평가 실행기 (DOC-DSN-64 §9) |
 
 ---
 

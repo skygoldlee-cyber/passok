@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: 88735374c1e5731d
+> 입력 해시: b232f4e64b140433
 > 생성: 2026-12-04 · 원천: SPEC.md(802개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
@@ -577,7 +577,7 @@
 | AI-48 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
 | AI-49 | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포 완료(2026-12-04)** — 프로덕션 `hunpzznyiaddekuggupu`에 ai-proxy 계측 버전 배포, 401 인증 게이트 정상. 첫 실호출 후 `report:ai`로 검증 예정) | 테스트 | DOC-DSN-64 | tools/ai/ai_cost_report.js<br>tools/ai/lib/cost_calc.js<br>tools/supabase/report_ai_cost.js | tests/unit/ai/llm-cost.test.js | — | — |
 | AI-50 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
-| AI-51 | 🟡 부분 (첫 인스턴스 `ai:thinkeval` — thinking on/off 양팔 파일럿, DOC-DSN-64 §10.2. 골든셋 체계화는 후속) | 테스트 | DOC-DSN-64 | tools/ai/ai_thinking_eval.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-51 | 🟡 부분 (골든셋 체계화 완료(2026-12-04) — `ai:golden` deterministic 층화 추출(seed 42 · 6개 active 시험 × trap 70/explain 39/draft 6 = 115건, 입력 동결 스냅샷·trap refTags 골든 진리 10건) + `ai:modeleval` 단일 설정 실행기(파싱율·어휘위반·미입력숫자·참조수치재현·인용유효·금지발문·호출당 비용·p50/p95 지연 — 비용은 cost_calc 가격표 정본). 평가 루프는 eval_tasks.js로 공용화해 thinkeval과 프롬프트 동일성 보장. 미달: check:answers 통과율·채택률 연동·500건 확장) | 테스트 | DOC-DSN-64 | tools/ai/ai_golden_build.js<br>tools/ai/ai_modeleval.js<br>tools/ai/ai_thinking_eval.js<br>tools/ai/lib/eval_tasks.js | tests/unit/ai/golden-eval.test.js<br>tests/unit/ai/llm-cost.test.js | — | — |
 | AI-52 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
 | AI-53 | ✅ (CSP 정합 — 배포 반영 시 프로덕션 적용) | 테스트 | DOC-DSN-64 | src/written/written-grading.js | tests/unit/app/security.test.js | — | — |
 
