@@ -1,5 +1,5 @@
 // tests/unit/ux-invariants.test.js — UI/UX 설계 요구사항 (정적 검증)
-// @spec UX-FB-01~04,UX-FORM-01~05,UX-PWA-01~05,UX-SCR-01~03,UX-SET-01~05,UX-CTL-01~06,UX-TXT-01,LP-06,LP-10,LP-11,LP-12,LP-13,LP-14
+// @spec UX-FB-01~04,UX-FORM-01~05,UX-PWA-01~05,UX-SCR-01~03,UX-SET-01~05,UX-CTL-01~06,UX-TXT-01,LP-06,LP-10,LP-11,LP-12,LP-13,LP-14,TH-07
 // CSS 규칙·마크업 구조·JS 구현 패턴이 설계 요구사항을 유지하는지 고정한다.
 
 import { test } from 'node:test';
@@ -25,6 +25,22 @@ const listeners = ['src/views/event-listeners.js',
   ...readdirSync(join(ROOT, 'src/views/listeners'))
     .filter(f => f.startsWith('listeners-') && f.endsWith('.js'))
     .map(f => `src/views/listeners/${f}`)].map(read).join('\n');
+
+// ---------- TH: 테마 표면 토큰 ----------
+
+test('TH-07: 카드 표면 토큰은 다크·라이트 모두 반투명이다', () => {
+  const rootBlock = baseCss.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+  const lightBlock = baseCss.match(/\.light-theme\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+  const alphaOf = (block, token) => {
+    const m = block.match(new RegExp(`${token}:\\s*rgba\\([^,]+,[^,]+,[^,]+,\\s*([\\d.]+)\\)`));
+    return m ? Number(m[1]) : 1;
+  };
+  for (const [name, block] of [['다크', rootBlock], ['라이트', lightBlock]]) {
+    for (const token of ['--bg-card', '--bg-card-hover']) {
+      assert.ok(alphaOf(block, token) < 1, `${name} ${token}은 alpha < 1 rgba여야 함`);
+    }
+  }
+});
 
 // ---------- UX-SCR: 스크롤바 전략 ----------
 

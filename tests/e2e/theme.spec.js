@@ -1,5 +1,5 @@
 // tests/e2e/theme.spec.js — 듀얼 테마 실브라우저 검증
-// @spec TH-01,TH-02,TH-03,TH-04,TH-05
+// @spec TH-01,TH-02,TH-03,TH-04,TH-05,TH-07
 // jsdom은 computed style·prefers-color-scheme을 실제 계산하지 못하므로
 // 테마의 실제 발현(클래스·CSS 변수·미디어쿼리)은 e2e에서만 유효하다.
 
@@ -82,6 +82,30 @@ test.describe('테마 토글 (TH-01/02/04)', () => {
         expect(after.events).toBeGreaterThanOrEqual(1); // TH-04 브로드캐스트
         expect(page._errors.filter(e => !/favicon|manifest/i.test(e))).toEqual([]);
     });
+});
+
+test.describe('카드 표면 반투명 parity (TH-07)', () => {
+    for (const theme of ['dark', 'light']) {
+        test(`${theme} 테마의 카드 배경 alpha는 1 미만이다`, async ({ page }) => {
+            await page.emulateMedia({ colorScheme: theme });
+            await page.addInitScript((t) => {
+                localStorage.setItem('appTheme', t);
+                localStorage.setItem('cosmetic:appTheme', t);
+            }, theme);
+            await page.goto('/index.html');
+            await page.waitForFunction(() => window.__APP_INITIALIZED === true, null, { timeout: 15_000 });
+            await expect(page.locator('.glass-card-base').first()).toBeVisible({ timeout: 15_000 });
+
+            const surface = await page.locator('.glass-card-base').first().evaluate((el) => {
+                const bg = getComputedStyle(el).backgroundColor;
+                const legacy = bg.match(/rgba\([^,]+,[^,]+,[^,]+,\s*([\d.]+)\)/);
+                const modern = bg.match(/rgb\([^/]+\/\s*([\d.]+)\)/);
+                const match = legacy || modern;
+                return { bg, alpha: match ? Number(match[1]) : 1 };
+            });
+            expect(surface.alpha, `${theme} card bg: ${surface.bg}`).toBeLessThan(1);
+        });
+    }
 });
 
 test.describe('리더 테마 동기화 (TH-05)', () => {

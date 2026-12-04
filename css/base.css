@@ -1,6 +1,6 @@
 /* Modern Design Tokens */
 
-/* @spec TH-01~06,A-03~06,R-02,R-03,UX-FORM-02,PF-14 */
+/* @spec TH-01~07,A-03~06,R-02,R-03,UX-FORM-02,PF-14 */
 :root {
     --bg-app: #0b0f19;
     --bg-sidebar: #111827;
@@ -299,8 +299,8 @@
 .light-theme {
     --bg-app: #cdc8ba;
     --bg-sidebar: #e0dccb;
-    --bg-card: #e9e4d4;
-    --bg-card-hover: #ded9c7;
+    --bg-card: rgba(233, 228, 212, 0.65);
+    --bg-card-hover: rgba(233, 228, 212, 0.85);
     --border-color: rgba(15, 23, 42, 0.2);
     --border-color-active: rgba(6, 182, 212, 0.5);
 

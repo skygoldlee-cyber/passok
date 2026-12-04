@@ -4,8 +4,8 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: a3219861a6db150b
-> 생성: 2026-12-04 · 원천: SPEC.md(802개 ID) + @spec 태그 + 문서 헤더
+> 입력 해시: e8e719376b1394e6
+> 생성: 2026-12-04 · 원천: SPEC.md(803개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
 |----|------|------|
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 802개 — 문서 연결 571 · 소스 연결 659 · 테스트 연결 702 · 보고서 연결 109
+**커버리지 요약**: 요구사항 803개 — 문서 연결 571 · 소스 연결 660 · 테스트 연결 703 · 보고서 연결 109
 
 ---
 
@@ -850,6 +850,7 @@
 | TH-04 | ✅ | E2E 테스트 | DOC-DSN-01<br>DOC-DSN-25 | css/base.css<br>src/shell/theme-toggle.js | tests/dom/common/common-theme.dom.test.js<br>tests/e2e/theme.spec.js | — | — |
 | TH-05 | ✅ | E2E 테스트 | DOC-DSN-01<br>DOC-DSN-25 | css/base.css<br>css/reader-extras.css<br>src/shell/theme-toggle.js | tests/dom/common/common-theme.dom.test.js<br>tests/e2e/theme.spec.js | — | — |
 | TH-06 | ✅ | E2E 테스트 | DOC-DSN-01<br>DOC-DSN-25 | css/base.css<br>css/reader-mermaid.css<br>src/reader/mermaid-utils.js | tests/dom/common/common-theme.dom.test.js<br>tests/e2e/flows.spec.js<br>tests/unit/mermaid/mermaid-utils.test.js | — | — |
+| TH-07 | ✅ | E2E 테스트 | — | css/base.css | tests/e2e/theme.spec.js<br>tests/unit/app/ux-invariants.test.js | — | — |
 
 ## 4.8 UI/UX 설계 요구사양
 
