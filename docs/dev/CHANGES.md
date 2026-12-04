@@ -2,6 +2,8 @@
 > **범위**: platform · 판본: none
 
 
+- **fix(css): 다크/라이트 비색상 표시형식 parity 정리 — TH-08 신설** — 테마 전수 감사에서 발견된 색상 외 차이를 공통 계약으로 통일: 내비·트레이너 그룹 라벨의 라이트 전용 `opacity:1`, 활성 OMR/선택지의 라이트 전용 `text-shadow` 제거, 라이트 Mermaid 전용 `stroke-width`/activation `opacity`, 표 대시 `opacity`, 라이트 전용 summary 배경·보더 추가 규칙 제거. 중앙 shadow/glow 토큰은 테마 무관 단일 정본으로 고정하고 라이트 재정의 삭제. 날짜 입력은 테마별 `filter` 분기 대신 공용 `color-scheme` 선언으로 이전해 라이트에서는 검정 glyph가 유지되도록 정리. SPEC §4.7에 TH-08(테마 한정 규칙은 색상·color-scheme 외 표시형식을 재정의하지 않음)을 등록하고 `ux-invariants` 정적 스캔 + `theme.spec` computed style parity 실측으로 회귀 고정 — 버전 1.38
+
 - **fix(css): 라이트모드 카드 표면 반투명 parity 복구 — TH-07 신설** — 라이트 `--bg-card`/`--bg-card-hover`가 불투명 hex(`#e9e4d4`/`#ded9c7`)라 다크와 달리 배경화가 비치지 않던 문제를 rgba(0.65/0.85)로 정정. SPEC §4.7에 TH-07(카드 표면 토큰 alpha < 1)을 등록하고 `ux-invariants` 정적 회귀 + `theme.spec` 실브라우저 alpha 실측으로 다크·라이트 공통 계약 고정 — 버전 1.37
 
 - **ops(ai): gemini paid tier 확인 — 미결 사항 7 해소, AI-52 운영 데이터 정책 충족 검증** — GA Pro 모델(gemini-2.5-pro, 무료 티어 호출 불가) 프로브 성공으로 API 키 프로젝트의 결제 계정 연결 확인. `serviceTier: standard` echo는 기본 라우팅 티어(ServiceTier enum에 free 값 없음)라 billing 판별 불가 — Pro 프로브가 확정 방법. paid tier는 입력이 모델 학습에 사용되지 않아 §8.2 "학습 사용 가능 무료 tier 운영 데이터 금지" 조항 충족 — runtime gemini 경유 wrong_feedback 등 현행 운영이 정책 정합임을 검증. llm_policy.json·SPEC AI-52·설계 문서 미결 7 갱신

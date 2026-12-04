@@ -15,10 +15,6 @@
     user-select: none;
 }
 
-.light-theme .trainer-group-label {
-    opacity: 1;
-}
-
 .trainer-group-desc {
     font-weight: var(--font-weight-normal, 400);
     letter-spacing: normal;

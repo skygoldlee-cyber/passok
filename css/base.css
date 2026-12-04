@@ -1,6 +1,6 @@
 /* Modern Design Tokens */
 
-/* @spec TH-01~07,A-03~06,R-02,R-03,UX-FORM-02,PF-14 */
+/* @spec TH-01~08,A-03~06,R-02,R-03,UX-FORM-02,PF-14 */
 :root {
     --bg-app: #0b0f19;
     --bg-sidebar: #111827;
@@ -343,19 +343,23 @@
     --color-link-visited: #5b21b6; /* violet-800 */
     --color-link-hover: #0c3644;   /* cyan-950 계열 */
 
-    --shadow-sm: 0 1px 4px rgba(0,0,0,0.15);
-    --shadow-md: 0 4px 16px rgba(0,0,0,0.18);
-    --shadow-lg: 0 12px 32px rgba(0,0,0,0.25);
-    --glow-primary: 0 0 15px rgba(6, 182, 212, 0.15);
-    --glow-secondary: 0 0 15px rgba(139, 92, 246, 0.15);
-    --glow-success: 0 0 15px rgba(16, 189, 129, 0.15);
-    --glow-warning: 0 0 15px rgba(245, 158, 11, 0.15);
-    --glow-danger: 0 0 15px rgba(239, 68, 68, 0.15);
-    --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.25);
-
     /* 스크롤바 — 다크 대비 라이트는 어두운 thumb로 대비 확보 */
     --scrollbar-thumb: rgba(0, 0, 0, 0.38);
     --scrollbar-thumb-hover: rgba(0, 0, 0, 0.55);
+}
+
+/* 네이티브 날짜 glyph는 filter가 아니라 color-scheme으로만 테마 적응 (TH-08) */
+input[type="date"],
+input[type="datetime-local"] {
+    color-scheme: dark;
+}
+.light-theme input[type="date"],
+.light-theme input[type="datetime-local"] {
+    color-scheme: light;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
 }
 
 /* 카드 박스에 그림자 추가하여 경계 명확화 (다크/라이트 공통) */
@@ -801,10 +805,7 @@ body {
 }
 
 .light-theme .logo-text h1 {
-    background: linear-gradient(to right, #111827, #374151);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(to right, #111827, #374151);
 }
 
 .logo-text span {
@@ -840,11 +841,6 @@ body {
     opacity: 0.85;
     padding: 15px var(--space-3) var(--space-1);
     user-select: none;
-}
-
-/* A-03: opacity 0.65는 라이트 배경에서 #4b5563→2.74:1로 감쇠 — 라이트는 불투명 유지 */
-.light-theme .nav-group-label {
-    opacity: 1;
 }
 
 .nav-group-label:first-of-type {

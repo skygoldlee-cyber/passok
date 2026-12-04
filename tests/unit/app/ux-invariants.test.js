@@ -1,5 +1,5 @@
 // tests/unit/ux-invariants.test.js — UI/UX 설계 요구사항 (정적 검증)
-// @spec UX-FB-01~04,UX-FORM-01~05,UX-PWA-01~05,UX-SCR-01~03,UX-SET-01~05,UX-CTL-01~06,UX-TXT-01,LP-06,LP-10,LP-11,LP-12,LP-13,LP-14,TH-07
+// @spec UX-FB-01~04,UX-FORM-01~05,UX-PWA-01~05,UX-SCR-01~03,UX-SET-01~05,UX-CTL-01~06,UX-TXT-01,LP-06,LP-10,LP-11,LP-12,LP-13,LP-14,TH-07,TH-08
 // CSS 규칙·마크업 구조·JS 구현 패턴이 설계 요구사항을 유지하는지 고정한다.
 
 import { test } from 'node:test';
@@ -13,9 +13,17 @@ const read = p => readFileSync(join(ROOT, p), 'utf-8');
 const indexHtml = read('index.html');
 const baseCss = read('css/base.css');
 const overlayCss = read('css/ui-overlay.css');
-const allCss = readdirSync(join(ROOT, 'css'))
-  .filter(f => f.endsWith('.css'))
-  .map(f => read(`css/${f}`)).join('\n');
+const collectCss = (dir) => readdirSync(dir, { withFileTypes: true })
+  .flatMap((entry) => {
+    const abs = join(dir, entry.name);
+    if (entry.isDirectory()) return collectCss(abs);
+    return entry.name.endsWith('.css') ? [readFileSync(abs, 'utf-8')] : [];
+  });
+const allCss = collectCss(join(ROOT, 'css')).join('\n');
+const embeddedOverlayCss = ['src/reader/manual-viewer.js', 'src/reader/exam-viewer.js']
+  .map((file) => read(file).match(/const OVERLAY_CSS = `([\s\S]*?)`;/)?.[1] || '')
+  .join('\n');
+const allThemeCss = `${allCss}\n${embeddedOverlayCss}`;
 const appJs = ['src/shell/app.js', 'src/shell/app-shell.js', 'src/shell/app-dashboard.js'].map(read).join('\n');
 const uiUtils = read('src/ui-utils.js');
 const pwaInstall = read('src/pwa/pwa-install.js');
@@ -40,6 +48,34 @@ test('TH-07: 카드 표면 토큰은 다크·라이트 모두 반투명이다', 
       assert.ok(alphaOf(block, token) < 1, `${name} ${token}은 alpha < 1 rgba여야 함`);
     }
   }
+});
+
+test('TH-08: 테마 한정 규칙은 색상·color-scheme 외 표시형식을 재정의하지 않는다', () => {
+  const lightBlock = baseCss.match(/\.light-theme\s*\{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.ok(!/--(?:shadow|glow)[\w-]*\s*:/.test(lightBlock),
+    'shadow/glow 토큰은 테마별로 달라질 수 없음');
+
+  const colorOnly = /^(color|background(?:-color|-image)?|border(?:-(?:top|right|bottom|left))?-color|fill|stroke|outline-color|text-decoration-color|caret-color|column-rule-color|scrollbar-color|-webkit-text-fill-color|color-scheme)$/;
+  const cssNoComments = allThemeCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const offenders = [];
+  for (const m of cssNoComments.matchAll(/([^{}@]+)\{([^{}]*)\}/g)) {
+    const selector = m[1].trim().replace(/\s+/g, ' ');
+    if (!/light-theme|dark-theme/.test(selector)) continue;
+    for (const decl of m[2].split(';')) {
+      const idx = decl.indexOf(':');
+      if (idx < 0) continue;
+      const prop = decl.slice(0, idx).trim();
+      if (!prop) continue;
+      if (prop.startsWith('--')) {
+        if (/^--(?:shadow|glow|space|gap|radius|font|control|z)(?:-|\b)/.test(prop)) {
+          offenders.push(`${selector} :: ${prop}`);
+        }
+        continue;
+      }
+      if (!colorOnly.test(prop)) offenders.push(`${selector} :: ${prop}`);
+    }
+  }
+  assert.deepEqual(offenders, [], '테마 한정 색상 외 재정의');
 });
 
 // ---------- UX-SCR: 스크롤바 전략 ----------

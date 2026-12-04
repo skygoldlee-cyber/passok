@@ -443,11 +443,6 @@
     padding: 0.75rem 1rem;
 }
 
-.light-theme .subj-stats-summary {
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-faint);
-}
-
 .subj-stat-item {
     display: flex;
     flex-direction: column;

@@ -1123,7 +1123,6 @@
 }
 .reader-light-theme .reader-table .md-dash {
     color: var(--reader-light-muted);
-    opacity: 0.6;
 }
 .reader-light-theme .reader-table tbody tr.group-start td:first-child {
     color: var(--color-primary-light);
@@ -1132,7 +1131,7 @@
 .reader-light-theme .textbook-reader-section-content .md-quote {
     background: var(--warning-tint-10);
     color: var(--reader-light-quote-text);
-    border-left: 3px solid var(--color-warning);
+    border-left-color: var(--color-warning);
 }
 .reader-light-theme .reader-code-block {
     background: var(--reader-light-code-bg);
@@ -1142,14 +1141,12 @@
 .reader-light-theme pre.mermaid-flowchart svg path,
 .reader-light-theme pre.mermaid-flowchart svg line {
     stroke: var(--mermaid-stroke) !important;
-    stroke-width: 1px !important;
     fill: none !important;
 }
 .reader-light-theme pre.mermaid-flowchart svg marker path,
 .reader-light-theme pre.mermaid-flowchart svg defs marker path {
     fill: var(--mermaid-stroke) !important;
     stroke: var(--mermaid-stroke) !important;
-    stroke-width: 1px !important;
 }
 .reader-light-theme pre.mermaid-flowchart .node rect,
 .reader-light-theme pre.mermaid-flowchart .node circle,
@@ -1157,7 +1154,6 @@
 .reader-light-theme pre.mermaid-flowchart .node polygon {
     fill: var(--mermaid-node-fill) !important;
     stroke: var(--mermaid-stroke) !important;
-    stroke-width: 1px !important;
 }
 .reader-light-theme pre.mermaid-flowchart .nodeLabel,
 .reader-light-theme pre.mermaid-flowchart .edgeLabel,
@@ -1173,7 +1169,6 @@
 .reader-light-theme pre.mermaid-flowchart .cluster {
     fill: var(--mermaid-cluster-fill) !important;
     stroke: var(--mermaid-stroke) !important;
-    stroke-width: 1px !important;
 }
 /* Mermaid light theme — Mindmap 전용 */
 /* Mermaid default 테마가 노드 깊이별로 배경색+텍스트색을 자동 지정하므로 강제 오버라이드하지 않음 */
@@ -1194,7 +1189,6 @@
 .reader-light-theme pre.mermaid-other .actor {
     fill: var(--mermaid-actor-fill) !important;
     stroke: var(--mermaid-actor-stroke) !important;
-    stroke-width: 1.5px !important;
 }
 /* actor 내부 텍스트 — 배경 rect와 분리 */
 .reader-light-theme pre.mermaid-other .actor text,
@@ -1204,12 +1198,10 @@
 }
 .reader-light-theme pre.mermaid-other .actor-line {
     stroke: var(--mermaid-actor-line) !important;
-    stroke-width: 1px !important;
 }
 .reader-light-theme pre.mermaid-other .note {
     fill: var(--mermaid-note-fill) !important;
     stroke: var(--mermaid-note-stroke) !important;
-    stroke-width: 1px !important;
 }
 /* note 내부 텍스트 — .note rect 배경과 분리하여 명시적으로 어둡게 */
 .reader-light-theme pre.mermaid-other .note text,
@@ -1222,12 +1214,10 @@
 .reader-light-theme pre.mermaid-other .activation1,
 .reader-light-theme pre.mermaid-other .activation2 {
     fill: var(--mermaid-activation-fill) !important;
-    opacity: 0.85 !important;
 }
 .reader-light-theme pre.mermaid-other .messageLine0,
 .reader-light-theme pre.mermaid-other .messageLine1 {
     stroke: var(--mermaid-message-line) !important;
-    stroke-width: 1.5px !important;
 }
 .reader-light-theme pre.mermaid-other .label {
     fill: var(--mermaid-label-fill) !important;
@@ -1247,7 +1237,6 @@
 .reader-light-theme pre.mermaid-other .cluster {
     fill: var(--mermaid-section-fill) !important;
     stroke: var(--mermaid-cluster-stroke) !important;
-    stroke-width: 1.5px !important;
 }
 .reader-light-theme pre.mermaid-other .section0,
 .reader-light-theme pre.mermaid-other .section1,

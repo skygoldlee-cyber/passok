@@ -1,5 +1,5 @@
 // tests/e2e/theme.spec.js — 듀얼 테마 실브라우저 검증
-// @spec TH-01,TH-02,TH-03,TH-04,TH-05,TH-07
+// @spec TH-01,TH-02,TH-03,TH-04,TH-05,TH-07,TH-08
 // jsdom은 computed style·prefers-color-scheme을 실제 계산하지 못하므로
 // 테마의 실제 발현(클래스·CSS 변수·미디어쿼리)은 e2e에서만 유효하다.
 
@@ -106,6 +106,90 @@ test.describe('카드 표면 반투명 parity (TH-07)', () => {
             expect(surface.alpha, `${theme} card bg: ${surface.bg}`).toBeLessThan(1);
         });
     }
+});
+
+test.describe('표시형식 parity (TH-08)', () => {
+    test('테마 전환 시 색상 외 computed style은 동일하다', async ({ page }) => {
+        await page.addInitScript(() => {
+            localStorage.setItem('appTheme', 'dark');
+            localStorage.setItem('cosmetic:appTheme', 'dark');
+        });
+        await page.goto('/index.html');
+        await page.waitForFunction(() => window.__APP_INITIALIZED === true, null, { timeout: 15_000 });
+
+        await page.evaluate(() => {
+            const fixture = document.createElement('div');
+            fixture.id = 'theme-parity-fixture';
+            fixture.innerHTML = `
+                <div class="nav-group-label">학습</div>
+                <div class="trainer-group-label">훈련</div>
+                <div class="sim-option-item active"><span class="opt-num">1</span><span class="opt-text">보기</span></div>
+                <div class="omr-bubble active">1</div>
+                <div class="stat-card"><div class="stat-value">1</div></div>
+                <div class="subj-stats-summary"></div>
+                <div class="logo-text"><h1>PassOK</h1></div>
+                <div class="textbook-reader-content"><div class="textbook-reader-section-content"><div class="md-quote">인용</div></div></div>
+                <table class="reader-table"><tbody><tr><td><span class="md-dash">—</span></td></tr></tbody></table>
+                <input id="parity-date" type="date" value="2026-01-01">
+                <pre class="mermaid-other"><svg><rect class="activation0"></rect></svg></pre>
+            `;
+            document.body.appendChild(fixture);
+        });
+
+        const readParityStyles = () => page.evaluate(() => {
+            const props = [
+                'display', 'position', 'top', 'right', 'bottom', 'left', 'width', 'height',
+                'minWidth', 'minHeight', 'maxWidth', 'maxHeight',
+                'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+                'marginTop', 'marginRight', 'marginBottom', 'marginLeft',
+                'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth',
+                'borderTopStyle', 'borderRightStyle', 'borderBottomStyle', 'borderLeftStyle',
+                'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius',
+                'fontFamily', 'fontSize', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform',
+                'opacity', 'textShadow', 'boxShadow', 'transform', 'filter', 'backdropFilter', 'backgroundClip',
+                'strokeWidth', 'transitionProperty', 'transitionDuration', 'animationName', 'animationDuration',
+            ];
+            const stripColors = (value) => String(value)
+                .replace(/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b/g, '<color>');
+            const readOne = (selector, pseudo = null) => {
+                const el = document.querySelector(selector);
+                if (!el) return null;
+                const cs = getComputedStyle(el, pseudo);
+                return Object.fromEntries(props.map((p) => {
+                    const value = cs[p];
+                    return [p, ['textShadow', 'boxShadow'].includes(p) ? stripColors(value) : value];
+                }));
+            };
+            return {
+                navGroup: readOne('#theme-parity-fixture .nav-group-label'),
+                trainerGroup: readOne('#theme-parity-fixture .trainer-group-label'),
+                activeOptNum: readOne('#theme-parity-fixture .sim-option-item.active .opt-num'),
+                activeOmr: readOne('#theme-parity-fixture .omr-bubble.active'),
+                statCard: readOne('#theme-parity-fixture .stat-card'),
+                subjectSummary: readOne('#theme-parity-fixture .subj-stats-summary'),
+                logoTitle: readOne('#theme-parity-fixture .logo-text h1'),
+                readerQuote: readOne('#theme-parity-fixture .md-quote'),
+                dash: readOne('#theme-parity-fixture .reader-table .md-dash'),
+                dateInput: readOne('#parity-date'),
+                dateIcon: readOne('#parity-date', '::-webkit-calendar-picker-indicator'),
+                mermaidActivation: readOne('#theme-parity-fixture .mermaid-other .activation0'),
+            };
+        });
+
+        const dark = await readParityStyles();
+        const darkScheme = await page.evaluate(() => getComputedStyle(document.getElementById('parity-date')).colorScheme);
+        await page.evaluate(() => {
+            document.documentElement.classList.add('light-theme');
+            document.getElementById('theme-parity-fixture').classList.add('reader-light-theme');
+        });
+        await page.waitForTimeout(100);
+        const light = await readParityStyles();
+        const lightScheme = await page.evaluate(() => getComputedStyle(document.getElementById('parity-date')).colorScheme);
+
+        expect(light).toEqual(dark);
+        expect(darkScheme).toBe('dark');
+        expect(lightScheme).toBe('light');
+    });
 });
 
 test.describe('리더 테마 동기화 (TH-05)', () => {
