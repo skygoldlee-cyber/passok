@@ -1,5 +1,19 @@
 [
   {
+    "version": "v20261204-fcc86b1",
+    "date": "2026-12-04",
+    "notes": [
+      "[정리] 배포 전 파생물 재생성 [no-test]",
+      "[수정·css] 라이트모드 카드 반투명 parity 복구",
+      "[ops·ai] gemini paid tier 확인 — 미결 사항 7 해소",
+      "[기능·ai] AI-52 데이터 전송 정책 정본 + AI-47 author-time 라우팅 — trap·explain·draft deepseek 전환",
+      "[기능·ai] AI-48 author-time DeepSeek 어댑터 + 골든셋 첫 평가 — 기준선 동등·비용 60~80% 절감",
+      "[문서·design] 잔여 작업·다음 세션 시작점 기록 — §10.4 + AI-53 프로덕션 반영 반영",
+      "[기능·ai] AI-51 골든셋 체계화 + 모델 평가 실행기 — 동결 벤치마크·기준선 확보",
+      "[정리·release] v20261204-0ca0eca 스탬프 확정 [no-docs]"
+    ]
+  },
+  {
     "version": "v20261204-0ca0eca",
     "date": "2026-12-04",
     "notes": [
@@ -228,16 +242,6 @@
       "[수정·settings] 설정 패널 하단 클리핑 — 열림 시 실측 top·탭 바 반영 max-height 보정",
       "[기능·pwa] PWA 5종 확장 — Wake Lock·Android 업데이트 알림·공유 받기·리마인더·인쇄 (P-16~P-20)",
       "[정리·release] v20261119-09854a7 스탬프 확정 [no-docs]"
-    ]
-  },
-  {
-    "version": "v20261119-09854a7",
-    "date": "2026-11-19",
-    "notes": [
-      "[기능·pwa] 업데이트 아이콘 배지 — 미적용 업데이트 시 설치 PWA 아이콘 숫자 배지 (P-15)",
-      "[리팩터링·reader] _jwSep 분해로 복잡도 래칫 복구 + 파생물 재생성 [no-test]",
-      "[정리·release] v20261119-8f77201 스탬프 확정 [no-docs]",
-      "[정리·release] v20261118-aba403e 스탬프 확정 [no-docs]"
     ]
   }
 ]
