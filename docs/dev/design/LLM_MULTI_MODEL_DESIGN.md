@@ -381,15 +381,31 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 | AI-49 runtime | ✅ 배포 완료(2026-12-04) — 스키마 운영+테스트 적용 + ai-proxy 계측 버전 프로덕션 배포, 401 인증 게이트 정상. 첫 실호출 적재 후 `report:ai` 검증 예정 (배포 절차: DEPLOYMENT_GUIDE §8) |
 | AI-53 BYOK/CSP | ✅ 완료·프로덕션 반영(2026-12-04 배포 v20261204-0ca0eca) — connect-src 3개 공급자 정합, 브라우저 BYOK OpenAI·Anthropic 차단 해소 |
 | AI-51 골든셋·하네스 | 🟡 체계화(2026-12-04) — `ai_golden_build.js`(seed deterministic 층화 추출, 6개 active 시험 115건 입력 동결) + `ai_modeleval.js`(§9.2 기계 지표 + 비용 cost_calc + p50/p95 지연) + 평가 루프 eval_tasks.js 공용화. 기준선 `baseline-gemini38flash-think0` 기록. 미달: check:answers 연동·채택률 지표·500건 확장 |
-| AI-47/48/50/52 | 미착수 — 다음 단계 |
+| AI-48 author-time DeepSeek | 🟡 부분(2026-12-04) — llm_client PROVIDERS 등록(deepseek-flash 기본·OpenAI-compatible) + thinkingBudget=0→thinking disabled 매핑 + cost_calc 정규화 + 가격표 피크 상한 단가 + 계약 테스트 9건. **골든셋 첫 평가 완료 — 기계 지표 기준선 동등·비용 60~80% 절감·지연 2.3배 단축** (§10.4 표). 미달: OpenAI Responses·runtime Deno 어댑터·스팟 리뷰 |
+| AI-47/50/52 | 미착수 — 다음 단계 |
 
 ### 10.4 잔여 작업·다음 세션 시작점 (2026-12-04 세션 종료 시점 기록)
 
-**즉시 재개 가능한 다음 단계 — AI-48 author-time 어댑터 (사용자 키 액션 대기)**
+**DeepSeek 첫 평가 완료(2026-12-04, tag deepseek-flash-think0 — 잔액 $20 충전 후 실행)**
 
-1. 사용자: DeepSeek API 키 발급(platform.deepseek.com) → `.env`에 추가. OpenAI 키는 선택(Responses 경로 검증용)
-2. 이후 세션 순서: ① llm_client에 OpenAI Responses·DeepSeek 어댑터 추가(기존 PROVIDERS 골격 확장, diff 작음) ② 같은 골든셋으로 모델별 실행 — `npm run ai:modeleval -- --tag deepseek-chat` 등($0.07/회) ③ model_eval_log.jsonl 대조로 작업별 저가 전환 가능 여부 판단
-3. 주의: DeepSeek는 §8 데이터 정책상 개인정보·carework 민감 데이터 제외, 공개 콘텐츠 제작 작업만 시험 (AI-52 정책 정본이 선행이면 더 안전)
+| 지표 | gemini-3.8-flash think0 | deepseek-flash think0 |
+|---|---|---|
+| trap 파싱·어휘위반 | OK·0 | OK·0 (동등) |
+| trap 참조태그 Jaccard (n=10) | 70% | 75% |
+| trap 태그 커버리지 | 81% | 66% (보수적 태깅 — 스팟 리뷰 필요) |
+| explain 참조수치재현 | 71% | 66% |
+| explain 빈응답·미입력숫자 | 0·0 | 0·0 (동등) |
+| explain p50 지연 | 2440ms | 1068ms (2.3배 빠름) |
+| draft 파서적합·인용유효 | 18/18·18/18 | 18/18·18/18 (동등) |
+| draft 부정발문 | 5 | 4 — 모델 무관 재현 → 프롬프트 구조 신호 (아래 미해결 신호 참조) |
+| 비용/회 (46호출) | $0.0709 | $0.0281 상한 — 오프피크 실행이라 실비 ~$0.014 추정 (60~80% 절감) |
+
+**다음 단계**
+
+1. ~~DeepSeek 키 발급·어댑터~~ ✅ / ~~골든셋 첫 평가~~ ✅ (2026-12-04)
+2. 상세 JSON 스팟 리뷰(`tmp/ai_drafts/model_eval/2026-12-04T11-50-26*`): trap 커버리지 66%가 보수적 태깅인지 오분류인지, explain 품질 사람 판단 — 동등 확인 시 분류·태깅·짧은 해설 작업의 author-time 저가 전환 후보 확정
+3. AI-52 정책 정본 선행 후 author-time 라우팅 반영 여부 결정. v4-pro는 고품질 티어 비교용 별도 평가(법령 검증 성격 작업 도입 시)
+4. 주의: DeepSeek는 §8 데이터 정책상 개인정보·carework 민감 데이터 제외, 공개 콘텐츠 제작 작업만 시험. 가격표는 피크·캐시미스 상한 단가 — 실비는 오프피크 절반 이하
 
 **관찰된 미해결 신호**
 

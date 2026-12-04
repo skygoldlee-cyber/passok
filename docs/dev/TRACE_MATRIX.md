@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: b232f4e64b140433
+> 입력 해시: 773ff98dcf57cd15
 > 생성: 2026-12-04 · 원천: SPEC.md(802개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 802개 — 문서 연결 571 · 소스 연결 656 · 테스트 연결 699 · 보고서 연결 109
+**커버리지 요약**: 요구사항 802개 — 문서 연결 571 · 소스 연결 657 · 테스트 연결 700 · 보고서 연결 109
 
 ---
 
@@ -574,7 +574,7 @@
 | AI-45 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
 | AI-46 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
 | AI-47 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
-| AI-48 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
+| AI-48 | 🟡 부분 (author-time DeepSeek 어댑터 완료(2026-12-04) — llm_client PROVIDERS에 deepseek 등록(deepseek-flash 기본·OpenAI-compatible chat/completions), cost_calc usage 정규화·가격표 피크 상한 단가 등록, 어댑터 계약·정규화 테스트. API 인증·요청 형식 실호출 검증(402 잔액 게이트 도달). 미달: OpenAI Responses 경로(키 부재)·runtime Deno 어댑터·completeJson 공통 스키마 검증) | 테스트 | DOC-DSN-64 | tools/ai/llm_client.js | tests/unit/ai/llm-cost.test.js | — | — |
 | AI-49 | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포 완료(2026-12-04)** — 프로덕션 `hunpzznyiaddekuggupu`에 ai-proxy 계측 버전 배포, 401 인증 게이트 정상. 첫 실호출 후 `report:ai`로 검증 예정) | 테스트 | DOC-DSN-64 | tools/ai/ai_cost_report.js<br>tools/ai/lib/cost_calc.js<br>tools/supabase/report_ai_cost.js | tests/unit/ai/llm-cost.test.js | — | — |
 | AI-50 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
 | AI-51 | 🟡 부분 (골든셋 체계화 완료(2026-12-04) — `ai:golden` deterministic 층화 추출(seed 42 · 6개 active 시험 × trap 70/explain 39/draft 6 = 115건, 입력 동결 스냅샷·trap refTags 골든 진리 10건) + `ai:modeleval` 단일 설정 실행기(파싱율·어휘위반·미입력숫자·참조수치재현·인용유효·금지발문·호출당 비용·p50/p95 지연 — 비용은 cost_calc 가격표 정본). 평가 루프는 eval_tasks.js로 공용화해 thinkeval과 프롬프트 동일성 보장. 미달: check:answers 통과율·채택률 연동·500건 확장) | 테스트 | DOC-DSN-64 | tools/ai/ai_golden_build.js<br>tools/ai/ai_modeleval.js<br>tools/ai/ai_thinking_eval.js<br>tools/ai/lib/eval_tasks.js | tests/unit/ai/golden-eval.test.js<br>tests/unit/ai/llm-cost.test.js | — | — |

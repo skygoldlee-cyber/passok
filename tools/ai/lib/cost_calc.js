@@ -8,7 +8,7 @@
  *
  * 공급자별 usage 응답 형태를 정규화한다:
  *   gemini    usageMetadata { promptTokenCount, candidatesTokenCount, thoughtsTokenCount }
- *   openai    usage { prompt_tokens, completion_tokens }
+ *   openai    usage { prompt_tokens, completion_tokens } — deepseek도 동일 계약 (OpenAI-compatible)
  *   anthropic usage { input_tokens, output_tokens }
  * thinking 토큰은 출력에 합산 과금(Gemini 계약) — billed output = output + thinking.
  */
@@ -35,7 +35,9 @@ function normalizeUsage(provider, usage) {
             thinkingTokens: usage.thoughtsTokenCount || 0,
         };
     }
-    if (provider === 'openai') {
+    if (provider === 'openai' || provider === 'deepseek') {
+        // deepseek는 OpenAI-compatible usage 계약 — prompt_cache_hit/miss_tokens 부속은
+        // 캐시 할인 추정에 쓸 수 있으나 가격표가 시간대·캐시 구분을 못 하므로 상한 단가 적용 (llm_prices.json 주석)
         return {
             inputTokens: usage.prompt_tokens || 0,
             outputTokens: usage.completion_tokens || 0,

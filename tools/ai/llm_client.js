@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * llm_client.js — LLM 공급자 추상화
- * @spec AI-02
+ * @spec AI-02, AI-48 (deepseek 어댑터 — OpenAI-compatible 공급자 확장)
  *
- * AI_PROVIDER=openai|anthropic|gemini (기본 openai), 키는 AI_API_KEY 또는
- * 공급자별 키(OPENAI_API_KEY·ANTHROPIC_API_KEY·GEMINI_API_KEY).
- * 모델은 AI_MODEL → 공급자별 모델 env(OPENAI_MODEL·ANTHROPIC_MODEL·GEMINI_MODEL)
+ * AI_PROVIDER=openai|anthropic|gemini|deepseek (기본 openai), 키는 AI_API_KEY 또는
+ * 공급자별 키(OPENAI_API_KEY·ANTHROPIC_API_KEY·GEMINI_API_KEY·DEEPSEEK_API_KEY).
+ * 모델은 AI_MODEL → 공급자별 모델 env(OPENAI_MODEL·ANTHROPIC_MODEL·GEMINI_MODEL·DEEPSEEK_MODEL)
  * → defaultModel 순으로 해석 — GEMINI_MODEL은 ai-proxy Edge Function의
  * 시크릿명과 같은 규약 (외부 주입으로 코드 수정 없이 모델 교체).
  * 키는 .env/환경변수 로컬 전용 — 저장소·번들 포함 금지 (설계 §2-4).
@@ -52,6 +52,26 @@ const PROVIDERS = {
             text: (j.content || []).map(b => b.text || '').join(''),
             usage: j.usage,
         }),
+    },
+    deepseek: {
+        // OpenAI-compatible chat/completions 계약 (AI-48 — DOC-DSN-64 §5).
+        // 저비용 대량 분류·초안 후보 — 데이터 정책상 공개 콘텐츠 author-time 실험 전용 (§8)
+        // thinkingBudget 매핑: 0이면 thinking 비활성(api-docs.deepseek.com — 기본은 enabled/high).
+        // 토큰 예산 개념이 없어 0 외 값은 미설정과 동일하게 공급자 기본값에 위임
+        env: 'DEEPSEEK_API_KEY',
+        modelEnv: 'DEEPSEEK_MODEL',
+        defaultModel: 'deepseek-flash',
+        url: 'https://api.deepseek.com/chat/completions',
+        buildBody: (model, system, prompt, maxTokens, thinkingBudget) => ({
+            model, max_tokens: maxTokens,
+            messages: [
+                ...(system ? [{ role: 'system', content: system }] : []),
+                { role: 'user', content: prompt },
+            ],
+            ...(thinkingBudget === 0 ? { thinking: { type: 'disabled' } } : {}),
+        }),
+        headers: key => ({ 'Authorization': `Bearer ${key}` }),
+        extract: j => ({ text: j.choices?.[0]?.message?.content || '', usage: j.usage }),
     },
     gemini: {
         env: 'GEMINI_API_KEY',

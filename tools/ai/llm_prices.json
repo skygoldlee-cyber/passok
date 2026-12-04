@@ -1,7 +1,7 @@
 {
   "_meta": {
     "doc": "LLM 모델 가격표 정본 — AI-49 (DOC-DSN-64 §7.2). 단가는 USD/1M tokens. effectiveFrom~To(미포함) 버전 관리 — 가격 변경 시 기존 행에 effectiveTo를 닫고 새 행을 추가한다 (과거 로그 소급 오염 방지). thinking 토큰은 output에 합산 과금되는 것이 Gemini 계약.",
-    "updated": "2026-12-03"
+    "updated": "2026-12-04"
   },
   "prices": [
     {
@@ -39,6 +39,24 @@
       "effectiveFrom": "2025-10-01",
       "effectiveTo": null,
       "note": "미확인 스냅샷 — 실제 청구 전 공식 가격 확인 필요"
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "inputPerMtok": 0.3,
+      "outputPerMtok": 1.2,
+      "effectiveFrom": "2026-12-04",
+      "effectiveTo": null,
+      "note": "피크·캐시미스 상한 단가 (api-docs.deepseek.com 2026-12 확인) — 오프피크는 절반($0.15/$0.60), 캐시히트 입력은 $0.006까지 하락. 시간대·캐시 구분 없이 상한으로 추정하므로 실비는 이보다 낮음. 피크: UTC 01-04시·06-10시 평일"
+    },
+    {
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "inputPerMtok": 1.32,
+      "outputPerMtok": 3.96,
+      "effectiveFrom": "2026-12-04",
+      "effectiveTo": null,
+      "note": "피크·캐시미스 상한 단가 — 오프피크 절반($0.66/$1.98), 캐시히트 입력 $0.044. 상한 추정 (flash 행 주석 동일)"
     }
   ]
 }

@@ -1,4 +1,5 @@
 // tests/unit/ai/llm-cost.test.js — LLM 원가 계산·평가 하네스 순수부 (AI-49, AI-51)
+// @spec AI-48 — deepseek 어댑터 계약 (환경변수·모델 해석·요청 본문·응답 추출)
 // @spec AI-49 — 가격표 effectiveFrom~To 버전·공급자 usage 정규화·thinking 출력 합산 과금·미등록 모델 unpriced
 // @spec AI-51 — 평가 하네스 기계 채점 순수부 (환각 숫자 프록시·문장 수·초안 파서 적합성 채점)
 
@@ -32,6 +33,14 @@ describe('normalizeUsage — 공급자별 usage 정규화 (AI-49)', () => {
         const n = normalizeUsage('anthropic', { input_tokens: 700, output_tokens: 150 });
         assert.deepEqual(n, { inputTokens: 700, outputTokens: 150, thinkingTokens: 0 });
     });
+    test('deepseek — OpenAI-compatible 계약 (prompt_tokens/completion_tokens + reasoning)', () => {
+        const n = normalizeUsage('deepseek', {
+            prompt_tokens: 800, completion_tokens: 120,
+            prompt_cache_hit_tokens: 300, prompt_cache_miss_tokens: 500,
+            completion_tokens_details: { reasoning_tokens: 40 },
+        });
+        assert.deepEqual(n, { inputTokens: 800, outputTokens: 120, thinkingTokens: 40 });
+    });
     test('usage 부재 — 0으로 정규화 (throw 없음)', () => {
         assert.deepEqual(normalizeUsage('gemini', undefined), { inputTokens: 0, outputTokens: 0, thinkingTokens: 0 });
     });
@@ -50,6 +59,53 @@ describe('priceFor — effectiveFrom~To 버전 해석 (AI-49)', () => {
     });
     test('미등록 모델 — null (0원 오인 방지)', () => {
         assert.equal(priceFor('gemini', 'no-such-model', '2026-12-01'), null);
+    });
+    test('deepseek-flash/v4-pro — 피크 상한 단가 등록 (AI-48)', () => {
+        const f = priceFor('deepseek', 'deepseek-flash', '2026-12-04T00:00:00Z');
+        assert.equal(f.inputPerMtok, 0.3);
+        assert.equal(f.outputPerMtok, 1.2);
+        const p = priceFor('deepseek', 'deepseek-v4-pro', '2026-12-04T00:00:00Z');
+        assert.equal(p.inputPerMtok, 1.32);
+        assert.equal(p.outputPerMtok, 3.96);
+    });
+});
+
+describe('PROVIDERS.deepseek — 어댑터 계약 (AI-48)', () => {
+    const { PROVIDERS } = require('../../../tools/ai/llm_client.js');
+    test('env·modelEnv·기본모델·URL 계약', () => {
+        const d = PROVIDERS.deepseek;
+        assert.equal(d.env, 'DEEPSEEK_API_KEY');
+        assert.equal(d.modelEnv, 'DEEPSEEK_MODEL');
+        assert.equal(d.defaultModel, 'deepseek-flash');
+        assert.equal(d.url, 'https://api.deepseek.com/chat/completions');
+    });
+    test('buildBody — OpenAI-compatible messages 계약', () => {
+        const body = PROVIDERS.deepseek.buildBody('deepseek-flash', 'SYS', 'PROMPT', 1234);
+        assert.equal(body.model, 'deepseek-flash');
+        assert.equal(body.max_tokens, 1234);
+        assert.deepEqual(body.messages, [
+            { role: 'system', content: 'SYS' },
+            { role: 'user', content: 'PROMPT' },
+        ]);
+    });
+    test('extract — choices[0].message.content + usage', () => {
+        const out = PROVIDERS.deepseek.extract({
+            choices: [{ message: { content: '텍스트' } }],
+            usage: { prompt_tokens: 10, completion_tokens: 5 },
+        });
+        assert.equal(out.text, '텍스트');
+        assert.equal(out.usage.prompt_tokens, 10);
+    });
+    test('extract — 응답 누락 시 throw 없이 빈 문자열', () => {
+        assert.equal(PROVIDERS.deepseek.extract({}).text, '');
+    });
+    test('thinkingBudget 0 — thinking disabled 매핑 (기본은 enabled라 명시 필요)', () => {
+        const off = PROVIDERS.deepseek.buildBody('deepseek-flash', null, 'P', 100, 0);
+        assert.deepEqual(off.thinking, { type: 'disabled' });
+    });
+    test('thinkingBudget 미설정·양수 — thinking 파라미터 생략 (공급자 기본값 위임)', () => {
+        assert.equal(PROVIDERS.deepseek.buildBody('deepseek-flash', null, 'P', 100).thinking, undefined);
+        assert.equal(PROVIDERS.deepseek.buildBody('deepseek-flash', null, 'P', 100, 500).thinking, undefined);
     });
 });
 
