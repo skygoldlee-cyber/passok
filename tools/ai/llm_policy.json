@@ -14,7 +14,7 @@
     "gemini": {
       "allowedGrades": ["public-content", "learning-metadata", "personal-data"],
       "runtime": true,
-      "note": "현행 기본 — runtime 유일 공급자. 주의: 키가 무료 tier면 학습 사용 가능성으로 운영 데이터(personal-data) 전송은 정책 위반 — paid tier 여부 확인이 선결(미결 사항 7)"
+      "note": "현행 기본 — runtime 유일 공급자. paid tier 확인됨(2026-12-04, gemini-2.5-pro 프로브 — 무료 티어는 GA Pro 호출 불가) — 입력 데이터 학습 미사용 tier라 운영 데이터 전송 정책 충족"
     },
     "openai": {
       "allowedGrades": ["public-content", "learning-metadata", "personal-data"],

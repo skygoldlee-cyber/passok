@@ -383,7 +383,8 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 | AI-51 골든셋·하네스 | 🟡 체계화(2026-12-04) — `ai_golden_build.js`(seed deterministic 층화 추출, 6개 active 시험 115건 입력 동결) + `ai_modeleval.js`(§9.2 기계 지표 + 비용 cost_calc + p50/p95 지연) + 평가 루프 eval_tasks.js 공용화. 기준선 `baseline-gemini38flash-think0` 기록. 미달: check:answers 연동·채택률 지표·500건 확장 |
 | AI-48 author-time DeepSeek | 🟡 부분(2026-12-04) — llm_client PROVIDERS 등록(deepseek-flash 기본·OpenAI-compatible) + thinkingBudget=0→thinking disabled 매핑 + cost_calc 정규화 + 가격표 피크 상한 단가 + 계약 테스트 9건. **골든셋 첫 평가 완료 — 기계 지표 기준선 동등·비용 60~80% 절감·지연 2.3배 단축** (§10.4 표). 미달: OpenAI Responses·runtime Deno 어댑터·스팟 리뷰 |
 | AI-47 author-time | 🟡 부분(2026-12-04) — llm_policy.json 정본(표면×작업 primary/fallback/등급) + resolveRoute 해석. trap·explain·draft deepseek-flash 라우팅 실적용. 미달: 품질 티어·timeout·배치 선언, 정책 외 호출 전면 강제, runtime Deno 해석 |
-| AI-52 | 🟡 부분(2026-12-04) — 4등급 정의·공급자별 허용 등급·runtime kind 6종+authoring 18종 분류 정본, 등급 위반 전송 전 차단. author-time 무개인정보 판단으로 처리방침 고지 불요. 미달: runtime 마스킹 점검·gemini paid tier·deepseek runtime 시 고지 갱신 |
+| AI-52 | 🟡 부분(2026-12-04) — 4등급 정의·공급자별 허용 등급·runtime kind 6종+authoring 18종 분류 정본, 등급 위반 전송 전 차단. author-time 무개인정보 판단으로 처리방침 고지 불요. 미달: runtime 마스킹 점검·deepseek runtime 시 고지 갱신 |
+| — gemini paid tier | ✅ 해소(2026-12-04) — gemini-2.5-pro 프로브 성공, 결제 계정 연결 확인 (미결 7) |
 | AI-50 | 미착수 — 다음 단계 |
 
 ### 10.4 잔여 작업·다음 세션 시작점 (2026-12-04 세션 종료 시점 기록)
@@ -450,4 +451,4 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 4. DeepSeek의 계약·개인정보 검토 결과 — author-time 공개 콘텐츠만 허용할지, 일부 runtime 비민감 작업까지 허용할지. **진전(2026-12-04)**: author-time public-content는 정책 정본으로 허용 확정(AI-52), runtime 허용 여부는 법적 검토+고지 갱신 선행 조건 유지
 5. 평가 하네스의 최소 통과 기준 — 작업별 스키마 통과율·채택률·인용 유효율 임계값은 첫 파일럿 분포를 보고 확정
 6. DOC-DSN-58 착수 시 본 라우팅 계층을 재사용할지, Learning API 내부에 별도 계층을 둘지
-7. Gemini API 키의 무료/paid tier 여부 — `serviceTier: standard` 기록과 무관하게 AI Studio 결제 설정을 콘솔에서 확인 필요 (§10.1)
+7. ~~Gemini API 키의 무료/paid tier 여부~~ **해소(2026-12-04)**: paid tier 확인 — GA Pro 모델(gemini-2.5-pro, 무료 티어 호출 불가) 프로브 성공으로 결제 계정 연결 검증. `serviceTier: standard` echo는 기본 라우팅 티어라 billing과 무관(enum에 free 값 없음) — 프로브 방법이 정답. paid tier는 입력이 모델 학습에 사용되지 않으므로 §8.2 "무료 tier 운영 데이터 금지" 조항 충족
