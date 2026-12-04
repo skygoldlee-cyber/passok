@@ -4,8 +4,8 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: f0c9892eb8c2b813
-> 생성: 2026-12-03 · 원천: SPEC.md(802개 ID) + @spec 태그 + 문서 헤더
+> 입력 해시: 88735374c1e5731d
+> 생성: 2026-12-04 · 원천: SPEC.md(802개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
 |----|------|------|
@@ -575,7 +575,7 @@
 | AI-46 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
 | AI-47 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
 | AI-48 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
-| AI-49 | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포만 대기** — PAT에 edge_functions 권한 부여 후 `supabase functions deploy ai-proxy` 필요) | 테스트 | DOC-DSN-64 | tools/ai/ai_cost_report.js<br>tools/ai/lib/cost_calc.js<br>tools/supabase/report_ai_cost.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-49 | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포 완료(2026-12-04)** — 프로덕션 `hunpzznyiaddekuggupu`에 ai-proxy 계측 버전 배포, 401 인증 게이트 정상. 첫 실호출 후 `report:ai`로 검증 예정) | 테스트 | DOC-DSN-64 | tools/ai/ai_cost_report.js<br>tools/ai/lib/cost_calc.js<br>tools/supabase/report_ai_cost.js | tests/unit/ai/llm-cost.test.js | — | — |
 | AI-50 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
 | AI-51 | 🟡 부분 (첫 인스턴스 `ai:thinkeval` — thinking on/off 양팔 파일럿, DOC-DSN-64 §10.2. 골든셋 체계화는 후속) | 테스트 | DOC-DSN-64 | tools/ai/ai_thinking_eval.js | tests/unit/ai/llm-cost.test.js | — | — |
 | AI-52 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
