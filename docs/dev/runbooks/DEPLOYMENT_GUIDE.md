@@ -20,6 +20,7 @@
    - [롤백 절차](#5-3-롤백-절차-프로덕션을-이전-버전으로-복귀)
 6. [대용량 오디오북 외부 호스팅 (GitHub Releases)](#6-대용량-오디오북-외부-호스팅-github-releases-요약)
 7. [모바일 기기 설치 및 PWA 등록](#7-모바일-기기-설치-및-pwa-등록)
+8. [Supabase Edge Function 배포](#8-supabase-edge-function-배포)
 
 ---
 
@@ -417,3 +418,44 @@ Vercel 용량 한도를 피하기 위해 대용량 MP3 파일은 **GitHub Releas
 1. **Chrome** 브라우저로 배포 사이트에 접속합니다.
 2. 주소창 우측의 더보기(점 3개) 버튼을 누릅니다.
 3. **"홈 화면에 추가"** 또는 **"앱 설치"** 항목을 클릭하여 지시에 따라 설치를 마칩니다.
+
+---
+
+## 8. Supabase Edge Function 배포
+
+`tools/supabase/functions/` 아래 함수(`ai-proxy`·`admin-bot`·`feedback-notify`·`record-webhook`)의 배포 절차입니다.
+
+### 8-1. 핵심 주의: 반드시 `tools/` 디렉토리에서 실행
+
+supabase CLI는 함수 소스를 **cwd 기준 `supabase/functions/<name>/`**에서 찾습니다. 이 저장소는 함수를 `tools/supabase/functions/`에 두므로 **저장소 루트가 아니라 `tools/`에서 실행**해야 합니다. 루트에서 실행하면 `Entrypoint path does not exist` 400 오류가 납니다.
+
+```powershell
+cd tools
+# .env의 토큰은 루트에 있으므로 tools/에서는 자동 인식되지 않음 — 직접 주입:
+$env:SUPABASE_ACCESS_TOKEN = (Select-String -Path ..\.env -Pattern '^SUPABASE_ACCESS_TOKEN=').Line.Split('=',2)[1]
+npx.cmd supabase functions deploy ai-proxy --project-ref hunpzznyiaddekuggupu --yes
+```
+
+bash 계열(Git Bash 등)이라면:
+
+```bash
+cd tools
+TOKEN=$(grep '^SUPABASE_ACCESS_TOKEN=' ../.env | cut -d= -f2- | tr -d '\r')
+SUPABASE_ACCESS_TOKEN="$TOKEN" npx supabase functions deploy ai-proxy --project-ref hunpzznyiaddekuggupu --yes
+```
+
+### 8-2. 토큰 권한 요건
+
+- PAT는 **Database Read-write + Edge Functions Read-write** 모두 필요 — Database 전용 토큰은 `schema:apply`만 되고 함수 배포가 `edge_functions_read` 권한 부족으로 실패합니다
+- 토큰 스코프는 생성 후 수정 불가 — 권한이 부족하면 대시보드에서 새 토큰 발급 후 `.env` 교체
+- 배포는 프로덕션 쓰기 작업 — 사용자 승인 후 진행하고, 변경된 함수는 사전에 타입 체크(`cd tools/supabase/functions && deno check <fn>/index.ts`)를 통과시킵니다
+
+### 8-3. 배포 후 검증
+
+```powershell
+# 비인증 호출이 401이면 인증 게이트 정상 동작 (200이 아니라 401이 정상)
+curl -X POST https://hunpzznyiaddekuggupu.supabase.co/functions/v1/ai-proxy -H "Content-Type: application/json" -d "{}"
+```
+
+스키마(`schema.sql`) 변경이 동반된 경우에는 `npm run schema:apply -- --prod`가 선행돼야 합니다 (AI-25 운영 경로 — 별도 승인).
+

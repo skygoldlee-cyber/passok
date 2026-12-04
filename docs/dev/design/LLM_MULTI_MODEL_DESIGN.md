@@ -378,7 +378,7 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 | 항목 | 상태 |
 |---|---|
 | AI-49 author-time | ✅ 완료 — `llm_prices.json` 가격표 정본 + `lib/cost_calc.js` 정규화 계산기 + `_llm_usage.jsonl` 원가 필드 + `ai:cost` 리포트(과거 로그 소급 계산 확인: 누적 $38.70) |
-| AI-49 runtime | 🟡 스키마 적용 완료(운영+테스트, 2026-12-03)·**함수 배포만 대기** — PAT가 Database scoped라 edge_functions_read/write 권한 없음. 대시보드에서 PAT 권한 확장 또는 `supabase login` 후 `npx supabase functions deploy ai-proxy --project-ref hunpzznyiaddekuggupu` 실행 필요 |
+| AI-49 runtime | ✅ 배포 완료(2026-12-04) — 스키마 운영+테스트 적용 + ai-proxy 계측 버전 프로덕션 배포, 401 인증 게이트 정상. 첫 실호출 적재 후 `report:ai` 검증 예정 (배포 절차: DEPLOYMENT_GUIDE §8) |
 | AI-53 BYOK/CSP | ✅ 완료 — connect-src 3개 공급자 정합. 정적 배포 시 프로덕션 반영 |
 | AI-47/48/50/52 | 미착수 — 다음 단계 |
 

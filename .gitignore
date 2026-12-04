@@ -180,3 +180,6 @@ content/exams/labor/참조자료/**/images/
 content/exams/skincare/참조자료/**/images/
 content/exams/itindeng/참조자료/**/images/
 content/exams/hairdresser/참조자료/**/images/
+
+# supabase CLI 버전 체크 캐시 (deploy 시 자동 생성)
+tools/supabase/.temp/
