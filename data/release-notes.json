@@ -1,5 +1,21 @@
 [
   {
+    "version": "v20261204-0ca0eca",
+    "date": "2026-12-04",
+    "notes": [
+      "[정리·gitignore] deno.lock 자동 생성물 추적 제외 — 배포 clean tree 게이트 해소",
+      "[문서·runbooks] Edge Function 배포 절차 문서화 — DEPLOYMENT_GUIDE §8 + .temp 캐시 gitignore",
+      "[ops·ai] ai-proxy 프로덕션 배포 완료 — AI-49 runtime 계측 가동",
+      "[기능·ai] 멀티모델 라우팅 기반 구축 — DOC-DSN-64 설계 + thinking 절감 + 비용 로그(AI-49) + BYOK/CSP 정합(AI-53)",
+      "[정리·stats] 테스트 수치 실측 스탬프 갱신 — unit 2081→2108",
+      "[테스트·e2e] 시각 기준선 자동 재생성 — CI 실패 감지 후 복구 (linux) [skip ci]",
+      "[기능·gates] 게이트 효율 개혁 Phase 3 착수 — TRACE 정책 관측 계측",
+      "[기능·gates] 게이트 효율 개혁 Phase 2 — 우회 계측·전 단계 효용 분석",
+      "[기능·gates] 게이트 효율 개혁 Phase 1 — 파생물 자동 재생성·P0 압축",
+      "[문서·design] 게이트 효율 개혁 설계안 — 3분류 프레임워크 + SPEC GT-01~08 등록"
+    ]
+  },
+  {
     "version": "v20261128-ea7b26e",
     "date": "2026-11-28",
     "notes": [
@@ -222,22 +238,6 @@
       "[리팩터링·reader] _jwSep 분해로 복잡도 래칫 복구 + 파생물 재생성 [no-test]",
       "[정리·release] v20261119-8f77201 스탬프 확정 [no-docs]",
       "[정리·release] v20261118-aba403e 스탬프 확정 [no-docs]"
-    ]
-  },
-  {
-    "version": "v20261119-8f77201",
-    "date": "2026-11-19",
-    "notes": [
-      "[정리] sw.js 스탬프 갱신 (build:derived 산출물)",
-      "[수정·fireelec] KEC PDF 외부 호스팅 선언 — CI 신선도 게이트의 gitignore PDF 잔여 오판 해소",
-      "[수정·fireelec] KEC ref_md PUA 글리프 전수 해독 · 과목4 헤딩 번호체계 · ref 레이아웃 등록 — CI 콘텐츠 추적 게이트 3건 해소",
-      "[정리] sw.js 스탬프 갱신 (build:derived 잔여 산출물)",
-      "[정리] cosmetic 임베딩 번들 재생성 (드릴·시험 번들 입력 해시 동기)",
-      "[수정] hazmat 매핑문서 검토 갱신 · KEC 이미지 6종 500KB 미만 재압축 (pre-push 게이트)",
-      "[spec] TR-32 수식 렌더 계약 · CS-14 수식/화학식 표기 규약 신규 부여",
-      "[수정·content] cosmetic·hazmat 평문 화학식 5곳을 팩 관례(유니코드 첨자)로 통일",
-      "[수정·fireelec] 과목2 은행 제어문자 LaTeX 손상 4행 복구 · μᵣ 표기 정정",
-      "[content·fireelec] KOCW 노트 ref 3종 전량 제거(ND계열 라이선스) · 과목4 출처 NFTC로 교체"
     ]
   }
 ]
