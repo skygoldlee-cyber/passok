@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * llm_client.js — LLM 공급자 추상화
- * @spec AI-02, AI-48 (deepseek 어댑터 — OpenAI-compatible 공급자 확장)
+ * @spec AI-02, AI-47, AI-48, AI-52
  *
  * AI_PROVIDER=openai|anthropic|gemini|deepseek (기본 openai), 키는 AI_API_KEY 또는
  * 공급자별 키(OPENAI_API_KEY·ANTHROPIC_API_KEY·GEMINI_API_KEY·DEEPSEEK_API_KEY).
@@ -111,6 +111,57 @@ function isAvailable() {
     return !!PROVIDERS[providerName()] && !!apiKey();
 }
 
+/* ── 작업 라우팅·데이터 등급 정책 (llm_policy.json — AI-47 초기 인스턴스/AI-52) ── */
+let _policy = null;
+function policy() {
+    if (!_policy) {
+        try { _policy = JSON.parse(fs.readFileSync(path.join(__dirname, 'llm_policy.json'), 'utf8')); }
+        catch { _policy = { providers: {}, tasks: {} }; }
+    }
+    return _policy;
+}
+
+function keyOf(prov) {
+    const p = PROVIDERS[prov];
+    return p ? (process.env.AI_API_KEY || process.env[p.env]) : undefined;
+}
+
+/**
+ * task 라우팅 해석 — AI-47 초기 인스턴스 + AI-52 등급 강제.
+ * 우선순위: ① AI_PROVIDER env 명시(평가·검증용 오버라이드) → ② 정책 task.primary
+ *   (키 부재 시 fallback 순회) → ③ 정책 defaultProvider → ④ 'openai' 레거시 기본.
+ * 정책상 해당 작업 등급을 허용하지 않는 공급자로 해석되면 throw — 전송 전 차단.
+ * @param {string} [task] llm_policy.json tasks 키 (trap·explain·draft 등)
+ * @returns {{provider:string, model:string|undefined, key:string|undefined, grade:string|null, routed:boolean}}
+ */
+function resolveRoute(task) {
+    const pol = policy();
+    const t = task && pol.tasks ? pol.tasks[task] : null;
+    const grade = t?.grade || null;
+    let provider;
+    let routed = false;
+    if (process.env.AI_PROVIDER) {
+        provider = providerName();
+    } else if (t?.primary) {
+        routed = true;
+        const chain = [t.primary, ...(t.fallback || []), pol.defaultProvider].filter(Boolean);
+        provider = chain.find(p => PROVIDERS[p] && keyOf(p)) || chain[0];
+    } else {
+        provider = pol.defaultProvider && PROVIDERS[pol.defaultProvider] ? pol.defaultProvider : providerName();
+    }
+    if (!PROVIDERS[provider]) throw new Error(`지원하지 않는 AI_PROVIDER: ${provider}`);
+    // AI-52 — 등급 강제: 정책상 허용되지 않는 공급자로의 전송은 호출 전 차단
+    if (grade) {
+        const allowed = pol.providers?.[provider]?.allowedGrades || [];
+        if (!allowed.includes(grade)) {
+            throw new Error(`데이터 정책 위반: ${task}(${grade})은 ${provider}에 전송 불가 (llm_policy.json — 허용: ${allowed.join(', ') || '없음'})`);
+        }
+    }
+    const p = PROVIDERS[provider];
+    const model = process.env.AI_MODEL || process.env[p.modelEnv] || p.defaultModel;
+    return { provider, model, key: keyOf(provider), grade, routed };
+}
+
 function logUsage(rec) {
     fs.mkdirSync(DRAFT_DIR, { recursive: true });
     fs.appendFileSync(path.join(DRAFT_DIR, '_llm_usage.jsonl'),
@@ -130,18 +181,19 @@ function resolveThinkingBudget(opt) {
     return Number.isFinite(n) ? n : null;
 }
 
-async function complete(prompt, { system, maxTokens = 2000, dryRun = false, retries = 3, thinkingBudget } = {}) {
-    const prov = PROVIDERS[providerName()];
-    if (!prov) throw new Error(`지원하지 않는 AI_PROVIDER: ${providerName()}`);
-    if (dryRun || !apiKey()) {
-        logUsage({ provider: providerName(), model: modelName(), dryRun: true, promptChars: prompt.length });
+async function complete(prompt, { system, maxTokens = 2000, dryRun = false, retries = 3, thinkingBudget, task } = {}) {
+    const route = resolveRoute(task);
+    const prov = PROVIDERS[route.provider];
+    if (dryRun || !route.key) {
+        logUsage({ provider: route.provider, model: route.model, dryRun: true, promptChars: prompt.length,
+            ...(task ? { task } : {}) });
         return { dryRun: true, prompt };
     }
-    const model = modelName();
+    const model = route.model;
     const budget = resolveThinkingBudget(thinkingBudget);
-    const url = prov.buildUrl ? prov.buildUrl(model, apiKey()) : prov.url;
+    const url = prov.buildUrl ? prov.buildUrl(model, route.key) : prov.url;
     const body = prov.buildBody(model, system, prompt, maxTokens, budget);
-    const headers = { 'Content-Type': 'application/json', ...prov.headers(apiKey()) };
+    const headers = { 'Content-Type': 'application/json', ...prov.headers(route.key) };
 
     let lastErr;
     for (let attempt = 0; attempt < retries; attempt++) {
@@ -156,9 +208,10 @@ async function complete(prompt, { system, maxTokens = 2000, dryRun = false, retr
             const json = await res.json();
             const out = prov.extract(json);
             // AI-49 — 정규화 토큰·추정 원가를 로그에 동봉 (원시 usage도 유지 — 재계산 대비)
-            const cost = costOf(providerName(), model, out.usage);
+            const cost = costOf(route.provider, model, out.usage);
             logUsage({
-                provider: providerName(), model, usage: out.usage, promptChars: prompt.length,
+                provider: route.provider, model, usage: out.usage, promptChars: prompt.length,
+                ...(task ? { task } : {}), ...(route.routed ? { routed: true } : {}),
                 inputTokens: cost.inputTokens, outputTokens: cost.outputTokens, thinkingTokens: cost.thinkingTokens,
                 ...(cost.costUsd != null ? { costUsd: +cost.costUsd.toFixed(8) } : { unpriced: true }),
                 ...(budget != null ? { thinkingBudget: budget } : {}),
@@ -184,4 +237,4 @@ async function completeJson(prompt, opts = {}) {
     }
 }
 
-module.exports = { complete, completeJson, providerName, modelName, isAvailable, PROVIDERS };
+module.exports = { complete, completeJson, providerName, modelName, isAvailable, resolveRoute, policy, PROVIDERS };

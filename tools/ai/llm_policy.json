@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "doc": "LLM 공급자별 데이터 전송 정책 + author-time 작업 라우팅 정본 — AI-52(데이터 등급)·AI-47 초기 인스턴스 (DOC-DSN-64 §6.3·§8). llm_client.js가 task 인자로 해석. tasks에 없는 작업은 defaultProvider 적용",
+    "updated": "2026-12-04",
+    "grades": {
+      "public-content": "이미 제품에 공개된 문제·교재·법령 원문 — 승인 공급자 전송 가능",
+      "learning-metadata": "정답률·오답 수·취약 라벨 등 집계 수치 — 구조화 인자로 제한, 식별자 최소화",
+      "personal-data": "사용자 답안·이름·연락처·기관 식별 정보 — 승인 공급자 + 마스킹 후만",
+      "facility-sensitive": "요양기관 대상자 기록·사고 보고·건강 관련 내용 — 별도 법적 검토 전 금지 또는 승인 공급자만"
+    }
+  },
+  "defaultProvider": "gemini",
+  "providers": {
+    "gemini": {
+      "allowedGrades": ["public-content", "learning-metadata", "personal-data"],
+      "runtime": true,
+      "note": "현행 기본 — runtime 유일 공급자. 주의: 키가 무료 tier면 학습 사용 가능성으로 운영 데이터(personal-data) 전송은 정책 위반 — paid tier 여부 확인이 선결(미결 사항 7)"
+    },
+    "openai": {
+      "allowedGrades": ["public-content", "learning-metadata", "personal-data"],
+      "runtime": false,
+      "note": "BYOK 전용(사용자 본인 키·본인 데이터) — 서버 키 미보유. Responses 어댑터는 미구현"
+    },
+    "anthropic": {
+      "allowedGrades": ["public-content", "learning-metadata", "personal-data"],
+      "runtime": false,
+      "note": "BYOK 전용 — 서버 키 미보유"
+    },
+    "deepseek": {
+      "allowedGrades": ["public-content"],
+      "runtime": false,
+      "note": "author-time 공개 콘텐츠 전용 — personal-data·facility-sensitive 작업 비활성(§8.2). runtime 활성화는 ①법적 검토 ②PRIVACY_POLICY 국외 이전·위탁 고지 갱신 ③Deno 어댑터가 선행 조건 (미결 사항 4)"
+    }
+  },
+  "tasks": {
+    "trap": {
+      "surface": "authoring", "grade": "public-content",
+      "primary": "deepseek", "fallback": ["gemini"],
+      "note": "골든셋 평가 동등 확인(2026-12-04 deepseek-flash-think0) — 함정 태깅 배치"
+    },
+    "explain": {
+      "surface": "authoring", "grade": "public-content",
+      "primary": "deepseek", "fallback": ["gemini"],
+      "note": "골든셋 평가 동등 확인 — 해설 초안. 사람 리뷰 후 편입은 기존 워크플로 유지"
+    },
+    "draft": {
+      "surface": "authoring", "grade": "public-content",
+      "primary": "deepseek", "fallback": ["gemini"],
+      "note": "골든셋 파서 적합·인용 유효 동등 — 부정발문은 모델 무관 재현(프롬프트 구조 이슈 별도 추적)"
+    },
+    "distractors": { "surface": "authoring", "grade": "public-content", "note": "미평가 — defaultProvider" },
+    "dupcheck": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "statements": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "stmtfb": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "tag": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "quickcheck": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "textbook": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "story": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "cards": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "glossary": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "adphrases": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "seedcheck": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "masteryeval": { "surface": "authoring", "grade": "public-content", "note": "미평가" },
+    "wrong_feedback": {
+      "surface": "runtime", "grade": "learning-metadata",
+      "note": "문항 내용(공개)+사용자 오답 선택(구조화 인자) — 식별자 없음. gemini 단일 (runtime)"
+    },
+    "weekly_diagnosis": { "surface": "runtime", "grade": "learning-metadata", "note": "집계 수치 기반" },
+    "quiz_gen": { "surface": "runtime", "grade": "learning-metadata", "note": "취약 라벨 포함 가능" },
+    "plan_adjust": { "surface": "runtime", "grade": "learning-metadata", "note": "학습 집계 기반" },
+    "textbook_qa": { "surface": "runtime", "grade": "learning-metadata", "note": "사용자 질문 텍스트 — 학습 질의 구조상 비식별, 근거 스니펫 외 답변 금지 유지" },
+    "form_extract": {
+      "surface": "runtime", "grade": "personal-data",
+      "note": "기관 양식 추출 — 성명·연락처 포함 가능. 승인 공급자+마스킹 원칙, carework 민감 기록은 facility-sensitive로 격상 검토"
+    }
+  }
+}

@@ -382,7 +382,9 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 | AI-53 BYOK/CSP | ✅ 완료·프로덕션 반영(2026-12-04 배포 v20261204-0ca0eca) — connect-src 3개 공급자 정합, 브라우저 BYOK OpenAI·Anthropic 차단 해소 |
 | AI-51 골든셋·하네스 | 🟡 체계화(2026-12-04) — `ai_golden_build.js`(seed deterministic 층화 추출, 6개 active 시험 115건 입력 동결) + `ai_modeleval.js`(§9.2 기계 지표 + 비용 cost_calc + p50/p95 지연) + 평가 루프 eval_tasks.js 공용화. 기준선 `baseline-gemini38flash-think0` 기록. 미달: check:answers 연동·채택률 지표·500건 확장 |
 | AI-48 author-time DeepSeek | 🟡 부분(2026-12-04) — llm_client PROVIDERS 등록(deepseek-flash 기본·OpenAI-compatible) + thinkingBudget=0→thinking disabled 매핑 + cost_calc 정규화 + 가격표 피크 상한 단가 + 계약 테스트 9건. **골든셋 첫 평가 완료 — 기계 지표 기준선 동등·비용 60~80% 절감·지연 2.3배 단축** (§10.4 표). 미달: OpenAI Responses·runtime Deno 어댑터·스팟 리뷰 |
-| AI-47/50/52 | 미착수 — 다음 단계 |
+| AI-47 author-time | 🟡 부분(2026-12-04) — llm_policy.json 정본(표면×작업 primary/fallback/등급) + resolveRoute 해석. trap·explain·draft deepseek-flash 라우팅 실적용. 미달: 품질 티어·timeout·배치 선언, 정책 외 호출 전면 강제, runtime Deno 해석 |
+| AI-52 | 🟡 부분(2026-12-04) — 4등급 정의·공급자별 허용 등급·runtime kind 6종+authoring 18종 분류 정본, 등급 위반 전송 전 차단. author-time 무개인정보 판단으로 처리방침 고지 불요. 미달: runtime 마스킹 점검·gemini paid tier·deepseek runtime 시 고지 갱신 |
+| AI-50 | 미착수 — 다음 단계 |
 
 ### 10.4 잔여 작업·다음 세션 시작점 (2026-12-04 세션 종료 시점 기록)
 
@@ -403,8 +405,8 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 **다음 단계**
 
 1. ~~DeepSeek 키 발급·어댑터~~ ✅ / ~~골든셋 첫 평가~~ ✅ (2026-12-04)
-2. 상세 JSON 스팟 리뷰(`tmp/ai_drafts/model_eval/2026-12-04T11-50-26*`): trap 커버리지 66%가 보수적 태깅인지 오분류인지, explain 품질 사람 판단 — 동등 확인 시 분류·태깅·짧은 해설 작업의 author-time 저가 전환 후보 확정
-3. AI-52 정책 정본 선행 후 author-time 라우팅 반영 여부 결정. v4-pro는 고품질 티어 비교용 별도 평가(법령 검증 성격 작업 도입 시)
+2. ~~스팟 리뷰~~ ✅ (2026-12-04) — trap은 정밀도 높은 보수적 태깅(미태그 문항 표본이 실제 함정 없는 단순 암기 문항), explain은 선지별 분류 교정까지 채택 수준. 저가 전환 확정
+3. ~~AI-52 정책 정본 + author-time 라우팅~~ ✅ (2026-12-04) — llm_policy.json 정본 + trap·explain·draft deepseek-flash primary 실적용. 후속: 미평가 작업(distractors·quickcheck 등) 골든셋 확장 평가 후 순차 전환, v4-pro는 고품질 티어 비교용 별도 평가(법령 검증 성격 작업 도입 시)
 4. 주의: DeepSeek는 §8 데이터 정책상 개인정보·carework 민감 데이터 제외, 공개 콘텐츠 제작 작업만 시험. 가격표는 피크·캐시미스 상한 단가 — 실비는 오프피크 절반 이하
 
 **관찰된 미해결 신호**
@@ -445,7 +447,7 @@ RLS는 `ai_usage`와 동일하게 클라이언트 전면 차단, service-role만
 1. 정책 정본의 물리 형식 — JSON 단일 정본 + runtime별 생성물, 또는 Edge/Node 각각 선언 + 계약 테스트
 2. `ai_usage_logs`의 정확한 테이블명과 기존 `ai_usage` 통합 여부 — 카운터와 분석 로그를 분리하는 현안대로 할지, 단일 테이블로 합칠지
 3. ~~BYOK의 장기 지원 범위~~ **해소(2026-12-03)**: SPEC WP-07이 문서화한 openai·anthropic·gemini 3개 직접 BYOK 유지로 결정 — vercel.json connect-src에 api.openai.com·api.anthropic.com 추가(AI-53 ✅). 서버 경유 중심 재편은 멀티모델 도입 후 별도 판단
-4. DeepSeek의 계약·개인정보 검토 결과 — author-time 공개 콘텐츠만 허용할지, 일부 runtime 비민감 작업까지 허용할지
+4. DeepSeek의 계약·개인정보 검토 결과 — author-time 공개 콘텐츠만 허용할지, 일부 runtime 비민감 작업까지 허용할지. **진전(2026-12-04)**: author-time public-content는 정책 정본으로 허용 확정(AI-52), runtime 허용 여부는 법적 검토+고지 갱신 선행 조건 유지
 5. 평가 하네스의 최소 통과 기준 — 작업별 스키마 통과율·채택률·인용 유효율 임계값은 첫 파일럿 분포를 보고 확정
 6. DOC-DSN-58 착수 시 본 라우팅 계층을 재사용할지, Learning API 내부에 별도 계층을 둘지
 7. Gemini API 키의 무료/paid tier 여부 — `serviceTier: standard` 기록과 무관하게 AI Studio 결제 설정을 콘솔에서 확인 필요 (§10.1)

@@ -137,7 +137,7 @@ async function main() {
                 }).join('\n\n');
                 const res = await llm.completeJson(
                     `${batch}\n\n각 문항의 함정 유형을 분류해 {"Q1": ["유형"], "Q2": []} 형식 JSON으로 출력.`,
-                    { system: SYSTEM, maxTokens: 3000 });
+                    { system: SYSTEM, maxTokens: 3000, task: 'trap' });
                 if (res && res.data) {
                     for (const [k, v] of Object.entries(res.data)) {
                         const num = Number(String(k).replace(/\D/g, ''));

@@ -82,7 +82,7 @@ async function main() {
                 lines.push(`### Q${n}. (미생성 — DRY RUN 또는 API 키 없음)`, '',
                     '<details><summary>전송 예정 프롬프트</summary>', '', '```', prompt, '```', '</details>', '');
             } else {
-                const res = await llm.complete(prompt, { system: SYSTEM, maxTokens: 4000 });
+                const res = await llm.complete(prompt, { system: SYSTEM, maxTokens: 4000, task: 'draft' });
                 if (res.dryRun) {
                     lines.push('(미생성 — DRY RUN)', '');
                 } else {

@@ -81,7 +81,7 @@ async function main() {
                     lines.push('> **해설**: (미생성 — DRY RUN 또는 API 키 없음)', '',
                         '<details><summary>전송 예정 프롬프트</summary>', '', '```', prompt, '```', '</details>', '');
                 } else {
-                    const res = await llm.complete(prompt, { system: SYSTEM, maxTokens: 400 });
+                    const res = await llm.complete(prompt, { system: SYSTEM, maxTokens: 400, task: 'explain' });
                     lines.push(res.dryRun
                         ? '> **해설**: (미생성 — DRY RUN)'
                         : `> **해설**: ${res.text.trim().replace(/\n+/g, ' ')}`, '');

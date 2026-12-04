@@ -1,5 +1,7 @@
 // tests/unit/ai/llm-cost.test.js — LLM 원가 계산·평가 하네스 순수부 (AI-49, AI-51)
+// @spec AI-47 — 작업 라우팅 해석 (정책 primary·폴백 체인·환경변수 오버라이드)
 // @spec AI-48 — deepseek 어댑터 계약 (환경변수·모델 해석·요청 본문·응답 추출)
+// @spec AI-52 — 데이터 등급 강제 (등급 위반 전송 차단·공급자별 허용 등급 정합)
 // @spec AI-49 — 가격표 effectiveFrom~To 버전·공급자 usage 정규화·thinking 출력 합산 과금·미등록 모델 unpriced
 // @spec AI-51 — 평가 하네스 기계 채점 순수부 (환각 숫자 프록시·문장 수·초안 파서 적합성 채점)
 
@@ -182,5 +184,70 @@ describe('gradeDraft — 초안 기계 채점 (AI-51)', () => {
         const g = gradeDraft('이것은 문제 형식이 아닌 텍스트', fixtureBook());
         assert.equal(g.generated, 0);
         assert.equal(g.parserOk, 0);
+    });
+});
+
+describe('resolveRoute — 작업 라우팅·등급 강제 (AI-47/AI-52)', () => {
+    const { resolveRoute, policy } = require('../../../tools/ai/llm_client.js');
+    const saved = {};
+    function setEnv(patch) {
+        for (const k of ['AI_PROVIDER', 'AI_API_KEY', 'AI_MODEL', 'DEEPSEEK_API_KEY', 'GEMINI_API_KEY', 'OPENAI_API_KEY']) {
+            if (!(k in saved)) saved[k] = process.env[k];
+            if (patch[k] === undefined) delete process.env[k]; else process.env[k] = patch[k];
+        }
+    }
+    after(() => { for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } });
+
+    test('AI_PROVIDER env 명시 — 라우팅보다 우선 (평가 오버라이드)', () => {
+        setEnv({ AI_PROVIDER: 'gemini', DEEPSEEK_API_KEY: 'x', GEMINI_API_KEY: 'x' });
+        const r = resolveRoute('trap');
+        assert.equal(r.provider, 'gemini');
+        assert.equal(r.routed, false);
+    });
+    test('env 없음 + trap — 정책 primary deepseek로 라우팅', () => {
+        setEnv({ DEEPSEEK_API_KEY: 'x', GEMINI_API_KEY: 'x' });
+        delete process.env.AI_PROVIDER;
+        const r = resolveRoute('trap');
+        assert.equal(r.provider, 'deepseek');
+        assert.equal(r.model, 'deepseek-flash');
+        assert.equal(r.routed, true);
+    });
+    test('primary 키 부재 — fallback 체인(gemini)으로 해석', () => {
+        setEnv({ GEMINI_API_KEY: 'x' });
+        delete process.env.DEEPSEEK_API_KEY; delete process.env.AI_PROVIDER;
+        const r = resolveRoute('trap');
+        assert.equal(r.provider, 'gemini');
+    });
+    test('task 미전달·미선언 — defaultProvider(gemini)', () => {
+        setEnv({ GEMINI_API_KEY: 'x' });
+        delete process.env.AI_PROVIDER;
+        assert.equal(resolveRoute().provider, 'gemini');
+        assert.equal(resolveRoute('dupcheck').provider, 'gemini');
+    });
+    test('등급 위반 — deepseek으로 personal-data 작업 강제 시 throw (전송 전 차단)', () => {
+        setEnv({ AI_PROVIDER: 'deepseek', DEEPSEEK_API_KEY: 'x' });
+        assert.throws(() => resolveRoute('form_extract'), /데이터 정책 위반/);
+    });
+    test('learning-metadata 작업 — deepseek 강제도 throw, gemini는 허용', () => {
+        setEnv({ AI_PROVIDER: 'deepseek', DEEPSEEK_API_KEY: 'x' });
+        assert.throws(() => resolveRoute('wrong_feedback'), /데이터 정책 위반/);
+        setEnv({ AI_PROVIDER: 'gemini', GEMINI_API_KEY: 'x' });
+        assert.equal(resolveRoute('wrong_feedback').provider, 'gemini');
+    });
+    test('정책 자체 정합 — 모든 작업의 primary·fallback·defaultProvider가 해당 등급 허용', () => {
+        const pol = policy();
+        for (const [name, t] of Object.entries(pol.tasks)) {
+            const chain = [t.primary, ...(t.fallback || []), pol.defaultProvider].filter(Boolean);
+            for (const prov of chain) {
+                const allowed = pol.providers[prov]?.allowedGrades || [];
+                assert.ok(allowed.includes(t.grade),
+                    `${name}(${t.grade})의 라우팅 ${prov}가 등급 미허용 — 정책 수정 필요`);
+            }
+        }
+    });
+    test('정책 — deepseek는 public-content만·runtime 비활성 (설계 §8.2)', () => {
+        const pol = policy();
+        assert.deepEqual(pol.providers.deepseek.allowedGrades, ['public-content']);
+        assert.equal(pol.providers.deepseek.runtime, false);
     });
 });
