@@ -145,6 +145,71 @@ test('exams.plugin: 해설의 "(교재: L237)" 좌표 라벨이 번들 explain�
     assert.ok(q2.explanation.includes('화장품법 시행규칙'), '문서명은 보존');
 });
 
+
+test('exams.plugin: 선지 다음 줄바꿈은 발문이 아니라 앞 선지에 연결된다', () => {
+    const dir = tmpDir('exam-plugin-wrap-');
+    const file = join(dir, 'bank.md');
+    writeFileSync(file, [
+        '### Q1. [객관식] 투자이론에 관한 설명으로 옳은 것은?',
+        '① 신고전학파 투자이론에 따르면 기술 진보로 자본의 한계생산이 증가할 경우 투자는',
+        '감소한다.',
+        '② 내부자는 낮은 실질임금에도 일하고 싶지',
+        '만 일자리를 얻지 못한다.',
+        '③ 셋째',
+        '④ 넷째',
+        '⑤ 다섯째',
+        '',
+        '## 정답 및 해설',
+        '',
+        '**Q1.**',
+        '',
+        '> **정답: ①**'
+    ].join('\n'), 'utf-8');
+    const exam = examsPlugin.parseExamFile(file, 'subject1', '테스트 문제은행');
+    const q = exam.questions[0];
+    assert.equal(q.options[0], '신고전학파 투자이론에 따르면 기술 진보로 자본의 한계생산이 증가할 경우 투자는 감소한다.');
+    assert.equal(q.options[1], '내부자는 낮은 실질임금에도 일하고 싶지만 일자리를 얻지 못한다.');
+    assert.ok(!q.question.includes('감소한다'), '선지 연속행이 발문에 섞이면 안 됨');
+});
+
+test('exams.plugin: 선지 안의 원문자 참조는 분리하지 않는다', () => {
+    const dir = tmpDir('exam-plugin-selfref-');
+    const file = join(dir, 'bank.md');
+    writeFileSync(file, [
+        '### Q1. [객관식] 옳은 것은?',
+        '① 첫째',
+        '② 둘째',
+        '③ 셋째',
+        '④ 넷째',
+        '⑤ 위 ①, ②, ③ 모두',
+        '',
+        '## 정답 및 해설',
+        '',
+        '**Q1.**',
+        '',
+        '> **정답: ⑤**'
+    ].join('\n'), 'utf-8');
+    const exam = examsPlugin.parseExamFile(file, 'subject1', '테스트 문제은행');
+    assert.deepEqual(exam.questions[0].options, ['첫째', '둘째', '셋째', '넷째', '위 ①, ②, ③ 모두']);
+});
+
+test('exams.plugin: 한 줄에 여러 원문자 선지가 있으면 각각 분리한다', () => {
+    const dir = tmpDir('exam-plugin-inline-');
+    const file = join(dir, 'bank.md');
+    writeFileSync(file, [
+        '### Q1. [객관식] 최소 비용은?',
+        '① 1 ② 3 ③ 5 ④ 8 ⑤ 11',
+        '',
+        '## 정답 및 해설',
+        '',
+        '**Q1.**',
+        '',
+        '> **정답: ②**'
+    ].join('\n'), 'utf-8');
+    const exam = examsPlugin.parseExamFile(file, 'subject1', '테스트 문제은행');
+    assert.deepEqual(exam.questions[0].options, ['1', '3', '5', '8', '11']);
+});
+
 // ==================== ExamViewer._titleFromPath ====================
 
 test('_titleFromPath: 참조자료 문서 파일명 → 등록 표시명 (파일명 노출 방지)', () => {

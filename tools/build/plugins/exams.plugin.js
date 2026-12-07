@@ -29,7 +29,34 @@ const parseExamFile = (filePath, examId, examTitle) => {
 
   const qHeaderRegex = /^###\s+Q(\d+)\.\s*(.*)/i;
   const qHeaderAltRegex = /^###\s+Q(\d+)[:：]?\s*(.*)/i;
-  const optionRegex = /^([①②③④⑤])\s*(.*)/;
+  const optionStartRegex = /^[①②③④⑤]/;
+
+  // 한 줄에 `① … ② …`처럼 여러 선지가 붙은 PDF 변환본을 분리한다.
+  // 원문자는 선지 마커로만 쓰이는 입력 형식을 전제로 한다.
+  const parseOptionLine = (line) => {
+    if (!optionStartRegex.test(line)) return null;
+    const out = [];
+    // 실제 선지 마커는 원문자 뒤에 공백이 있다. `⑤ 위 ①, ②, ③ 모두`처럼
+    // 선지 안에서 조합을 가리키는 원문자는 쉼표·조사가 바로 붙으므로 분리하지 않는다.
+    const hasCommaSeparatedRef = /[①②③④⑤],/.test(line);
+    const parts = hasCommaSeparatedRef ? [line] : line.replace(/\s([①②③④⑤])\s/g, '\n$1 ').split('\n');
+    for (const part of parts.map(v => v.trim()).filter(Boolean)) {
+      const m = part.match(/^([①②③④⑤])\s*(.*)$/);
+      if (!m) return null;
+      out.push(m[2].trim());
+    }
+    return out.length ? out : null;
+  };
+
+  // PDF 시각 줄바꿈은 단어 중간에서 끊기기도 한다. 대부분은 문장 사이에
+  // 띄어쓰기가 필요하지만, 조사·어미·합성어 조각은 그대로 붙여야 한다.
+  const joinWrappedOptionText = (prev, next) => {
+    if (/^(만\s|된\s|배제)/.test(next)) return prev + next;
+    return prev + ' ' + next;
+  };
+  const isContinuationNoise = line => !/[가-힣A-Za-z]/.test(line);
+  // 문제 바로 아래 정답을 두는 인라인 해설 형식의 메타 행은 선지가 아니다.
+  const isAnswerArtifact = line => line.startsWith('**Q') || line.startsWith('>');
   
   const ansRegex1 = /^\*\s+\*\*Q(\d+)\.\s*정답\s*:\s*([^\*]+)\*\*/i;
   const ansRegex2 = /^\*\s+\*\*Q(\d+)\*\*\s*:\s*([^\*]+)/i;
@@ -76,12 +103,17 @@ const parseExamFile = (filePath, examId, examTitle) => {
       }
 
       if (currentQuestion) {
-        const optMatch = line.match(optionRegex);
-        if (optMatch) {
-          currentQuestion.options.push(optMatch[2].trim());
+        const optionParts = parseOptionLine(line);
+        if (optionParts) {
+          currentQuestion.options.push(...optionParts);
           currentQuestion.type = 'choice';
         } else if (line.length > 0 && !line.startsWith('---') && !line.startsWith('##') && !line.startsWith('*   **답안 작성란**')) {
-          if (!currentQuestion.question.includes(line)) {
+          // 선지가 시작된 뒤의 비구조 행은 발문이 아니라 앞 선지의 시각적 줄바꿈이다.
+          // PDF 추출 노이즈(한글·영문이 없는 기호 행)는 선지 오염을 막기 위해 붙이지 않는다.
+          if (currentQuestion.options.length && !isContinuationNoise(line) && !isAnswerArtifact(line)) {
+            const last = currentQuestion.options.length - 1;
+            currentQuestion.options[last] = joinWrappedOptionText(currentQuestion.options[last], line);
+          } else if (!isAnswerArtifact(line) && !currentQuestion.question.includes(line)) {
             currentQuestion.question += '\n' + line;
           }
         }

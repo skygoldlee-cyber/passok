@@ -153,6 +153,18 @@ async function auditExam(target, validateQuestion, deriveComboAnswer) {
   const pilotPath = path.join(drillsDir, 'combo_pilot.js');
   const pilotItems = fs.existsSync(pilotPath) ? loadPilotFile(pilotPath) : [];
 
+  const isTruncationSuspect = (text) => {
+    const t = String(text || '').trim();
+    if (!t) return false;
+    // 날짜·기간형 선지의 `부터/까지`는 생략형으로 완결될 수 있다.
+    if (/(부터|까지)$/.test(t)) return false;
+    // 목적절 `위하여`는 단독 생략형으로도 자주 쓰인다.
+    if (/위하여$/.test(t)) return false;
+    // `수은` 같은 짧은 명사는 조사 어미 오탐이 많아 제외한다.
+    if (t.length < 12) return false;
+    return /(을|를|은|는|에서|에게|및|하고|하여|하며|이며|이고|거나|든지)$/.test(t);
+  };
+
   let total = 0;
   const rows = [];
   const sidMap = new Map();   // 진술 sid → {q, file} — 런타임 이상 진술의 문항 역매핑용
@@ -206,7 +218,7 @@ async function auditExam(target, validateQuestion, deriveComboAnswer) {
           } else if (a.truth === b.truth) {
             // 극성 반쌍(있다/없다·가능/불가능 등)을 같은 진위로 표기 — 모순 의심.
             // (nearDup에 먼저 걸리는 불가능하다⊃가능하다 포함 — 같은 진위면 먼저 검사)
-            if (antonymEqual(a.text, b.text)) {
+            if (a.truth && antonymEqual(a.text, b.text)) {
               warn('negConflict', `${file} ${q.id}: 극성 반쌍 동일 truth(${a.truth}) — "${a.text.slice(0, 30)}…" vs "${b.text.slice(0, 30)}…" 모순 의심`);
               qFlags.add('negConflict');
             } else if (nearDup(a.text, b.text)) {
@@ -228,7 +240,7 @@ async function auditExam(target, validateQuestion, deriveComboAnswer) {
         const t = String(stmts[i].text || '').trim();
         // 절단 의심: 명사 어미와 충돌하지 않는 조사·연결어미 종결만 — 이/가/의/로/도/만/와/과는
         // 보고서·빈도·효과 같은 정상 명사 어미라 제외한다.
-        if (/을$|를$|은$|는$|에서$|에게$|부터$|까지$|및$|하고$|하여$|하며$|이며$|이고$|거나$|든지$/.test(t)) {
+        if (isTruncationSuspect(t)) {
           warn('truncated', `${file} ${q.id}: 진술 ${stmts[i].id} 절단 의심 — "…${t.slice(-30)}"`);
           qFlags.add('truncated');
         }
