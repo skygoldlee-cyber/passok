@@ -124,11 +124,11 @@ active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estat
 
 | 항목 | 현재 수치 | 작업 |
 |--|--|--|
-| appraisal 인용 보강 | 30건 부족(civil 2 · econ 9 · realestate 6 · law 4 · accounting 9) | 정답·해설은 있으므로 교재/참조자료 `#L####` 인용 보강 |
+| ~~appraisal 인용 보강~~ ✅ 해소 | ~~30건 부족~~ | §2.0 파서 확장(인라인 `#L` 인용 인식)으로 자동 해소 — 2026-12-07 scorecard 기준 전 과목 인용 100%, 별도 보강 불요 |
 | 출제기준 표 정규화 | carework·conssafe·indsafeind·iteng·itindeng·eleceng·elecindeng·distmgr2/3 | 표 형식 정규화 후 `audit:syllabus` 오탐 축소 |
 | 출제기준 미반영 후보 | 52건(최대 indsafeind 22 · distmgr2 10 · conssafe 5) | 파싱 오탐과 실제 공백을 분류한 뒤 실제 공백만 교재·문항 보강 |
 | 콤보 잔여 advisory | 정답 위치 편향 4번들 · truncated 1 · longStmt 1, 검수 큐 0건 | 긴급도는 낮음. 다음 콤보 재생성 시 셔플 기준·개별 문항 표본 검수 |
-| `ref_md_v2` PNG 잔재 | cosmetic 신법 문서 이미지 2건 pre-push webp 경고 | 본문 참조 여부 확인 후 webp 변환 또는 추출 잔재 삭제. 현재는 차단 아닌 경고 |
+| ~~`ref_md_v2` PNG 잔재~~ ✅ 해소 / cosmetic 법령 PDF 소싱 ⏸ | 이미지 전량 .webp 확인, check:webp 통과 | PNG 이슈는 풀링된 콘텐츠에서 이미 해소. 잔여: 화장품법 제21709호·시행규칙 제02176호 PDF가 로컬·릴리스 모두 부재(404) — law.go.kr 수동 확보 후 `fetch:refpdfs` 경로로 릴리스 업로드 필요(에이전트 자동화 곤란 — law.go.kr PDF 엔드포인트 인증/동적). ref_md_v2에는 더 최신 제22113호(20261020) 변환본이 이미 존재하므로, 구버전 필수 여부 자체를 재확인할 것 |
 
 ### 2.5 🟢 카드 규약 확산
 
