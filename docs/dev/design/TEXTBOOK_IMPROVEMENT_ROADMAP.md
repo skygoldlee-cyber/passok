@@ -115,7 +115,7 @@ active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estat
 | 팩 | 현재 상태 | 작업 |
 |--|--|--|
 | broker | 모든 과목이 권장 6회분 미달 — estate_intro **105/120**(ai:draft 45문 편입, 검수 중 토지공개념 법리 오류 교재·Q32·Q61 정정), civil_broker **137/120**(ai:draft 31문 편입 — 검수에서 가등기 시효중단 교재 오류 정정), broker_law 115/120, publaw **123/120** ✅·tax **121/120** ✅·registry 120/120 ✅·practice **139/120** ✅ — **전 7과목 120문 달성 완료** ✅(estate_intro 123·civil 137·broker_law 123·publaw 123·registry 120·tax 121·practice 139) | 실제 기출 배치와 인용을 갖춘 문항 증산. `node tools/ai/gen_questions.js`(gemini)로 초안 생성 → 전수 검수 → 편입 절차 확립됨. 주의: 초안이 교재 오류를 그대로 반영하므로 검수 필수, 기존 은행과 중복 주제(입지이론·감가요인·공식 카드)는 편입 제외 |
-| skincare | anatomy **36/36** ✅·devices **35/30** ✅·cosmetics **37/36** ✅ 증산 완료 / practical(실기 서술형) 잔여 | pilot라 차단은 아니지만 active 승격 전 증산 |
+| skincare | anatomy **36/36** ✅·devices **35/30** ✅·cosmetics **37/36** ✅·practical(실기 서술형) **120/120** ✅ 전 과목 증산 완료 — §2.3 종결 | — |
 | 그 외 팩 | admagent·appraisal·insadj·hairdresser·itindeng·lossadj·indsafe·carework 일부 부족 | 우선순위는 active/승격 예정 팩부터 |
 
 도구: `tmp/expand_sections.js --exam=<id> --apply` (소절별 +800~1,200자) — 한 번 더 돌리면 소절당 본문 2단락이 되므로, **소절 수를 늘리는 방향**(출제기준 미커버 항목 신규 소절)이 더 건강하다. broker는 ref_md 93건이 있으므로 `ai:textbook`으로 미커버 소절 생성이 정석 경로.
