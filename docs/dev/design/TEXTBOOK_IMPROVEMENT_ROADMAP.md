@@ -121,6 +121,7 @@ active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estat
 | 출제기준 표 정규화 | carework·conssafe·indsafeind·iteng·itindeng·eleceng·elecindeng·distmgr2/3 | 표 형식 정규화 후 `audit:syllabus` 오탐 축소 |
 | 출제기준 미반영 후보 | 52건(최대 indsafeind 22 · distmgr2 10 · conssafe 5) | 파싱 오탐과 실제 공백을 분류한 뒤 실제 공백만 교재·문항 보강 |
 | 콤보 잔여 advisory | 정답 위치 편향 4번들 · truncated 1 · longStmt 1, 검수 큐 0건 | 긴급도는 낮음. 다음 콤보 재생성 시 셔플 기준·개별 문항 표본 검수 |
+| `ref_md_v2` PNG 잔재 | cosmetic 신법 문서 이미지 2건 pre-push webp 경고 | 본문 참조 여부 확인 후 webp 변환 또는 추출 잔재 삭제. 현재는 차단 아닌 경고 |
 
 ### 2.5 🟢 카드 규약 확산
 
