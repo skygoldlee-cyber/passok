@@ -114,7 +114,7 @@ active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estat
 
 | 팩 | 현재 상태 | 작업 |
 |--|--|--|
-| broker | 모든 과목이 권장 6회분 미달 — estate_intro **105/120**(ai:draft 45문 편입, 검수 중 토지공개념 법리 오류 교재·Q32·Q61 정정), civil_broker **137/120**(ai:draft 31문 편입 — 검수에서 가등기 시효중단 교재 오류 정정), broker_law 115/120, publaw **123/120** ✅(ai:draft r2 36문 편입, 메타·이중정답·중복 13문 폐기)·tax 109/120·registry 120/120 ✅·practice **139/120** ✅(ai:draft r2 50문 편입, 수치 위험·메타 10문 폐기) | 실제 기출 배치와 인용을 갖춘 문항 증산. `node tools/ai/gen_questions.js`(gemini)로 초안 생성 → 전수 검수 → 편입 절차 확립됨. 주의: 초안이 교재 오류를 그대로 반영하므로 검수 필수, 기존 은행과 중복 주제(입지이론·감가요인·공식 카드)는 편입 제외 |
+| broker | 모든 과목이 권장 6회분 미달 — estate_intro **105/120**(ai:draft 45문 편입, 검수 중 토지공개념 법리 오류 교재·Q32·Q61 정정), civil_broker **137/120**(ai:draft 31문 편입 — 검수에서 가등기 시효중단 교재 오류 정정), broker_law 115/120, publaw **123/120** ✅·tax **121/120** ✅·registry 120/120 ✅·practice **139/120** ✅ — **전 7과목 120문 달성 완료** ✅(estate_intro 123·civil 137·broker_law 123·publaw 123·registry 120·tax 121·practice 139) | 실제 기출 배치와 인용을 갖춘 문항 증산. `node tools/ai/gen_questions.js`(gemini)로 초안 생성 → 전수 검수 → 편입 절차 확립됨. 주의: 초안이 교재 오류를 그대로 반영하므로 검수 필수, 기존 은행과 중복 주제(입지이론·감가요인·공식 카드)는 편입 제외 |
 | skincare | anatomy 20/36, devices 20/30, cosmetics 20/36, practical 60/120 | pilot라 차단은 아니지만 active 승격 전 증산 |
 | 그 외 팩 | admagent·appraisal·insadj·hairdresser·itindeng·lossadj·indsafe·carework 일부 부족 | 우선순위는 active/승격 예정 팩부터 |
 
