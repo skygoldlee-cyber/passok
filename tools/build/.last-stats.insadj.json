@@ -21,11 +21,11 @@
       }
     },
     "theory": {
-      "cards": 24,
+      "cards": 26,
       "quizzes": 5,
       "files": {
         "교재/theory/손해사정이론_표준형.md": {
-          "cards": 24,
+          "cards": 26,
           "quizzes": 5
         }
       }
