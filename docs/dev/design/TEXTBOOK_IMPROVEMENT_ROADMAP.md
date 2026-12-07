@@ -32,7 +32,7 @@
 | hazmat | pilot | 431k자 | ~287쪽 | ~40–55% | 표준(전환됨) | 36/16 | ✅ 양호 |
 | carework | active | 322k자 | ~215쪽 | ~50% | 표준 | 32/32 | ✅ 양호 |
 | labor | pilot | 633k자 | ~422쪽 | ~20% | 표준(전환됨) | 59/0 | ⚠️ ✅ 카드 없음 |
-| broker | active | 161k자 | ~107쪽 | ~10% | 표준(## N.) | 0/0 | ⚠️ ai-draft 미검수 — 추가로 과목3 이적신고 30일·사망 60일·금고 5년 허구 수치 정정(은행 7문 수술, 12-07) |
+| broker | active | 161k자 | ~107쪽 | ~10% | 표준(## N.) | 0/0 | ⚠️ ai-draft 미검수 — 추가로 과목3 이적신고 30일·사망 60일·금고 5년 허구 수치 정정(은행 7문 수술, 12-07); 보증설정금액 구수치(법인4억·개인2억, 2021 인상) 정정 — 은행 6문 키 수술(12-07, 오류12) |
 | indsafe | active | 81k자 | ~54쪽 | ~10% | 구식 Chapter 체계 | 0/0 | ⚠️ 헤딩 비표준+미검수 |
 | compapp2 | active | 39k자 | ~26쪽 | ~15% | 구식(### 절) | 0/0 | ⚠️ 헤딩 비표준+미검수 |
 | insadj | pilot | 39k자 | ~26쪽 | ~3% | 구식 | 0/0 | 스텁 |
@@ -114,7 +114,7 @@ active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estat
 
 | 팩 | 현재 상태 | 작업 |
 |--|--|--|
-| broker | 모든 과목이 권장 6회분 미달 — estate_intro **105/120**(ai:draft 45문 편입, 검수 중 토지공개념 법리 오류 교재·Q32·Q61 정정), civil_broker **137/120**(ai:draft 31문 편입 — 검수에서 가등기 시효중단 교재 오류 정정), broker_law 115/120, 나머지 62~68/120 | 실제 기출 배치와 인용을 갖춘 문항 증산. `node tools/ai/gen_questions.js`(gemini)로 초안 생성 → 전수 검수 → 편입 절차 확립됨. 주의: 초안이 교재 오류를 그대로 반영하므로 검수 필수, 기존 은행과 중복 주제(입지이론·감가요인·공식 카드)는 편입 제외 |
+| broker | 모든 과목이 권장 6회분 미달 — estate_intro **105/120**(ai:draft 45문 편입, 검수 중 토지공개념 법리 오류 교재·Q32·Q61 정정), civil_broker **137/120**(ai:draft 31문 편입 — 검수에서 가등기 시효중단 교재 오류 정정), broker_law 115/120, publaw 87/120·tax 109/120·registry·practice 62~65/120 | 실제 기출 배치와 인용을 갖춘 문항 증산. `node tools/ai/gen_questions.js`(gemini)로 초안 생성 → 전수 검수 → 편입 절차 확립됨. 주의: 초안이 교재 오류를 그대로 반영하므로 검수 필수, 기존 은행과 중복 주제(입지이론·감가요인·공식 카드)는 편입 제외 |
 | skincare | anatomy 20/36, devices 20/30, cosmetics 20/36, practical 60/120 | pilot라 차단은 아니지만 active 승격 전 증산 |
 | 그 외 팩 | admagent·appraisal·insadj·hairdresser·itindeng·lossadj·indsafe·carework 일부 부족 | 우선순위는 active/승격 예정 팩부터 |
 
