@@ -22,12 +22,13 @@ function parseSyllabus(md) {
         const cells = line.split('|').slice(1, -1).map(c => c.trim());
         if (cells.length < 3 || /^-+/.test(cells[0]) || cells[0] === '과목') continue;
         if (cells[0]) curSubject = stripNum(cells[0]);
+        if (!stripNum(cells[1])) continue;
         const m = cells[1].match(/^(\d+)\.(\d+(?:\.\d+)*)\.?\s*(.+)$/);
         rows.push({
             subject: curSubject,
             itemNum: m ? m[1] + '.' + m[2] : '',
             item: stripNum(cells[1]),
-            details: (cells[2] || '').split(/<br\s*\/?>/i).map(d => d.trim()).filter(Boolean),
+            details: (cells[2] || '').split(/<br\s*\/?>/i).map(d => d.trim()).filter(d => d && !/^[※◦○*]/.test(d)),
         });
     }
     return rows;
@@ -56,22 +57,59 @@ function similar(a, b) {
     return inter / (A.size + B.size - inter) >= 0.5;
 }
 
-// Q-net 텍스트 형식 파싱 — '주요항목' 헤더 이후, 비번호 행=과목명, 'N. ' 행 중
-// 다음 번호 행이 '1.'로 재시작하면 주요항목(새 세부 블록 시작), 아니면 세부항목
-function parseQnet(md) {
+// Q-net 텍스트 형식 파싱 — 칼럼 인터리브 텍스트(UBI 캡처) 복원.
+// 과목명과 항목 텍스트 모두 셀 폭에서 줄바꿈·분절되므로:
+//  - 비번호 행 연속(run)을 합쳐 manifest 과목명과 유사하면 과목 경계
+//  - 그렇지 않은 비번호 행은 직전 번호 행의 분절 후행부로 병합
+//  - 'N. ' 행 중 다음 번호 행이 '1.'로 재시작하면 주요항목, 아니면 세부항목
+// subjectNames 미제공 시 비번호 행=과목명(구 동작)
+function parseQnet(md, subjectNames) {
     const lines = md.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const start = lines.findIndex(l => l.includes('주요항목'));
+    const start = lines.findIndex(l => l.replace(/\s/g, '').includes('주요항목'));
     if (start < 0) return [];
+    const isNum = l => /^\d+\.\s/.test(l);
+    const SKIP = /^(주요항목|세부항목|세세항목|필기과목명|실기과목명|출제기준|검정방법|시험시간|작업형|필기|실기)/;
+    const isSkip = l => SKIP.test(l.replace(/[\s()・]/g, ''));
+    const isSubj = l => subjectNames && subjectNames.some(s => similar(s, l));
+
+    // 1단계: 토큰화 — 번호 행 / 과목 행, 분절 비번호 행은 직전 번호 행에 병합
+    const toks = [];
+    let i = start + 1;
+    while (i < lines.length) {
+        const l = lines[i];
+        if (isSkip(l)) { i++; continue; }
+        if (isNum(l)) { toks.push({ type: 'num', text: l }); i++; continue; }
+        // 비번호 연속 구간 수집
+        const run = [];
+        while (i < lines.length && !isNum(lines[i]) && !isSkip(lines[i])) { run.push(lines[i]); i++; }
+        const joined = run.join('');
+        if (subjectNames) {
+            if (isSubj(joined) || isSubj(run[0])) {
+                toks.push({ type: 'subject', text: isSubj(joined) ? joined : run[0] });
+                continue;
+            }
+        } else {
+            toks.push({ type: 'subject', text: joined });
+            continue;
+        }
+        // 과목 불일치 — 분절 후행부: 직전 번호 토큰에 병합 (직전이 없으면 과목명 추정)
+        const last = toks[toks.length - 1];
+        if (last && last.type === 'num') last.text += joined;
+        else if (last && last.type === 'subject') last.text += joined;
+        else toks.push({ type: 'subject', text: joined });
+    }
+
+    // 2단계: 항목 트리 복원 (기존 휴리스틱 — 다음 번호 행이 '1.'이면 주요항목)
     const rows = [];
     let cur = null;
-    const isNum = l => /^\d+\.\s/.test(l);
-    for (let i = start + 1; i < lines.length; i++) {
-        const l = lines[i];
-        if (!isNum(l)) { cur = { name: l.replace(/[()]/g, ''), items: [] }; rows.push(cur); continue; }
+    for (let t = 0; t < toks.length; t++) {
+        const tok = toks[t];
+        if (tok.type === 'subject') { cur = { name: tok.text.replace(/[()]/g, ''), items: [] }; rows.push(cur); continue; }
         if (!cur) continue;
-        const next = lines[i + 1];
-        if (next && /^1\.\s/.test(next)) cur.items.push({ item: stripNum(l), details: [] });
-        else if (cur.items.length) cur.items[cur.items.length - 1].details.push(stripNum(l));
+        const nxt = toks[t + 1];
+        if (nxt && nxt.type === 'num' && /^1\.\s/.test(nxt.text)) cur.items.push({ item: stripNum(tok.text), details: [] });
+        else if (cur.items.length) cur.items[cur.items.length - 1].details.push(stripNum(tok.text));
+        else cur.items.push({ item: stripNum(tok.text), details: [] });
     }
     // rows → sylRows 호환 형태로 평탄화 (과목 그룹당 주요항목 행)
     const out = [];
@@ -108,10 +146,11 @@ for (const examId of fs.readdirSync(EXAMS_DIR)) {
     if (!fs.existsSync(manPath)) continue;
     const subjects = (JSON.parse(fs.readFileSync(manPath, 'utf8')).subjects || []);
     const sylDocs = findSyllabusDocs(dir);
+    const subjNames = subjects.map(s => s.name);
     const sylRows = sylDocs.flatMap(p => {
         const md = fs.readFileSync(p, 'utf8');
         const r = parseSyllabus(md);
-        return r.length ? r : parseQnet(md);
+        return r.length ? r : parseQnet(md, subjNames);
     });
 
     report.push(`\n## ${examId} — 출제기준 ${sylDocs.length}종 / 과목 ${subjects.length}개`);
@@ -128,7 +167,19 @@ for (const examId of fs.readdirSync(EXAMS_DIR)) {
     // 시험 전체 교재 코퍼스 — 타 과목 커버 폴백 (과목 귀속 오류 오탐 소거)
     const examBody = subjects.flatMap(s => (s.chapters || []).map(c => path.join(dir, s.dir || '', c.file)))
         .filter(f => fs.existsSync(f)).map(f => norm(fs.readFileSync(f, 'utf8'))).join(' ');
-    const examBodyHas = d => { const n = norm(d); return n.length >= 4 && examBody.includes(n); };
+    const examBodyHas = d => { const n = norm(d); return n.length >= 3 && examBody.includes(n); };
+    // bigram 커버리지 판정 — 분절 텍스트·조사 변형 흡수용 (exact 포함 실패 시 폴백)
+    // detail의 bigram 80% 이상이 본문에 존재하면 커버로 간주 (원문 1~2글자 차이 허용)
+    const examBigrams = bigrams(examBody);
+    const fuzzyHas = (grams, d) => {
+        const g = bigrams(d);
+        if (!g.size) return false;
+        if (g.size < 3) return false;
+        let hit = 0;
+        for (const x of g) if (grams.has(x)) hit++;
+        return hit / g.size >= 0.8;
+    };
+    const examFuzzy = d => fuzzyHas(examBigrams, d);
 
     subjects.forEach((subj, i) => {
         grandSubjects++;
@@ -144,16 +195,15 @@ for (const examId of fs.readdirSync(EXAMS_DIR)) {
 
         // 교재 본문 전체 텍스트 (세부내용 커버리지 판정용)
         const body = chapFiles.filter(f => fs.existsSync(f)).map(f => norm(fs.readFileSync(f, 'utf8'))).join(' ');
-        const bodyHas = d => { const n = norm(d); return n.length >= 4 && body.includes(n); };
+        const bodyHas = d => { const n = norm(d); return n.length >= 3 && body.includes(n); };
 
         const unmatched = units.filter(u => !rows.some(r => similar(u.title, r.item) || r.details.some(d => similar(u.title, d))));
         // 미반영 = 항목명도 세부내용도 교재 본문에서 발견되지 않는 출제기준 항목 (실질 공백)
+        const coverHas = d => bodyHas(d) || examBodyHas(d) || examFuzzy(d);
         const unref = rows.filter(r =>
             !units.some(u => similar(u.title, r.item) || r.details.some(d => similar(u.title, d)))
-            && !bodyHas(r.item)
-            && r.details.filter(bodyHas).length < Math.ceil(r.details.length * 0.5)
-            && !examBodyHas(r.item)
-            && r.details.filter(examBodyHas).length < Math.ceil(r.details.length * 0.5));
+            && !coverHas(r.item)
+            && r.details.filter(coverHas).length < Math.ceil(r.details.length * 0.5));
         grandUnmatched += unmatched.length;
         report.push(`- ${subj.name}: 챕터 ${units.length} · 기준 항목 ${rows.length}` +
             ` | 미매칭 ${unmatched.length}${unmatched.length ? ': ' + unmatched.slice(0, 4).map(u => u.title).join(' | ') : ''}` +
