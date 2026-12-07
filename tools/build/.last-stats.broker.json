@@ -73,25 +73,25 @@
   },
   "exams": {
     "q_estate_intro": {
-      "questions": 105
+      "questions": 123
     },
     "q_civil_broker": {
       "questions": 137
     },
     "q_broker_law": {
-      "questions": 100
+      "questions": 123
     },
     "q_estate_publaw": {
-      "questions": 68
+      "questions": 123
     },
     "q_estate_registry": {
-      "questions": 62
+      "questions": 120
     },
     "q_estate_tax": {
-      "questions": 63
+      "questions": 121
     },
     "q_broker_practice": {
-      "questions": 65
+      "questions": 124
     }
   }
 }
