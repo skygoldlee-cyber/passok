@@ -1,0 +1,16 @@
+{
+  "note": "검수 결과 반영 — ids/derivedFromPrefixes는 빌드에서 제외, approved는 검수 완료(양호)로 검수 큐에서 제외됨",
+  "ids": [],
+  "derivedFromPrefixes": [],
+  "approved": [
+    "facil_combo-cluster_146309",
+    "facil_combo-cluster_287eeb",
+    "facil_combo-cluster_48b8d7",
+    "facil_combo-cluster_608ed3",
+    "facil_combo-cluster_7f512b",
+    "facil_combo-cluster_8001c4",
+    "facil_combo-cluster_bc890b",
+    "facil_combo-cluster_cab95c",
+    "facil_combo-cluster_e717de"
+  ]
+}

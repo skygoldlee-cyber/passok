@@ -3,7 +3,7 @@
 > **문서 ID**: DOC-DSN-53
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: CS-12 (교재 번호체계) · DA-06/ES-01 (온보딩·승격) · AI-01 (AI 초안 검수) · AI-24 (교재 AI 집필) · AN-10 (§앵커) · DR-09~11 (인쇄 QR·목차·절 CTA)
-> **최종 업데이트**: 2026-11-16
+> **최종 업데이트**: 2026-12-07
 > 상위 문서: [docs/README.md](../../README.md) · [NEW_EXAM_RUNBOOK](../runbooks/NEW_EXAM_RUNBOOK.md) · [TEXTBOOK_AUTHORING_GUIDE](../runbooks/TEXTBOOK_AUTHORING_GUIDE.md)
 
 전 시험 팩 표준형 교재의 **볼륨·구조·카드 규약** 개선 작업의 잔여 과제를 한곳에서 추적한다.
@@ -53,13 +53,36 @@
 - 볼륨 게이트 — active 과목당 20k자 하한 (`check_exam_onboard.js`, `c8508989bc`)
 - active 스텁 1차 확장 — compapp2 슬롯 22개 + broker 160·indsafe 82소절 LLM 본문 (`c8508989bc`)
 
+### 1.4 후속 갱신 (2026-12-07)
+
+완료된 콘텐츠 품질 작업:
+
+- 법령 개정 9건 조문 대조·반영 — cosmetic/hairdresser/skincare 화장품법, carework 노인장기요양보험법, labor 고용·보험·직업안정 관련 법령. 구본은 `_archive`로 이동하고 인용 라인·문서신선도·임베딩 신선도까지 통과
+- cosmetic 과목4 Q214 — 정답 ③을 유지하고 인용을 화장품 안전기준 별표 2 근거(제4·5조)로 교체
+- 콤보 검수 큐 53건 처리 — labor 과목5의 PDF 줄바꿈 파서 오류를 수정하고, conssafe의 `EOF` 오염으로 비어 있던 정답을 복구. 검수 큐 0건, `audit:combo` 오류 0건 (`c78ef997ce`)
+- conssafe 문제은행 `EOF` 잔재 제거 — 생성 데이터 기준 빈 정답 0/605
+- broker `estate_intro` 최소 3회분 충족 — 60문 확보. 다만 권장 6회분(120문)에는 여전히 미달
+
+현재 확인된 새 차단 요소:
+
+- **broker 빈 정답 524/531문, appraisal 빈 정답 280/529문** — 생성 데이터 기준. 원본 문제은행의 인라인 정답 블록이 깨져 있거나(`**Qn.**` 헤더 부재·해설 행에 다음 문항 병합) 파서가 해석하지 못하는 형식이다. 콤보 품질보다 우선해 복구 필요
+
 ## 2. 잔여 과제 (우선순위순)
+
+### 2.0 🔴 최우선 — 문제은행 정답 구조 복구
+
+| 팩 | 생성 데이터 빈 정답 | 원인 후보 | 작업 |
+|--|--:|--|--|
+| broker | 524/531문 | 인라인 `**Qn.**` 정답 블록을 파서가 인식하지 못함. 일부 해설 행에 다음 문항·선지가 병합됨 | 원본 형식 정규화 + 파서 호환성 확장 + 생성 데이터 빈 정답 0건 게이트 추가 |
+| appraisal | 280/529문 | 기출 변환본의 인라인 정답 형식 불일치 | 동일. 과목별 대표 파일을 표본으로 형식 분류 후 일괄 변환 |
+
+복구 절차: ① 형식 표본 분류 ② 정답 섹션/인라인 블록 정규화 ③ `build:data` 후 빈 정답 수 확인 ④ 정답·해설 무결성 게이트가 pilot 팩도 잡도록 강화 ⑤ 임베딩 재생성.
 
 ### 2.1 🔴 즉시 — AI 초안 검수 (차단 요소)
 
 | 항목 | 규모 | 위치 | 작업 |
 |--|--|--|--|
-| 확장 본문 검수 | 263곳 (compapp2 22 · indsafe 82 · broker 159) | `<!-- ai-draft -->` 마커 | 사실·조호 대조 후 마커 제거. 원본 초안 `tmp/ai_drafts/` |
+| 확장 본문 검수 | active 327곳 (broker 159 · indsafe 82 · carework 64 · compapp2 22), pilot 71곳 (indsafeind 70 · lossadj 1) | `<!-- ai-draft -->` 마커 | 사실·조호 대조 후 마커 제거. 원본 초안 `tmp/ai_drafts/` |
 | 확인문제 검수 | ~~142문~~ **62문 잔여** (hazmat 80 ✅ 전량 검수 완료 2026-11-16 — 마커 제거됨 · carework 62) | `## ✅` 카드 내 ai-draft 주석 | hazmat 80문 전문 대조 + 법령 4건 원문 검증(law.go.kr), 오류 0. **문제은행 362문도 2026-11-16 전량 검수 완료** — 정답·선지·해설 전문 대조, 사실 오류 0, 헤더 검수 완료 표기. 유사 중복 쌍 다수 잔존(유형 반복형 — 의도적 드릴로 유지, 다양성 개선은 선택 과제) |
 | carework 요약 카드 | 16개 | `## 📌` ai-draft | 내용 대조 후 마커 제거 |
 
@@ -80,18 +103,27 @@ labor 전환 스크립트(`tmp/migrate_labor_headings.js`)를 팩별 변형 적�
 
 ### 2.3 🟡 볼륨 하한 미달 과목 — 2차 확장
 
-active 게이트 기준(과목당 20k자) 미달 잔여:
+active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estate_intro`도 60문으로 최소 3회분은 충족한다. 남은 과제는 하한이 아니라 **권장 6회분 증산**이다.
 
-| 팩 | 과목 | 현재 | 부족분 | 방법 |
-|--|--|--|--|--|
-| broker | estate_registry | 15.5k | ~5k | 소절 추가 또는 기존 소절 심화 |
-| broker | estate_tax | 14.4k | ~6k | 〃 |
-| broker | broker_practice | 16.8k | ~3k | 〃 |
-| compapp2 | computer | 15.6k | ~5k | 슬롯 없음 — `###` 소절 확장 방식 적용 |
+| 팩 | 현재 상태 | 작업 |
+|--|--|--|
+| broker | 모든 과목이 권장 6회분 미달 — 예: estate_intro 60/120, civil_broker 106/120, broker_law 100/120, 나머지 62~68/120 | 실제 기출 배치와 인용을 갖춘 문항 증산. 빈 정답 구조 복구(2.0)가 선행 |
+| skincare | anatomy 20/36, devices 20/30, cosmetics 20/36, practical 60/120 | pilot라 차단은 아니지만 active 승격 전 증산 |
+| 그 외 팩 | admagent·appraisal·insadj·hairdresser·itindeng·lossadj·indsafe·carework 일부 부족 | 우선순위는 active/승격 예정 팩부터 |
 
 도구: `tmp/expand_sections.js --exam=<id> --apply` (소절별 +800~1,200자) — 한 번 더 돌리면 소절당 본문 2단락이 되므로, **소절 수를 늘리는 방향**(출제기준 미커버 항목 신규 소절)이 더 건강하다. broker는 ref_md 93건이 있으므로 `ai:textbook`으로 미커버 소절 생성이 정석 경로.
 
-### 2.4 🟢 카드 규약 확산
+### 2.4 🟡 출제기준·인용·콤보 잔여 품질
+
+| 항목 | 현재 수치 | 작업 |
+|--|--|--|
+| appraisal 인용 보강 | 30건 부족(civil 2 · econ 9 · realestate 6 · law 4 · accounting 9) | 정답·해설은 있으므로 교재/참조자료 `#L####` 인용 보강 |
+| 출제기준 표 정규화 | carework·conssafe·indsafeind·iteng·itindeng·eleceng·elecindeng·distmgr2/3 | 표 형식 정규화 후 `audit:syllabus` 오탐 축소 |
+| 출제기준 미반영 후보 | 52건(최대 indsafeind 22 · distmgr2 10 · conssafe 5) | 파싱 오탐과 실제 공백을 분류한 뒤 실제 공백만 교재·문항 보강 |
+| 콤보 잔여 advisory | 정답 위치 편향 4번들 · truncated 1 · longStmt 1, 검수 큐 0건 | 긴급도는 낮음. 다음 콤보 재생성 시 셔플 기준·개별 문항 표본 검수 |
+| `ref_md_v2` PNG 잔재 | cosmetic 신법 문서 이미지 2건 pre-push webp 경고 | 본문 참조 여부 확인 후 webp 변환 또는 추출 잔재 삭제. 현재는 차단 아닌 경고 |
+
+### 2.5 🟢 카드 규약 확산
 
 | 항목 | 대상 | 비고 |
 |--|--|--|
@@ -99,7 +131,7 @@ active 게이트 기준(과목당 20k자) 미달 잔여:
 | `## 📌` 요약 | labor·broker·indsafe·compapp2 | labor는 📖가 사실상 요약 역할 — 명칭 통일 여부 판단 |
 | 📖→📌 통일 | labor 59카드 | 챕터 핵심 요약 규약 정합 시 |
 
-### 2.5 🟢 볼륨 대형 팩 심화 (시중 40–60% → 목표 설정)
+### 2.6 🟢 볼륨 대형 팩 심화 (시중 40–60% → 목표 설정)
 
 cosmetic·hazmat·carework는 시중 대비 ~40–60%로 일관 — 목표 비율을 정책으로 정하면 부족분이 정량화된다:
 

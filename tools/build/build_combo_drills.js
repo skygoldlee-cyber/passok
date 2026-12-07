@@ -82,9 +82,30 @@ function topicContext(stem) {
     .replace(/^다음( 중)?\s*/, '')
     // 판정 절 앞의 조사(으로/이/가/은/는/에 등)는 절 문법의 일부 — 함께 제거.
     // 안 떼면 "특징이 아닌 것은?" → "특징이" + "으로 옳은" = "특징이으로"
-    .replace(/(으로|로|중|이|가|은|는|에|에서)?\s*(가장\s*)?(옳지 ?않은|옳은|맞지 않는|틀린|적절하지 않은|바람직하지 않은|부적절한|올바르지 않은|적합하지 않은|해당하지 않는|해당되지 않는|잘못된|맞는|해당하는|해당되는|아닌|다른|거리가 먼|일치하지 않는|맞도록 나열된|바르게 나열된)\s*것은\?.*$/u, '')
+    .replace(/(으로|로|중|이|가|은|는|에|에서)?\s*(가장\s*)?(옳지 ?않은|옳은|맞지 않는|틀린|적절하지 않은|바람직하지 않은|부적절한|올바르지 않은|적합하지 않은|해당하지 않는|해당되지 않는|잘못된|맞는|해당하는|해당되는|아닌|다른|거리가 먼|일치하지 않는|맞도록 나열된|바르게 나열된|올바른|알맞은|적절한|바람직한)\s*것은\?.*$/u, '')
     .trim();
   return t.length >= 4 ? t : '';
+}
+
+/** cluster용 자기완결 주제 — "…에 대한 설명"류 메타 표현을 떼어 핵심 대상만 남긴다.
+ *  반환값이 없으면 원 문항 주제가 너무 추상적이므로 재조합 재료로 쓰지 않는다. */
+function clusterTopic(stem) {
+  const t = topicContext(stem)
+    .replace(/\s*(에|에서)?\s*(대한|관한)\s*(설명|내용|사항|서술)$/u, '')
+    .trim();
+  return t.length >= 4 && t.length <= 80 ? t : '';
+}
+
+/** cluster 진술을 단독 판정 가능한 문장으로 만든다.
+ *  원본 선택지는 발문이 제공하던 대상·조건을 생략하는 경우가 많아
+ *  ("보호자 동의서를 내면 허용된다") 그대로 재조합하면 무엇이 허용되는지 알 수 없다.
+ *  따라서 원 발문의 핵심 주제를 명시적으로 앞에 붙여 진술 자체에 맥락을 복원한다. */
+function contextualizeClusterStatement(text, stem) {
+  const topic = clusterTopic(stem);
+  if (!topic) return '';
+  const t = String(text || '').trim();
+  if (!t) return '';
+  return `${topic}에 관하여 ${t}`;
 }
 
 /* ---------- 발문 변환 ---------- */
@@ -332,11 +353,15 @@ function buildComboItems(examKey, exam, genOpts, refAtoms, qidAnchorMap) {
     // (문항 자체가 스킵돼도 진술의 참/거짓은 유효하므로 스킵 판정 전에 적립)
     // 'q:' 폴백 conceptId는 단일 문항끼리만 묶이므로 재조합 재료로 쓰지 않는다.
     if (mode === 'fact' && !conceptId.startsWith('q:')) {
-      const bucket = conceptPool[conceptId] || (conceptPool[conceptId] = { true: new Map(), false: new Map() });
       for (const s of statements) {
-        const map = s.truth ? bucket.true : bucket.false;
-        const k = normKey(s.text);
-        if (!map.has(k)) map.set(k, { ...s, srcQid: q.id });
+        const clusterText = contextualizeClusterStatement(s.text, stemSrc);
+        if (!clusterText) continue;
+        const topicKey = normKey(clusterTopic(stemSrc));
+        const mapKey = `${conceptId}|topic:${topicKey}`;
+        const topicBucket = conceptPool[mapKey] || (conceptPool[mapKey] = { true: new Map(), false: new Map() });
+        const map = s.truth ? topicBucket.true : topicBucket.false;
+        const k = normKey(clusterText);
+        if (!map.has(k)) map.set(k, { ...s, text: clusterText, srcText: s.text, srcQid: q.id });
       }
     }
 
@@ -409,11 +434,11 @@ function buildClusterCombos(conceptPool, examKey, subject, subjKey, genOpts, sta
     const picked = [];
     for (const s of shuffle([...trues], rng).slice(0, nTrue * 2)) {
       if (picked.length >= nTrue) break;
-      if (!picked.some(p => nearDup(p.text, s.text))) picked.push(s);
+      if (!picked.some(p => nearDup(p.srcText || p.text, s.srcText || s.text))) picked.push(s);
     }
     for (const s of shuffle([...falses], rng).slice(0, nFalse * 2)) {
       if (picked.length >= nTrue + nFalse) break;
-      if (!picked.some(p => nearDup(p.text, s.text))) picked.push(s);
+      if (!picked.some(p => nearDup(p.srcText || p.text, s.srcText || s.text))) picked.push(s);
     }
     if (picked.filter(s => s.truth).length < 2 || picked.length < 4) continue;
     shuffle(picked, rng);
@@ -437,7 +462,7 @@ function buildClusterCombos(conceptPool, examKey, subject, subjKey, genOpts, sta
       subject,
       type: 'combo',
       points: 4,
-      citation: `📖 교재: ${cid} (출처: 과목${subject} 문제은행 진술 재조합)`,
+      citation: `📖 교재: ${cid.split('|topic:')[0]} (출처: 과목${subject} 문제은행 진술 재조합)`,
       stem,
       statements,
       options: genOpts(allIds, truthIds, {
@@ -872,6 +897,6 @@ if (require.main === module) {
 
 // 테스트용 export — buildComboItems는 SUBJECT_NUM/SUBJECT_KEY 설정이 필요
 module.exports = {
-  buildComboItems, buildClusterCombos, nearDup, normKey, comboStem, topicContext,
+  buildComboItems, buildClusterCombos, nearDup, normKey, comboStem, topicContext, clusterTopic, contextualizeClusterStatement,
   _setSubjectMaps: m => ({ SUBJECT_NUM, SUBJECT_KEY } = m),
 };

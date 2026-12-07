@@ -185,3 +185,36 @@ test('citation: 시행령·시행규칙 명칭도 법령 인용으로 추출', (
   assert.equal(items.length, 1);
   assert.match(items[0].citation, /화장품법 시행규칙 제12조/);
 });
+
+test('골든: cluster 진술은 원 발문 주제를 복원해 단독 판정 가능해야 한다', () => {
+  const { items, stats } = buildComboItems('subject1', exam([
+    {
+      id: 'subject1_q930', type: 'choice',
+      question: '다음 중 화장품 표시사항에 대한 설명으로 옳은 것은?',
+      options: [
+        '제조번호를 표시해야 한다',
+        '전성분을 생략할 수 있다',
+        '제조업자를 표시하지 않는다',
+        '사용기한을 숨길 수 있다',
+      ],
+      answer: '①', explanation: '',
+    },
+    {
+      id: 'subject1_q931', type: 'choice',
+      question: '다음 중 화장품 표시사항에 대한 설명으로 옳지 않은 것은?',
+      options: [
+        '제조번호를 표시해야 한다',
+        '사용기한을 표시해야 한다',
+        '전성분을 생략할 수 있다',
+        '제조업자를 표시해야 한다',
+      ],
+      answer: '③', explanation: '',
+    },
+  ]), generateComboOptions, REF_ATOMS, { subject1_q930: '1.1', subject1_q931: '1.1' });
+
+  const cluster = items.find(q => String(q.derivedFrom || '').startsWith('cluster:'));
+  assert.ok(cluster, '같은 § 앵커의 fact 진술로 cluster 문항이 생성되어야 한다');
+  assert.ok(cluster.statements.every(s => s.text.startsWith('화장품 표시사항에 관하여 ')),
+    '모든 cluster 진술이 원 발문의 주제를 포함해야 한다');
+  assert.ok(stats.cluster >= 1);
+});

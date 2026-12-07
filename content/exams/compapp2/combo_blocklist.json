@@ -1,0 +1,12 @@
+{
+  "note": "검수 결과 반영 — ids/derivedFromPrefixes는 빌드에서 제외, approved는 검수 완료(양호)로 검수 큐에서 제외됨",
+  "ids": [],
+  "derivedFromPrefixes": [],
+  "approved": [
+    "spreadsheet_combo-cluster_037e0a",
+    "spreadsheet_combo-cluster_081a65",
+    "spreadsheet_combo-cluster_45c705",
+    "spreadsheet_combo-cluster_4e2a90",
+    "spreadsheet_combo-cluster_8c70e4"
+  ]
+}

@@ -3,15 +3,20 @@
   "ids": [],
   "derivedFromPrefixes": [],
   "approved": [
-    "manufacturing_combo-cluster_a0a2b8",
+    "law_combo-cluster_3760f1",
     "manufacturing_combo-cluster_698fcc",
-    "safety_combo-cluster_db2e10",
-    "safety_combo-cluster_40236a",
+    "manufacturing_combo-cluster_a0a2b8",
     "safety_combo-cluster_215ca6",
+    "safety_combo-cluster_40236a",
     "safety_combo-cluster_62670d",
-    "safety_combo-cluster_9a1f02",
     "safety_combo-cluster_6957f4",
-    "understanding_combo-cluster_ed233d",
-    "understanding_combo-cluster_a1996c"
+    "safety_combo-cluster_896bdc",
+    "safety_combo-cluster_9a1f02",
+    "safety_combo-cluster_db2e10",
+    "understanding_combo-cluster_119e84",
+    "understanding_combo-cluster_7e08c1",
+    "understanding_combo-cluster_a1996c",
+    "understanding_combo-cluster_d48c6d",
+    "understanding_combo-cluster_ed233d"
   ]
 }

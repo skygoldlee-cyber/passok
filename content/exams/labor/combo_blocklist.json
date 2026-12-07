@@ -1,0 +1,14 @@
+{
+  "note": "검수 결과 반영 — ids/derivedFromPrefixes는 빌드에서 제외, approved는 검수 완료(양호)로 검수 큐에서 제외됨",
+  "ids": [
+    "elective_combo_2834b8"
+  ],
+  "derivedFromPrefixes": [],
+  "approved": [
+    "civil_combo-cluster_1ab904",
+    "elective_combo-cluster_287893",
+    "elective_combo-cluster_b76ee2",
+    "elective_combo-cluster_d1e88e",
+    "labor_law1_combo_4c26d9"
+  ]
+}

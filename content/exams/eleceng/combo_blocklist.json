@@ -1,0 +1,20 @@
+{
+  "note": "검수 결과 반영 — ids/derivedFromPrefixes는 빌드에서 제외, approved는 검수 완료(양호)로 검수 큐에서 제외됨",
+  "ids": [],
+  "derivedFromPrefixes": [],
+  "approved": [
+    "circuit_combo-cluster_97bca9",
+    "circuit_combo-cluster_a308e8",
+    "em_combo-cluster_32cf50",
+    "em_combo-cluster_4e1a74",
+    "em_combo-cluster_e1b6fd",
+    "em_combo-cluster_e57184",
+    "em_combo-cluster_ffe402",
+    "mach_combo-cluster_06838c",
+    "mach_combo-cluster_431dfa",
+    "mach_combo-cluster_4bcb5e",
+    "mach_combo-cluster_ddf4d7",
+    "power_combo-cluster_9bd792",
+    "power_combo-cluster_e01e2d"
+  ]
+}
