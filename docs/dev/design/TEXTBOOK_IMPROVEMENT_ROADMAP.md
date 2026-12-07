@@ -101,8 +101,8 @@ labor 전환 스크립트(`tmp/migrate_labor_headings.js`)를 팩별 변형 적�
 
 | 팩 | 현 구조 | 예상 작업 |
 |--|--|--|
-| indsafe | `## Chapter NN.`(📚 없음) + `### N-M.` 소절 | `## Chapter`→`## 📚`, `### N-M.`→`## N.` 재번호 |
-| compapp2 | `## Chapter` + `### N.` 절 | labor과 동일 패턴 — `### N.`→`## N.` + 📚 접두 |
+| ~~indsafe~~ ✅ 전환 완료 (2026-12-07) | — | 📚 40건·절 승격 80건, 실기 은행 구번호 참조 14건 변환 — `615f72268c` |
+| ~~compapp2~~ ✅ 전환 완료 (2026-12-07) | — | 절 승격 22건 (📚 접두는 기존 표준) |
 | insadj·lossadj·admagent·appraisal·skincare·hairdresser | 구식 `###` 절 | 스텁이라 비용 작음 — 볼륨 확충 시 함께 처리 권장 |
 | iteng·itindeng·eleceng·elecindeng·indsafeind·distmgr2/3 | 구식 | draft — 승격 시점에 일괄 |
 
