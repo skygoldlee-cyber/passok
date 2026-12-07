@@ -241,14 +241,14 @@
       "baselineNotice": "제21857호",
       "baselineDate": "2026-10-02",
       "_priorDate": "2026-10-02",
-      "latestNotice": "제21857호",
-      "latestDate": "2026-10-02",
-      "serial": "290737",
-      "currentSerial": "290737",
-      "currentDate": "2026-10-02",
-      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=290737&efYd=20261002",
+      "latestNotice": "제21182호",
+      "latestDate": "2026-12-03",
+      "serial": "280137",
+      "currentSerial": "280137",
+      "currentDate": "2026-12-03",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=280137&efYd=20261203",
       "pending": false,
-      "newer": false
+      "newer": true
     },
     {
       "name": "민법",
@@ -369,17 +369,17 @@
       "url": "https://www.law.go.kr/법령/자동차관리법시행령",
       "baselineNotice": "제36376호",
       "baselineDate": "2026-06-03",
-      "_priorDate": null,
+      "_priorDate": "2026-06-03",
       "latestNotice": "제36376호",
-      "latestDate": "2026-06-03",
+      "latestDate": "2026-12-03",
       "serial": "286479",
       "currentSerial": "286479",
-      "currentDate": "2026-06-03",
-      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286479&efYd=20260603",
+      "currentDate": "2026-12-03",
+      "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286479&efYd=20261203",
       "pending": false,
-      "newer": false
+      "newer": true
     }
   ],
-  "checkedAt": "2026-11-30T07:25:46+00:00",
+  "checkedAt": "2026-12-07T07:33:58+00:00",
   "newerFound": false
 }
