@@ -19,10 +19,10 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 
 | 프리셋 | 단계 수 | 용도 |
 |---|---|---|
-| `content` | 35 | 콘텐츠 통합 검증 — 교재 교체 등 대규모 콘텐츠 변경 후 (--quick, --content-only, --build 옵션) |
+| `content` | 36 | 콘텐츠 통합 검증 — 교재 교체 등 대규모 콘텐츠 변경 후 (--quick, --content-only, --build 옵션) |
 | `docs` | 15 | 문서 정합 묶음 — 경로 참조·문서 ID·트리·명령 정합 등 |
 | `ci` | 32 | CI 게이트 로컬 재현 — ci.yml과 토큰 1:1 대응 |
-| `all` | 63 | 저장소 전체 검증 — lint·types·docs·콘텐츠·테스트 일괄 |
+| `all` | 64 | 저장소 전체 검증 — lint·types·docs·콘텐츠·테스트 일괄 |
 | `refs` | 6 | 참조자료 검증 묶음 — 레이아웃·귀속·신선도·인용 라인·병합 품질 |
 | `freshness` | 10 | 생성물 신선도 묶음 — 파생물 미재생성 감지 |
 | `audit` | 17 | 감시·감사 묶음 — P2 advisory (실패해도 종료 0·차단 없음) |
@@ -53,6 +53,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `content:citations` | P1 | 인용 | `node tools/sync/sync_citation_lines.js --check` | 문제은행 → 교재 #L라인번호 인용 동기화 상태 |
 | `content:numbering` | P1 | 번호 | `node tools/check/check_numbering.js` | 교재 십진법 번호체계 — 구식 잔재·연속성·계층·중복 (표준↔이야기 동기화는 경고) |
 | `content:answers` | P1 | 인용 | `node tools/check/check_answer_overlap.js` | 문제 정답 ↔ 인용 근거 구절 의미적 지지 (정답 미지지 기준선 게이트) |
+| `content:answerintegrity` | P1 | 정답 | `node tools/check/check_answer_integrity.js` | 문제은행 빈 정답 무결성 — 팩별 기준선 래칫 게이트 (파서 미해석 형식·모범답안 공백 감지) |
 | `content:refsubjects` | P2 | 귀속 | `node tools/check/check_ref_subjects.js` | ref_md 문서의 과목 귀속 vs 실제 인용 득표 (정보 단계 — 불일치는 참고 보고) |
 | `content:reflayout` | P1 | 레이아웃 | `node tools/check/check_reflayout.js` | 참조자료 폴더/레지스트리 정합성 |
 | `content:reffresh` | P1 | 신선도 | `node tools/check/check_ref_freshness.js` | 참조자료 PDF 해시 ↔ ref_md 변환본 (PDF 교체 감지) |

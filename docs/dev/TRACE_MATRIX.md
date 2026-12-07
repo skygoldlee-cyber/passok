@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: 110aded9e22b7f4f
+> 입력 해시: 1c13b4707fd0706b
 > 생성: 2026-12-07 · 원천: SPEC.md(804개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
@@ -313,7 +313,7 @@
 | CQ-03 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_card_quality.js | tests/unit/gates/audit-quality.test.js | — | — |
 | CQ-04 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_card_quality.js | tests/unit/gates/audit-quality.test.js | — | — |
 | CQ-05 | ✅ | 테스트 | DOC-DSN-33 | tools/audit/audit_combo.js<br>tools/check/check_combo_pilot.js | tests/unit/gates/audit-quality.test.js | — | — |
-| CQ-06 | ✅ | 테스트 | DOC-DSN-33<br>DOC-DSN-57<br>DOC-DSN-64 | tools/check/check_answer_overlap.js<br>tools/sync/fix_answer_quotes.js<br>tools/sync/fix_citation_targets.js | tests/unit/gates/answer-overlap.test.js | — | — |
+| CQ-06 | ✅ | 테스트 | DOC-DSN-33<br>DOC-DSN-57<br>DOC-DSN-64 | tools/check/check_answer_integrity.js<br>tools/check/check_answer_overlap.js<br>tools/sync/fix_answer_quotes.js<br>tools/sync/fix_citation_targets.js | tests/unit/gates/answer-overlap.test.js | — | — |
 | CQ-07 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-59<br>DOC-DSN-60<br>…외 3개 | — | — | — | — |
 | CQ-08 | 미구현 (로드맵 — DOC-DSN-57 설계안, AI-46 의존) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
 

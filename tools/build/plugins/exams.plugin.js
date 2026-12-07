@@ -13,6 +13,19 @@ const stripMdLinks = (s) => s
   .replace(/\[([^\]]*)\]\(<[^>]*>\)/g, '$1')
   .replace(/\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, '$1');
 
+// 해설 텍스트 정리 — 마커·링크·내부 좌표 라벨 제거.
+// '#L' 앵커 인용 링크([교재: L63](<…>))는 기계 판독용 메타이므로 라벨째 제거하고,
+// '교재: L237' 같이 이미 텍스트로 남은 내부 좌표도 지운다 — 사용자 정보가 아니며
+// 렌더 출력 링크 린트(좌표 라벨) 위반의 원인이 된다. '(교재: L237)' → '(교재)'.
+const cleanExplanationText = (s) => stripMdLinks(
+    s.replace(/\[[^\]]*\bL\d+\]\(<[^>]*>\)/g, '')
+  )
+  .replace(/\*\*/g, '')
+  .replace(/:\s*L\d+(?:\s*[,~\-]\s*L?\d+)*/g, '')
+  .replace(/\s*\(교재\)/g, '')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
+
 const parseExamFile = (filePath, examId, examTitle) => {
   if (!fs.existsSync(filePath)) {
     throw new Error(`File not found: ${filePath}`);
@@ -26,6 +39,10 @@ const parseExamFile = (filePath, examId, examTitle) => {
 
   let currentQuestion = null;
   let isParsingAnswers = false;
+  // currentQuestion이 answersMap 엔트리인지 — 인라인 교배 형식(broker 기출 등
+  // 정답 섹션 없이 각 문항 아래 `**Qn.**` 블록이 붙는 형식)에서 발문 파싱과
+  // 정답 파싱을 오가기 위한 플래그.
+  let currentIsAnswer = false;
 
   const qHeaderRegex = /^###\s+Q(\d+)\.\s*(.*)/i;
   const qHeaderAltRegex = /^###\s+Q(\d+)[:：]?\s*(.*)/i;
@@ -39,7 +56,28 @@ const parseExamFile = (filePath, examId, examTitle) => {
     // 실제 선지 마커는 원문자 뒤에 공백이 있다. `⑤ 위 ①, ②, ③ 모두`처럼
     // 선지 안에서 조합을 가리키는 원문자는 쉼표·조사가 바로 붙으므로 분리하지 않는다.
     const hasCommaSeparatedRef = /[①②③④⑤],/.test(line);
-    const parts = hasCommaSeparatedRef ? [line] : line.replace(/\s([①②③④⑤])\s/g, '\n$1 ').split('\n');
+    let parts = hasCommaSeparatedRef ? [line] : line.replace(/\s([①②③④⑤])\s/g, '\n$1 ').split('\n');
+    if (!hasCommaSeparatedRef && parts.length < 2) {
+      // PDF 추출 띄어쓰기 소실본(broker·appraisal 기출): `②개별성으로`처럼
+      // 원문자 뒤 공백이 없어 1차 분리가 실패한다. ①부터 오름차순으로 등장하는
+      // 마커 열이면 선지 경계로 간주해 분리한다 — 조합 참조(①, ② 쉼표형)는
+      // 위 쉼표 가드가 이미 걸러낸다.
+      const order = '①②③④⑤';
+      const marks = [];
+      const seqRe = /(^|\s)([①②③④⑤])/g;
+      let sm;
+      while ((sm = seqRe.exec(line))) marks.push({ pos: sm.index + sm[1].length, ch: sm[2] });
+      let ascending = marks.length >= 2 && marks[0].pos === 0 && marks[0].ch === '①';
+      for (let i = 1; ascending && i < marks.length; i++) {
+        if (order.indexOf(marks[i].ch) !== order.indexOf(marks[i - 1].ch) + 1) ascending = false;
+      }
+      if (ascending) {
+        parts = marks.map((mk, i) => {
+          const end = i + 1 < marks.length ? marks[i + 1].pos - 1 : line.length;
+          return line.slice(mk.pos, end);
+        });
+      }
+    }
     for (const part of parts.map(v => v.trim()).filter(Boolean)) {
       const m = part.match(/^([①②③④⑤])\s*(.*)$/);
       if (!m) return null;
@@ -68,40 +106,55 @@ const parseExamFile = (filePath, examId, examTitle) => {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
 
-    if (/^##\s.*정답.*(?:해설|근거)/.test(line)) {
-      isParsingAnswers = true;
-      currentQuestion = null;
+    // 신형식 정답 엔트리 `**Qn.**` 단독 라인 — 파일 말미 정답 섹션(carework)과
+    // 문항 아래 인라인 교배(broker·appraisal 기출) 모두에서 엔트리 시작.
+    const qEntryInline = line.match(/^\*\*Q(\d+)[.:：]?\s*\*\*\s*$/i);
+    if (qEntryInline) {
+      const qNum = parseInt(qEntryInline[1]);
+      answersMap[qNum] = { answer: '', explanation: '' };
+      currentQuestion = answersMap[qNum];
+      currentIsAnswer = true;
       continue;
     }
 
-    if (!isParsingAnswers) {
-      const match = line.match(qHeaderRegex) || line.match(qHeaderAltRegex);
-      if (match) {
-        const qNum = parseInt(match[1]);
-        const qText = match[2].trim();
-        
-        let type = 'blank';
-        if (line.includes('[객관식]') || qText.includes('가장 옳은 것') || qText.includes('가장 옳지 않은 것') || qText.includes('해당하지 않는 것') || qText.includes('해당하는 것')) {
-          type = 'choice';
-        } else if (line.includes('[단답형]') || qText.includes('빈칸') || qText.includes('알맞은')) {
-          type = 'blank';
-        } else if (qText.includes('(O / X)') || line.includes('OX 퀴즈')) {
-          type = 'ox';
-        }
+    if (/^##\s.*정답.*(?:해설|근거)/.test(line) || /^##\s*모범답안/.test(line)) {
+      isParsingAnswers = true;
+      currentQuestion = null;
+      currentIsAnswer = false;
+      continue;
+    }
 
-        currentQuestion = {
-          id: `${examId}_q${qNum}`,
-          num: qNum,
-          type: type,
-          question: qText.replace(/^\[객관식\]\s*/i, '').replace(/^\[단답형\]\s*/i, ''),
-          options: [],
-          answer: '',
-          explanation: ''
-        };
-        questionsMap[qNum] = currentQuestion;
-        continue;
+    // 문항 헤더는 모드 무관하게 최우선 — 인라인 교배 형식에서 정답 블록 직후
+    // 다음 문항이 이어지므로, 정답 모드의 `##` 종료 처리에 삼켜지면 안 된다.
+    const qHeadMatch = line.match(qHeaderRegex) || line.match(qHeaderAltRegex);
+    if (qHeadMatch) {
+      const qNum = parseInt(qHeadMatch[1]);
+      const qText = qHeadMatch[2].trim();
+
+      let type = 'blank';
+      if (line.includes('[객관식]') || qText.includes('가장 옳은 것') || qText.includes('가장 옳지 않은 것') || qText.includes('해당하지 않는 것') || qText.includes('해당하는 것')) {
+        type = 'choice';
+      } else if (line.includes('[단답형]') || qText.includes('빈칸') || qText.includes('알맞은')) {
+        type = 'blank';
+      } else if (qText.includes('(O / X)') || line.includes('OX 퀴즈')) {
+        type = 'ox';
       }
 
+      currentQuestion = {
+        id: `${examId}_q${qNum}`,
+        num: qNum,
+        type: type,
+        question: qText.replace(/^\[객관식\]\s*/i, '').replace(/^\[단답형\]\s*/i, ''),
+        options: [],
+        answer: '',
+        explanation: ''
+      };
+      questionsMap[qNum] = currentQuestion;
+      currentIsAnswer = false;
+      continue;
+    }
+
+    if (!isParsingAnswers && !currentIsAnswer) {
       if (currentQuestion) {
         const optionParts = parseOptionLine(line);
         if (optionParts) {
@@ -122,15 +175,32 @@ const parseExamFile = (filePath, examId, examTitle) => {
       // 섹션 헤더(### 정답 등) → 이전 정답 엔트리 종료
       if (line.startsWith('##')) {
         currentQuestion = null;
+        currentIsAnswer = false;
         continue;
       }
 
-      // 신형식: **Q273.** 단독 라인 → 정답 엔트리 시작
-      const qEntryMatch = line.match(/^\*\*Q(\d+)[.:：]?\s*\*\*\s*$/i);
-      if (qEntryMatch) {
-        const qNum = parseInt(qEntryMatch[1]);
-        answersMap[qNum] = { answer: '', explanation: '' };
-        currentQuestion = answersMap[qNum];
+      // 블록 경계 구분선은 해설에 섞지 않는다
+      if (line.startsWith('---')) {
+        continue;
+      }
+
+      // 컴팩트 불릿: `- **Q11** ③ — 해설` (appraisal 과목 은행) 또는
+      // `- **Q21** 장문 모범답안` (서술형 — 원문자로 시작하지 않으면 전체가 답안)
+      const compactMatch = line.match(/^[-*]\s+\*\*Q(\d+)\*\*[:：]?\s+(\S.*)$/);
+      if (compactMatch) {
+        const qNum = parseInt(compactMatch[1]);
+        const rest = compactMatch[2].trim();
+        const circled = rest.match(/^([①②③④⑤⑥⑦⑧⑨⑩])\s*(?:[—–\-]\s*)?([\s\S]*)$/);
+        const entry = { answer: '', explanation: '' };
+        if (circled) {
+          entry.answer = circled[1];
+          entry.explanation = cleanExplanationText(circled[2] || '');
+        } else {
+          entry.answer = cleanExplanationText(rest);
+        }
+        answersMap[qNum] = entry;
+        currentQuestion = entry;
+        currentIsAnswer = true;
         continue;
       }
 
@@ -184,6 +254,11 @@ const parseExamFile = (filePath, examId, examTitle) => {
       }
 
       if (currentQuestion) {
+        // > **인용**: 는 기계 판독용 출처 메타 — 사용자 해설에 섞지 않는다
+        // (원본 md의 링크 자체는 sync_citation_lines 등 별도 도구가 수집)
+        if (/^>\s*\*\*인용/.test(line)) {
+          continue;
+        }
         // 신형식: > 교재 근거 블록 인용 → 해설로 수집 (마커·링크·좌표 라벨 정리)
         // '교재: L237' 같은 내부 좌표는 사용자 정보가 아니므로 '(교재: L237)' → '(교재)'
         if (line.startsWith('>')) {

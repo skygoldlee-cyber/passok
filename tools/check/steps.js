@@ -82,6 +82,7 @@ const CONTENT_STEPS = [
   nodeStep('content:citations', 'tools/sync/sync_citation_lines.js', '인용', '문제은행 → 교재 #L라인번호 인용 동기화 상태', { args: ['--check'], content: true }),
   nodeStep('content:numbering', 'tools/check/check_numbering.js', '번호', '교재 십진법 번호체계 — 구식 잔재·연속성·계층·중복 (표준↔이야기 동기화는 경고)', { content: true }),
   nodeStep('content:answers', 'tools/check/check_answer_overlap.js', '인용', '문제 정답 ↔ 인용 근거 구절 의미적 지지 (정답 미지지 기준선 게이트)', { content: true }),
+  nodeStep('content:answerintegrity', 'tools/check/check_answer_integrity.js', '정답', '문제은행 빈 정답 무결성 — 팩별 기준선 래칫 게이트 (파서 미해석 형식·모범답안 공백 감지)', { content: true }),
   nodeStep('content:refsubjects', 'tools/check/check_ref_subjects.js', '귀속', 'ref_md 문서의 과목 귀속 vs 실제 인용 득표 (정보 단계 — 불일치는 참고 보고)', { content: true, prio: 'p2' }),
   nodeStep('content:reflayout', 'tools/check/check_reflayout.js', '레이아웃', '참조자료 폴더/레지스트리 정합성', { content: true }),
   nodeStep('content:reffresh', 'tools/check/check_ref_freshness.js', '신선도', '참조자료 PDF 해시 ↔ ref_md 변환본 (PDF 교체 감지)', { content: true }),
