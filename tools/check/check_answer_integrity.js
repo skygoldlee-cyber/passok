@@ -31,8 +31,10 @@ const VERBOSE = process.argv.includes('--verbose');
 const EMPTY_ANSWER_BASELINE = {
     // admagent 2차 기출 — `## 모범답안 요지`에 `(기출 원문)` 표기만 있고 답안 미작성
     admagent: 112,
-    // insadj 2차 기출 다수 — `## 모범답안 요지`에 `(기출 원문 — 해설 미작성)` 표기만 있음
-    insadj: 512,
+    // insadj 2차 기출 — 512→11 (2026-12-08 LLM 모범답안 저작). 잔여 11건은
+    // 미작성이 아니라 추출 손상 유령 문항(날짜 2018.10.11 등이 ### Q2018로 오인,
+    // 제3보험·책임근재·자동차대인 4개 파일) — 기출 선지 손상 재추출 백로그로 해소 예정
+    insadj: 11,
 };
 
 const failures = [];
