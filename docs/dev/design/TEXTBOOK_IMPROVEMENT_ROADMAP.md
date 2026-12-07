@@ -135,6 +135,7 @@ active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estat
 | 항목 | 대상 | 비고 |
 |--|--|--|
 | `## ✅ 확인문제` | labor 62챕터(📖 59건 이미 있음 — 챕터당 퀴즈 미배치) | 팩 문항 포맷 확인 후 gen_checkquiz 변형 |
+| ✅ 진행 (2026-12-07) | broker estate_intro 8절 40문 생성·전량 검수(오류 0)·마커 제거 완료 / civil_broker 12챕터 60문 생성 — **형식 60/60·오류패턴 스캔·표본 검수 통과, 전수 검수 미완으로 ai-draft 마커 유지** | gen_checkquiz broker 구성 확장(sections/chapter 자동감지·기존✅ 스킵·503 내결함). ⚠ 함정: ✅ 카드 자체가 h2라 챕터 스팬 밖 — 스킵 검사는 nextStart까지 확장 필수, 미적용 시 중복 삽입 발생했었음(복원 완료). broker 과목별 구조 상이(estate_intro=`## N.` 절형, civil=`## Chapter`형) |
 | `## 📌` 요약 | labor·broker·indsafe·compapp2 | labor는 📖가 사실상 요약 역할 — 명칭 통일 여부 판단 |
 | 📖→📌 통일 | labor 59카드 | 챕터 핵심 요약 규약 정합 시 |
 
