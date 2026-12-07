@@ -1,0 +1,6 @@
+warning: in the working copy of 'content/exams/carework/notice_status.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'content/exams/cosmetic/notice_status.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'content/exams/hairdresser/notice_status.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'content/exams/labor/notice_status.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'content/exams/skincare/notice_status.json', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'tests/unit/ai/traps.test.js', CRLF will be replaced by LF the next time Git touches it

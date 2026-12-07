@@ -41,7 +41,7 @@ const parseExamFile = (filePath, examId, examTitle) => {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
 
-    if (line.includes('정답 및 해설') || line.includes('정답 및 해설편') || line.includes('💡 [정답 및 해설') || line.includes('정답 및 교재 근거')) {
+    if (/^##\s.*정답.*(?:해설|근거)/.test(line)) {
       isParsingAnswers = true;
       currentQuestion = null;
       continue;

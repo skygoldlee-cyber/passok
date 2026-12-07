@@ -61,11 +61,11 @@
     {
       "name": "노인장기요양보험법",
       "target": "law",
-      "file": "노인장기요양보험법(법률).pdf",
+      "file": "노인장기요양보험법(법률)(제21690호)(20261127).pdf",
       "url": "https://www.law.go.kr/법령/노인장기요양보험법",
-      "baselineNotice": null,
-      "baselineDate": null,
-      "_priorDate": "2026-05-26",
+      "baselineNotice": "제21690호",
+      "baselineDate": "2026-11-27",
+      "_priorDate": "2026-11-27",
       "latestNotice": "제21690호",
       "latestDate": "2026-11-27",
       "serial": "286217",
@@ -73,7 +73,7 @@
       "currentDate": "2026-11-27",
       "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=286217&efYd=20261127",
       "pending": false,
-      "newer": true
+      "newer": false
     },
     {
       "name": "노인장기요양보험법 시행령",
@@ -144,6 +144,6 @@
       "newer": false
     }
   ],
-  "checkedAt": "2026-11-30T07:21:19+00:00",
+  "checkedAt": "2026-12-07T04:11:57+00:00",
   "newerFound": false
 }

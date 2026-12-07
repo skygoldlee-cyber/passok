@@ -134,6 +134,18 @@ describe('qbank·plugin 파싱 — 함정 메타 행', () => {
         assert.ok(!q2.explanation.includes('함정:'));
     });
 
+    test('정답 섹션 헤더 변형(정답·해설·정답·근거)도 정답을 파싱한다', () => {
+        for (const header of ['## ✅ 정답·해설', '## 정답·근거']) {
+            const dir = tmpDir();
+            const fp = path.join(dir, 'bank.md');
+            fs.writeFileSync(fp, BANK.replace('## 🔑 정답 및 교재 근거', header));
+            const data = parseExamFile(fp, 'subj1', '테스트');
+            const q1 = data.questions.find(q => q.num === 1);
+            assert.equal(q1.answer, '①');
+            assert.ok(q1.explanation.includes('첫 문항 해설'));
+        }
+    });
+
     test('어휘 밖 함정 값은 빌드 오류 (화이트리스트 게이트)', () => {
         const dir = tmpDir();
         const fp = path.join(dir, 'bank.md');

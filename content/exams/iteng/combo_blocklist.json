@@ -1,0 +1,22 @@
+{
+  "note": "검수 결과 반영 — ids/derivedFromPrefixes는 빌드에서 제외, approved는 검수 완료(양호)로 검수 큐에서 제외됨",
+  "ids": [],
+  "derivedFromPrefixes": [],
+  "approved": [
+    "db_combo-cluster_66d60e",
+    "proglang_combo-cluster_c3b547",
+    "swdev_combo-cluster_016373",
+    "swdev_combo-cluster_626161",
+    "swdev_combo-cluster_72d5f5",
+    "swdev_combo-cluster_8975df",
+    "swdev_combo-cluster_e35f22",
+    "swdev_combo-cluster_e9d854",
+    "sysmgmt_combo-cluster_1e6dcc",
+    "sysmgmt_combo-cluster_7323ff",
+    "sysmgmt_combo-cluster_93974c",
+    "sysmgmt_combo-cluster_a53c29",
+    "sysmgmt_combo-cluster_f0abfe",
+    "sysmgmt_combo-cluster_f7b9cd",
+    "sysmgmt_combo-cluster_f82378"
+  ]
+}

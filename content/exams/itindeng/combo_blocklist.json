@@ -1,0 +1,12 @@
+{
+  "note": "검수 결과 반영 — ids/derivedFromPrefixes는 빌드에서 제외, approved는 검수 완료(양호)로 검수 큐에서 제외됨",
+  "ids": [],
+  "derivedFromPrefixes": [],
+  "approved": [
+    "sysbase_combo-cluster_142c7e",
+    "sysbase_combo-cluster_8e3bcb",
+    "sysbase_combo-cluster_aff594",
+    "sysbase_combo-cluster_b36c21",
+    "sysbase_combo-cluster_ec8840"
+  ]
+}
