@@ -114,7 +114,7 @@ active 게이트 기준(과목당 20k자) 미달은 현재 없다. broker `estat
 
 | 팩 | 현재 상태 | 작업 |
 |--|--|--|
-| broker | 모든 과목이 권장 6회분 미달 — estate_intro **105/120**(ai:draft 45문 편입, 검수 중 토지공개념 법리 오류 교재·Q32·Q61 정정), civil_broker **137/120**(ai:draft 31문 편입 — 검수에서 가등기 시효중단 교재 오류 정정), broker_law 115/120, publaw **123/120** ✅·tax **121/120** ✅·registry 120/120 ✅·practice **139/120** ✅ — **전 7과목 120문 달성 완료** ✅(estate_intro 123·civil 137·broker_law 123·publaw 123·registry 120·tax 121·practice 139) | 실제 기출 배치와 인용을 갖춘 문항 증산. `node tools/ai/gen_questions.js`(gemini)로 초안 생성 → 전수 검수 → 편입 절차 확립됨. 주의: 초안이 교재 오류를 그대로 반영하므로 검수 필수, 기존 은행과 중복 주제(입지이론·감가요인·공식 카드)는 편입 제외 |
+| broker | 모든 과목이 권장 6회분 미달 — estate_intro **105/120**(ai:draft 45문 편입, 검수 중 토지공개념 법리 오류 교재·Q32·Q61 정정), civil_broker **137/120**(ai:draft 31문 편입 — 검수에서 가등기 시효중단 교재 오류 정정), broker_law 115/120, publaw **123/120** ✅·tax **121/120** ✅·registry 120/120 ✅·practice **139/120** ✅ — **전 7과목 120문 달성 완료** ✅(estate_intro 123·civil 137·broker_law 123·publaw 123·registry 120·tax 121·practice 139) | 실제 기출 배치와 인용을 갖춘 문항 증산. `node tools/ai/ai_draft_questions.js`(gemini)로 초안 생성 → 전수 검수 → 편입 절차 확립됨. 주의: 초안이 교재 오류를 그대로 반영하므로 검수 필수, 기존 은행과 중복 주제(입지이론·감가요인·공식 카드)는 편입 제외 |
 | skincare | anatomy **36/36** ✅·devices **35/30** ✅·cosmetics **37/36** ✅·practical(실기 서술형) **120/120** ✅ 전 과목 증산 완료 — §2.3 종결 | — |
 | 그 외 팩 | admagent·appraisal·insadj·hairdresser·itindeng·lossadj·indsafe·carework 일부 부족 | 우선순위는 active/승격 예정 팩부터 |
 
@@ -171,4 +171,4 @@ cosmetic·hazmat·carework는 시중 대비 ~40–60%로 일관 — 목표 비�
 - **ai-draft 표기** — `<!-- ai-draft: ... 검수 필요 -->`는 `###` 소절 블록 끝에 삽입해 소절 경계를 보존할 것 (카드 단위 삽입 시 절 분할이 깨짐)
 - **확장 본문 삽입 위치** — `###` 소절의 기존 불릿 뒤·다음 헤딩 앞. 헤딩 자체는 건드리지 않음
 
-> **2026-12-07 세션 메모**: pre-push P1 경고 — broker·compapp2 `docs/두음법_암기_총정리.md`·`학습안내서.md`가 교재 변경(12-07) 이후 미갱신. 교재 교체 런북 0c 목록 검토 후 문서 갱신일·내용 갱신 필요(차단 아님, 정정 권장).
+> **2026-12-07 세션 메모**: pre-push P1 경고 — broker·compapp2 `content/exams/broker/docs/두음법_암기_총정리.md`·`content/exams/broker/docs/학습안내서.md`가 교재 변경(12-07) 이후 미갱신. 교재 교체 런북 0c 목록 검토 후 문서 갱신일·내용 갱신 필요(차단 아님, 정정 권장).
