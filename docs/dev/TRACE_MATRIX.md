@@ -4,8 +4,8 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: 1c13b4707fd0706b
-> 생성: 2026-12-08 · 원천: SPEC.md(804개 ID) + @spec 태그 + 문서 헤더
+> 입력 해시: 139a5fbfe2011873
+> 생성: 2026-12-08 · 원천: SPEC.md(810개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
 |----|------|------|
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 804개 — 문서 연결 571 · 소스 연결 661 · 테스트 연결 704 · 보고서 연결 109
+**커버리지 요약**: 요구사항 810개 — 문서 연결 595 · 소스 연결 661 · 테스트 연결 704 · 보고서 연결 109
 
 ---
 
@@ -552,12 +552,12 @@
 | AI-22 | ✅ | 테스트 | DOC-RBK-16 | src/content/data-loader.js<br>tools/ai/ai_cards.js | tests/unit/content/ai-tools.test.js | — | — |
 | AI-23 | ✅ | 테스트 | DOC-DSN-57<br>DOC-RBK-16 | tools/ai/ai_adoption.js | tests/unit/content/ai-tools.test.js | — | — |
 | AI-24 | ✅ | 테스트 | DOC-DSN-53 | tools/ai/ai_textbook.js | tests/unit/content/ai-textbook.test.js | — | — |
-| AI-25 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/unit/engine/ai-client.test.js | — | — |
-| AI-26 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
-| AI-27 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
-| AI-28 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 1개 | src/ai/ai-client.js<br>src/telemetry/usage-telemetry.js | tests/unit/engine/ai-client.test.js | — | — |
-| AI-29 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 3개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
-| AI-30 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 2개 | src/ai/ai-client.js<br>src/ai/gen-gate.js<br>tools/supabase/functions/ai-proxy/index.ts | tests/unit/engine/ai-client.test.js<br>tests/unit/engine/gen-gate.test.js | — | — |
+| AI-25 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 2개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/unit/engine/ai-client.test.js | — | — |
+| AI-26 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 2개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
+| AI-27 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 2개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
+| AI-28 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 2개 | src/ai/ai-client.js<br>src/telemetry/usage-telemetry.js | tests/unit/engine/ai-client.test.js | — | — |
+| AI-29 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 4개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
+| AI-30 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-59<br>…외 3개 | src/ai/ai-client.js<br>src/ai/gen-gate.js<br>tools/supabase/functions/ai-proxy/index.ts | tests/unit/engine/ai-client.test.js<br>tests/unit/engine/gen-gate.test.js | — | — |
 | AI-32 | ✅ | 테스트 | — | src/study/spaced-repetition.js<br>tools/ai/ai_seed_eval.js<br>tools/ai/lib/difficulty.js | tests/dom/study/study-spacedrep.dom.test.js<br>tests/unit/engine/seed-eval.test.js | — | — |
 | AI-33 | ✅ | 테스트 | — | — | tests/dom/study/study-aicoach.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
 | AI-34 | ✅ | 테스트 | — | src/study/weak-items.js | tests/unit/engine/weak-items.test.js | — | — |
@@ -566,33 +566,39 @@
 | AI-37 | ✅ | 테스트 | DOC-DSN-64 | src/ai/gen-gate.js | tests/unit/engine/gen-gate.test.js | — | — |
 | AI-38 | ✅ | 테스트 | — | — | tests/unit/engine/ai-client.test.js | — | — |
 | AI-39 | ✅ | 테스트 | — | tools/ai/ai_trap.js<br>tools/ai/lib/traps.js<br>tools/build/plugins/exams.plugin.js | tests/unit/ai/traps.test.js | — | — |
-| AI-40 | 🟡 부분 (단계 2 — 실제 백업 데이터 valid 판정 후 계수 확정) | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | src/passloop/core/mastery.js<br>src/passloop/index.js<br>src/passloop/ports.js<br>src/study/passloop-adapter.js<br>…외 2개 | tests/dom/study/study-mastery.dom.test.js<br>tests/unit/passloop/mastery.test.js | — | — |
-| AI-41 | 🟡 부분 (수집·주입 완료 — 라벨 품질 실측 후 조정) | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | src/passloop/core/learner-profile.js<br>src/passloop/index.js<br>src/study/learner-profile-store.js | tests/unit/passloop/learner-profile.test.js | — | — |
+| AI-40 | 🟡 부분 (단계 2 — 실제 백업 데이터 valid 판정 후 계수 확정) | 테스트 | DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-65 | src/passloop/core/mastery.js<br>src/passloop/index.js<br>src/passloop/ports.js<br>src/study/passloop-adapter.js<br>…외 2개 | tests/dom/study/study-mastery.dom.test.js<br>tests/unit/passloop/mastery.test.js | — | — |
+| AI-41 | 🟡 부분 (수집·주입 완료 — 라벨 품질 실측 후 조정) | 테스트 | DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-65 | src/passloop/core/learner-profile.js<br>src/passloop/index.js<br>src/study/learner-profile-store.js | tests/unit/passloop/learner-profile.test.js | — | — |
 | AI-42 | 미구현 (로드맵) | 문서 검토 | DOC-DSN-56<br>DOC-DSN-58 | — | — | — | — |
 | AI-43 | 🟡 부분 (도구·런타임 완료 — 정본 편입 후 노출 검증) | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | src/reader/quickcheck.js<br>tools/ai/ai_quickcheck.js | tests/dom/reader/quickcheck.dom.test.js | — | — |
 | AI-44 | 🟡 부분 (목록 뷰 완료 — 노트→드릴 진입 훅은 후속) | 테스트 | DOC-DSN-56<br>DOC-DSN-58 | — | tests/dom/study/study-notes.dom.test.js | — | — |
 | AI-45 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
 | AI-46 | 미구현 (로드맵 — DOC-DSN-57 설계안) | 문서 검토 | DOC-DSN-57<br>DOC-DSN-58<br>DOC-DSN-64 | — | — | — | — |
-| AI-47 | 🟡 부분 (author-time 최소 인스턴스(2026-12-04) — `llm_policy.json` 정본: 표면×작업별 primary/fallback/데이터 등급 선언 + llm_client resolveRoute 해석(task 인자·키 부재 폴백 체인·AI_PROVIDER env 오버라이드). trap·explain·draft는 deepseek-flash primary(골든셋 동등 검증), 미평가 작업은 gemini. 미달: 품질 티어·max output·timeout·배치 허용 선언, 정책 외 임의 호출 전면 강제, runtime Deno 해석) | 테스트 | DOC-DSN-64 | tools/ai/llm_client.js | tests/unit/ai/llm-cost.test.js | — | — |
-| AI-48 | 🟡 부분 (author-time DeepSeek 어댑터 완료(2026-12-04) — llm_client PROVIDERS에 deepseek 등록(deepseek-flash 기본·OpenAI-compatible chat/completions), cost_calc usage 정규화·가격표 피크 상한 단가 등록, 어댑터 계약·정규화 테스트. API 인증·요청 형식 실호출 검증(402 잔액 게이트 도달). 미달: OpenAI Responses 경로(키 부재)·runtime Deno 어댑터·completeJson 공통 스키마 검증) | 테스트 | DOC-DSN-64 | tools/ai/llm_client.js | tests/unit/ai/llm-cost.test.js | — | — |
-| AI-49 | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포 완료(2026-12-04)** — 프로덕션 `hunpzznyiaddekuggupu`에 ai-proxy 계측 버전 배포, 401 인증 게이트 정상. 첫 실호출 후 `report:ai`로 검증 예정) | 테스트 | DOC-DSN-64 | tools/ai/ai_cost_report.js<br>tools/ai/lib/cost_calc.js<br>tools/supabase/report_ai_cost.js | tests/unit/ai/llm-cost.test.js | — | — |
-| AI-50 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64 | — | — | — | — |
-| AI-51 | 🟡 부분 (골든셋 체계화 완료(2026-12-04) — `ai:golden` deterministic 층화 추출(seed 42 · 6개 active 시험 × trap 70/explain 39/draft 6 = 115건, 입력 동결 스냅샷·trap refTags 골든 진리 10건) + `ai:modeleval` 단일 설정 실행기(파싱율·어휘위반·미입력숫자·참조수치재현·인용유효·금지발문·호출당 비용·p50/p95 지연 — 비용은 cost_calc 가격표 정본). 평가 루프는 eval_tasks.js로 공용화해 thinkeval과 프롬프트 동일성 보장. 미달: check:answers 통과율·채택률 연동·500건 확장) | 테스트 | DOC-DSN-64 | tools/ai/ai_golden_build.js<br>tools/ai/ai_modeleval.js<br>tools/ai/ai_thinking_eval.js<br>tools/ai/lib/eval_tasks.js | tests/unit/ai/golden-eval.test.js<br>tests/unit/ai/llm-cost.test.js | — | — |
-| AI-52 | 🟡 부분 (정본·author-time 강제 완료(2026-12-04) — `llm_policy.json`에 4등급 정의+공급자별 허용 등급+runtime kind 6종·authoring 작업 18종 등급 분류, llm_client가 등급 위반 해석을 전송 전 차단(테스트 검증). deepseek는 public-content만·runtime 비활성. author-time은 이용자 개인정보 무전송이라 처리방침 고지 불요 판단. 미달: runtime 마스킹 파이프라인 점검(name-fmt 연계), deepseek runtime 활성화 시 처리방침·국외 이전 고지 갱신. 해소: gemini paid tier 확인(2026-12-04 Pro 프로브)) | 테스트 | DOC-DSN-64 | tools/ai/llm_client.js | tests/unit/ai/llm-cost.test.js | — | — |
-| AI-53 | ✅ (CSP 정합 — 배포 반영 시 프로덕션 적용) | 테스트 | DOC-DSN-64 | src/written/written-grading.js | tests/unit/app/security.test.js | — | — |
+| AI-47 | 🟡 부분 (author-time 최소 인스턴스(2026-12-04) — `llm_policy.json` 정본: 표면×작업별 primary/fallback/데이터 등급 선언 + llm_client resolveRoute 해석(task 인자·키 부재 폴백 체인·AI_PROVIDER env 오버라이드). trap·explain·draft는 deepseek-flash primary(골든셋 동등 검증), 미평가 작업은 gemini. 미달: 품질 티어·max output·timeout·배치 허용 선언, 정책 외 임의 호출 전면 강제, runtime Deno 해석) | 테스트 | DOC-DSN-64<br>DOC-DSN-65 | tools/ai/llm_client.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-48 | 🟡 부분 (author-time DeepSeek 어댑터 완료(2026-12-04) — llm_client PROVIDERS에 deepseek 등록(deepseek-flash 기본·OpenAI-compatible chat/completions), cost_calc usage 정규화·가격표 피크 상한 단가 등록, 어댑터 계약·정규화 테스트. API 인증·요청 형식 실호출 검증(402 잔액 게이트 도달). 미달: OpenAI Responses 경로(키 부재)·runtime Deno 어댑터·completeJson 공통 스키마 검증) | 테스트 | DOC-DSN-64<br>DOC-DSN-65 | tools/ai/llm_client.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-49 | 🟡 부분 (author-time 완료 — llm_prices.json·cost_calc·`ai:cost` 리포트, 로그 정규화 필드 적용. runtime은 ai-proxy 계측 구현·ai_usage_logs **운영+테스트 스키마 적용 완료(2026-12-03)** · **함수 배포 완료(2026-12-04)** — 프로덕션 `hunpzznyiaddekuggupu`에 ai-proxy 계측 버전 배포, 401 인증 게이트 정상. 첫 실호출 후 `report:ai`로 검증 예정) | 테스트 | DOC-DSN-64<br>DOC-DSN-65 | tools/ai/ai_cost_report.js<br>tools/ai/lib/cost_calc.js<br>tools/supabase/report_ai_cost.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-50 | 미구현 (로드맵 — DOC-DSN-64 설계안) | 문서 검토 | DOC-DSN-64<br>DOC-DSN-65 | — | — | — | — |
+| AI-51 | 🟡 부분 (골든셋 체계화 완료(2026-12-04) — `ai:golden` deterministic 층화 추출(seed 42 · 6개 active 시험 × trap 70/explain 39/draft 6 = 115건, 입력 동결 스냅샷·trap refTags 골든 진리 10건) + `ai:modeleval` 단일 설정 실행기(파싱율·어휘위반·미입력숫자·참조수치재현·인용유효·금지발문·호출당 비용·p50/p95 지연 — 비용은 cost_calc 가격표 정본). 평가 루프는 eval_tasks.js로 공용화해 thinkeval과 프롬프트 동일성 보장. 미달: check:answers 통과율·채택률 연동·500건 확장) | 테스트 | DOC-DSN-64<br>DOC-DSN-65 | tools/ai/ai_golden_build.js<br>tools/ai/ai_modeleval.js<br>tools/ai/ai_thinking_eval.js<br>tools/ai/lib/eval_tasks.js | tests/unit/ai/golden-eval.test.js<br>tests/unit/ai/llm-cost.test.js | — | — |
+| AI-52 | 🟡 부분 (정본·author-time 강제 완료(2026-12-04) — `llm_policy.json`에 4등급 정의+공급자별 허용 등급+runtime kind 6종·authoring 작업 18종 등급 분류, llm_client가 등급 위반 해석을 전송 전 차단(테스트 검증). deepseek는 public-content만·runtime 비활성. author-time은 이용자 개인정보 무전송이라 처리방침 고지 불요 판단. 미달: runtime 마스킹 파이프라인 점검(name-fmt 연계), deepseek runtime 활성화 시 처리방침·국외 이전 고지 갱신. 해소: gemini paid tier 확인(2026-12-04 Pro 프로브)) | 테스트 | DOC-DSN-64<br>DOC-DSN-65 | tools/ai/llm_client.js | tests/unit/ai/llm-cost.test.js | — | — |
+| AI-53 | ✅ (CSP 정합 — 배포 반영 시 프로덕션 적용) | 테스트 | DOC-DSN-64<br>DOC-DSN-65 | src/written/written-grading.js | tests/unit/app/security.test.js | — | — |
 
 ## 3.28 주관식 연습 자기채점
 
 | ID | 상태 | 검증 수단 | 문서 | 소스 | 테스트 | 보고서 | 출처 |
 |----|------|-----------|------|------|--------|--------|------|
-| WP-01 | ✅ | 테스트 | — | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
-| WP-02 | ✅ | 테스트 | — | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
-| WP-03 | ✅ | 테스트 | — | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
-| WP-04 | ✅ | 테스트 | — | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
-| WP-05 | ✅ | 테스트 | — | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
-| WP-06 | ✅ | 테스트 | — | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
-| WP-07 | ✅ | 테스트 | — | src/written/written-grading.js | tests/dom/study/written-grading.dom.test.js<br>tests/unit/engine/written-grading.test.js | — | — |
-| WP-08 | ✅ | 테스트 | — | src/written/written-grading.js | tests/dom/study/written-grading.dom.test.js<br>tests/unit/engine/written-grading.test.js | — | — |
+| WP-01 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
+| WP-02 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
+| WP-03 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
+| WP-04 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
+| WP-05 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
+| WP-06 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-practice.js | tests/unit/engine/written-practice.test.js | — | — |
+| WP-07 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-grading.js | tests/dom/study/written-grading.dom.test.js<br>tests/unit/engine/written-grading.test.js | — | — |
+| WP-08 | ✅ | 테스트 | DOC-DSN-65 | src/written/written-grading.js | tests/dom/study/written-grading.dom.test.js<br>tests/unit/engine/written-grading.test.js | — | — |
+| WP-09 | 미구현 (로드맵 — DOC-DSN-65 설계안) | 문서 검토 | DOC-DSN-65 | — | — | — | — |
+| WP-10 | 미구현 (로드맵 — DOC-DSN-65 설계안) | 문서 검토 | DOC-DSN-65 | — | — | — | — |
+| WP-11 | 미구현 (로드맵 — DOC-DSN-65 설계안) | 문서 검토 | DOC-DSN-65 | — | — | — | — |
+| WP-12 | 미구현 (로드맵 — DOC-DSN-65 설계안) | 문서 검토 | DOC-DSN-65 | — | — | — | — |
+| WP-13 | 미구현 (로드맵 — DOC-DSN-65 설계안) | 문서 검토 | DOC-DSN-65 | — | — | — | — |
+| WP-14 | 미구현 (로드맵 — DOC-DSN-65 설계안) | 문서 검토 | DOC-DSN-65 | — | — | — | — |
 
 ## 3.29 서비스 소개 랜딩 페이지
 
@@ -617,17 +623,17 @@
 
 | ID | 상태 | 검증 수단 | 문서 | 소스 | 테스트 | 보고서 | 출처 |
 |----|------|-----------|------|------|--------|--------|------|
-| PS-01 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/views/analysis-view.js<br>src/views/dashboard-queue.js<br>src/views/personalization-view.js | tests/unit/engine/today-queue.test.js<br>tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
-| PS-02 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/views/exam-sim/exam-sim-weak.js | tests/unit/personalization.test.js | — | — |
-| PS-03 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/views/dashboard-queue.js<br>src/views/personalization-view.js | tests/unit/engine/today-queue.test.js<br>tests/unit/personalization.test.js | — | — |
-| PS-04 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/views/analysis-view.js | tests/unit/personalization.test.js | — | — |
-| PS-05 | ✅ | 테스트 | DOC-DSN-52 | src/passloop/core/personalization.js<br>src/views/analysis-view.js<br>src/views/personalization-view.js<br>src/views/trainer-drills.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
-| PS-06 | ✅ | 테스트 | — | src/passloop/core/fsrs.js<br>src/passloop/core/personalization.js<br>src/study/spaced-repetition.js<br>src/views/personalization-view.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
-| PS-07 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/study/analysis-engine.js<br>src/views/personalization-view.js<br>src/views/quiz/quiz.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
-| PS-08 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/views/personalization-view.js<br>src/views/quiz/quiz.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
-| PS-09 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/views/analysis-view.js | tests/unit/personalization.test.js | — | — |
-| PS-10 | ✅ v1 | 테스트 | — | src/passloop/core/personalization.js<br>src/views/analysis-view.js<br>src/views/dashboard-queue.js | tests/unit/engine/today-queue.test.js<br>tests/unit/personalization.test.js | — | — |
-| PS-11 | ✅ | 테스트 | — | src/passloop/core/personalization.js<br>src/study/analysis-engine.js<br>src/views/personalization-view.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-01 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/analysis-view.js<br>src/views/dashboard-queue.js<br>src/views/personalization-view.js | tests/unit/engine/today-queue.test.js<br>tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-02 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/exam-sim/exam-sim-weak.js | tests/unit/personalization.test.js | — | — |
+| PS-03 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/dashboard-queue.js<br>src/views/personalization-view.js | tests/unit/engine/today-queue.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-04 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/analysis-view.js | tests/unit/personalization.test.js | — | — |
+| PS-05 | ✅ | 테스트 | DOC-DSN-52<br>DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/analysis-view.js<br>src/views/personalization-view.js<br>src/views/trainer-drills.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-06 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/fsrs.js<br>src/passloop/core/personalization.js<br>src/study/spaced-repetition.js<br>src/views/personalization-view.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-07 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/study/analysis-engine.js<br>src/views/personalization-view.js<br>src/views/quiz/quiz.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-08 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/personalization-view.js<br>src/views/quiz/quiz.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-09 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/analysis-view.js | tests/unit/personalization.test.js | — | — |
+| PS-10 | ✅ v1 | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/views/analysis-view.js<br>src/views/dashboard-queue.js | tests/unit/engine/today-queue.test.js<br>tests/unit/personalization.test.js | — | — |
+| PS-11 | ✅ | 테스트 | DOC-DSN-65 | src/passloop/core/personalization.js<br>src/study/analysis-engine.js<br>src/views/personalization-view.js | tests/unit/personalization-view.test.js<br>tests/unit/personalization.test.js | — | — |
 
 ## 3.31 Care OS — 요양보호사 실무도구 고도화
 
@@ -1216,6 +1222,7 @@
 | DOC-DSN-62 | docs/dev/design/FRONTEND_SCALING_REVIEW.md | DA-13, DA-15, S-05 |
 | DOC-DSN-63 | docs/dev/design/GATE_EFFICIENCY_REFORM.md | CQ-07, DA-15, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-08 |
 | DOC-DSN-64 | docs/dev/design/LLM_MULTI_MODEL_DESIGN.md | AI-02, AI-25, AI-26, AI-27, AI-28, AI-29, AI-30, AI-37, AI-45, AI-46, AI-47, AI-48, AI-49, AI-50, AI-51, AI-52, AI-53, CQ-06, CQ-07, CQ-08 |
+| DOC-DSN-65 | docs/dev/design/WRITTEN_ASSESSMENT_AI_DESIGN.md | AI-25, AI-26, AI-27, AI-28, AI-29, AI-30, AI-40, AI-41, AI-47, AI-48, AI-49, AI-50, AI-51, AI-52, AI-53, PS-01, PS-02, PS-03, PS-04, PS-05, PS-06, PS-07, PS-08, PS-09, PS-10, PS-11, WP-01, WP-02, WP-03, WP-04, WP-05, WP-06, WP-07, WP-08, WP-09, WP-10, WP-11, WP-12, WP-13, WP-14 |
 | DOC-IDX-01 | docs/README.md | — |
 | DOC-IDX-02 | docs/exams/cosmetic/README.md | — |
 | DOC-IDX-03 | docs/assets/README.md | — |
