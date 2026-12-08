@@ -1,5 +1,21 @@
 [
   {
+    "version": "v20261208-8d02eae",
+    "date": "2026-12-08",
+    "notes": [
+      "[수정·content] admagent 확인문제 법리 교정 및 판본 문서 검토",
+      "[수정·content] admagent 중복 답안 정본 통일 및 절차법 교정",
+      "[수정·deploy] ref_md_v2 스테이징 배포 제외",
+      "admagent 2차 답안 전수 검수 후 법령 오류 교정",
+      "cosmetic 참조 PDF 현행본 해시 정합 — content 게이트 복구",
+      "[문서] admagent 교재 보강 내용을 학습 문서에 반영",
+      "admagent 팩 콘텐츠 보강 — 확인문제·2차 답안 완비",
+      "[문서] insadj 판정노트 문서 ID 부여(DOC-USR-70) — docids 게이트 해소",
+      "[문서] insadj·broker 판본 문서 확인일 갱신 — 교재 변경 대조 영향 없음 확인",
+      "P1 잔여 정리 — broker·compapp2 드릴/임베딩 재생성 + labor·indsafe·compapp2 판본 문서 갱신"
+    ]
+  },
+  {
     "version": "v20261205-063db47",
     "date": "2026-12-05",
     "notes": [
@@ -230,17 +246,6 @@
     "notes": [
       "[수정·pwa] Windows 업데이트 아이콘 배지 비활성 — 렌더러 결함으로 빈 원 상시 잔존",
       "[정리·release] v20261119-681d82a 스탬프 확정 [no-docs]"
-    ]
-  },
-  {
-    "version": "v20261119-681d82a",
-    "date": "2026-11-19",
-    "notes": [
-      "[CI] CI 재실행 트리거 [no-docs]",
-      "[테스트·e2e] 시각 기준선 자동 재생성 — CI 실패 감지 후 복구 (linux) [skip ci]",
-      "[수정·css] 모바일 설정·도움말 패널 2열 압축 — 항목 증가로 세로 넘침 해소",
-      "[수정·pwa] 업데이트 아이콘 배지 플래그로 전환 — OS가 숫자를 못 그려 빈 원으로 보이는 결함 회피",
-      "[정리·release] v20261119-b3df4b0 스탬프 확정 [no-docs]"
     ]
   }
 ]
