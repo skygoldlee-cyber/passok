@@ -2,6 +2,8 @@
 > **범위**: platform · 판본: none
 
 
+- **fix(content): admagent 2차 중복 답안 정본 통일 + 행정절차론 확인문제 1차 법령 교정** — 동일 발문 25개 비일치 그룹(74개 인스턴스)을 그룹별 정본 1개로 통일하고 중복 인스턴스 간 답안 불일치 0건 확인. 민원문서 이송기한은 민원실 1근무시간(특별 사유 3시간)·기관 내부 3근무시간·타 기관 8근무시간 체계로 교정. 행정절차론 교재·확인문제에서 지방자치단체 적용, 청문 공개 요건, 청문조서 서명날인 주체, 청문 재개 주체, 공청회 14일 전 알림, 온라인공청회 단독 개최 요건을 현행 행정절차법에 맞게 1차 교정
+
 - **fix(deploy): ref_md_v2 스테이징 배포 제외 — webp P1 경고 해소** — `convert:refs` 산출물은 로컬 스테이징이지만 git 미추적이라 Vercel 로컬 배포 스캔에 포함될 수 있음. `.vercelignore`에 `content/exams/*/참조자료/ref_md_v2/**`를 추가해 원본 png/jpeg·스테이징 md가 프로덕션에 섞이지 않도록 차단. 승격본 `ref_md`의 webp 서빙 계약은 변경 없음
 
 - **fix(css): 다크/라이트 비색상 표시형식 parity 정리 — TH-08 신설** — 테마 전수 감사에서 발견된 색상 외 차이를 공통 계약으로 통일: 내비·트레이너 그룹 라벨의 라이트 전용 `opacity:1`, 활성 OMR/선택지의 라이트 전용 `text-shadow` 제거, 라이트 Mermaid 전용 `stroke-width`/activation `opacity`, 표 대시 `opacity`, 라이트 전용 summary 배경·보더 추가 규칙 제거. 중앙 shadow/glow 토큰은 테마 무관 단일 정본으로 고정하고 라이트 재정의 삭제. 날짜 입력은 테마별 `filter` 분기 대신 공용 `color-scheme` 선언으로 이전해 라이트에서는 검정 glyph가 유지되도록 정리. SPEC §4.7에 TH-08(테마 한정 규칙은 색상·color-scheme 외 표시형식을 재정의하지 않음)을 등록하고 `ux-invariants` 정적 스캔 + `theme.spec` computed style parity 실측으로 회귀 고정 — 버전 1.38
