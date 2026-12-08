@@ -101,11 +101,11 @@ docs/
 │   ├── reference/             ← 명세·로직·참조 문서 (19개 + images/)
 │   └── evals/                 ← 프로젝트 평가 보고서 아카이브 (4개 — §9 스냅샷 이력)
 ├── user/                      ← 앱 공용 사용자 문서 (2개 — 사용자 매뉴얼·개인정보처리방침 + images/ — 런타임 fetch·배포 대상)
-└── exams/<id>/                  ← 시험 종속 문서 — docs/exams/cosmetic/ (31개) · docs/exams/carework/ (11개) · docs/exams/hazmat/ (2개) · docs/exams/skincare/ (2개)
+└── exams/<id>/                  ← 시험 종속 문서 — docs/exams/admagent/ (1개) · docs/exams/appraisal/ (1개) · docs/exams/broker/ (1개) · docs/exams/carework/ (12개) · docs/exams/compapp1/ (1개) · docs/exams/compapp2/ (1개) · docs/exams/conssafe/ (1개) · docs/exams/cosmetic/ (32개) · docs/exams/distmgr2/ (1개) · docs/exams/distmgr3/ (1개) · docs/exams/eleceng/ (1개) · docs/exams/elecindeng/ (1개) · docs/exams/fireelec/ (1개) · docs/exams/hairdresser/ (1개) · docs/exams/hazmat/ (3개) · docs/exams/indsafe/ (1개) · docs/exams/indsafeind/ (1개) · docs/exams/insadj/ (1개) · docs/exams/iteng/ (1개) · docs/exams/itindeng/ (1개) · docs/exams/labor/ (1개) · docs/exams/lossadj/ (1개) · docs/exams/skincare/ (3개)
     ├── README.md              ← 시험별 문서 인덱스
     ├── user/                  ← 학습자 문서 (5개)
     ├── business/              ← 사업 기획·시장 조사·마케팅 문서 (cosmetic 6개 · carework 6개 · skincare 1개)
-    ├── design/                ← 시험 종속 설계 문서 (cosmetic 5개 — Formula OS 계열 · carework 4개 · hazmat 1개)
+    ├── design/                ← 시험 종속 설계 문서 (교재 보강 계획 전 팩 + cosmetic 5개 — Formula OS 계열 · carework 4개 · hazmat 1개)
     ├── reference/             ← 교재 종속 참조 문서 (2개 — 번호체계·참조매핑)
     ├── report_archive/        ← 시점 스냅샷 보고서 + 대체된 전략 원전 (11개)
     └── ingredients_audit_제2026-19호.md  ← 고시 대조 리포트 (판본: refmat)
@@ -316,6 +316,44 @@ UI/UX 작업의 문서 계열 — 역할 분담과 읽기 순서는 "무엇을(S
 |------|------|
 | [HAZMAT_PRACTICE_TOOL_DESIGN.md](exams/hazmat/design/HAZMAT_PRACTICE_TOOL_DESIGN.md) | 위험물 실무도구 설계 — 안전관리자 6단계(지정수량·혼재·소화·탱크·점검표·기록부), Pro 게이팅 (DOC-DSN-55) |
 
+## 🔧 설계 문서 (docs/exams/broker/design/)
+
+| 문서 | 설명 |
+|------|------|
+| [BROKER_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/broker/design/BROKER_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 공인중개사 교재 보강 계획 — active 최저 분량(과목당 677줄) 개선, 세법·공법 P1 우선, ai:textbook 파이프라인 연계 (DOC-DSN-66) |
+
+---
+
+## 📚 교재 보강 계획 (docs/exams/<id>/design/ — 전 시험 팩)
+
+2026-12-08 전 팩 교재 볼륨 조사에 따른 팩별 보강 계획 — 과목당 표준형 줄 오름차순 (얕을수록 시급). 상위 broker 외 팩은 측정 자동 생성 초안.
+
+| 문서 | 시험 | 과목당 줄 | DOC ID |
+|------|------|------|------|
+| [INDSAFEIND_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/indsafeind/design/INDSAFEIND_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 산업안전산업기사 | 316 | DOC-DSN-82 |
+| [HAIRDRESSER_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/hairdresser/design/HAIRDRESSER_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 미용사(일반) | 360 | DOC-DSN-79 |
+| [DISTMGR2_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/distmgr2/design/DISTMGR2_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 유통관리사2급 | 391 | DOC-DSN-74 |
+| [SKINCARE_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/skincare/design/SKINCARE_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 미용사(피부) | 412 | DOC-DSN-88 |
+| [LOSSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/lossadj/design/LOSSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 손해평가사 | 457 | DOC-DSN-87 |
+| [APPRAISAL_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/appraisal/design/APPRAISAL_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 감정평가사 | 458 | DOC-DSN-68 |
+| [DISTMGR3_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/distmgr3/design/DISTMGR3_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 유통관리사3급 | 490 | DOC-DSN-75 |
+| [CONSSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/conssafe/design/CONSSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 건설안전기사 | 506 | DOC-DSN-72 |
+| [ELECENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/eleceng/design/ELECENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 전기기사 | 562 | DOC-DSN-76 |
+| [ELECINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/elecindeng/design/ELECINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 전기산업기사 | 604 | DOC-DSN-77 |
+| [COMPAPP1_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/compapp1/design/COMPAPP1_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 컴퓨터활용능력1급 | 667 | DOC-DSN-70 |
+| [BROKER_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/broker/design/BROKER_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 공인중개사 | 677 | DOC-DSN-66 |
+| [INSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/insadj/design/INSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 손해사정사 | 688 | DOC-DSN-83 |
+| [ITENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/iteng/design/ITENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 정보처리기사 | 709 | DOC-DSN-84 |
+| [ITINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/itindeng/design/ITINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 정보처리산업기사 | 737 | DOC-DSN-85 |
+| [ADMAGENT_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/admagent/design/ADMAGENT_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 행정사 | 813 | DOC-DSN-67 |
+| [FIREELEC_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/fireelec/design/FIREELEC_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 소방설비기사(전기) | 822 | DOC-DSN-78 |
+| [INDSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/indsafe/design/INDSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 산업안전기사 | 855 | DOC-DSN-81 |
+| [COMPAPP2_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/compapp2/design/COMPAPP2_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 컴퓨터활용능력2급 | 971 | DOC-DSN-71 |
+| [LABOR_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/labor/design/LABOR_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 공인노무사 | 2976 | DOC-DSN-86 |
+| [COSMETIC_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/cosmetic/design/COSMETIC_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 조제관리사 | 3351 | DOC-DSN-73 |
+| [HAZMAT_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/hazmat/design/HAZMAT_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 위험물산업기사 | 4247 | DOC-DSN-80 |
+| [CAREWORK_TEXTBOOK_SUPPLEMENTATION_PLAN.md](exams/carework/design/CAREWORK_TEXTBOOK_SUPPLEMENTATION_PLAN.md) | 요양보호사 | 6922 | DOC-DSN-69 |
+
 ---
 
 ## 👤 사용자 문서 (docs/user/ · docs/exams/cosmetic/user/)
@@ -479,6 +517,29 @@ UI/UX 작업의 문서 계열 — 역할 분담과 읽기 순서는 "무엇을(S
 | DOC-DSN-63 | `docs/dev/design/GATE_EFFICIENCY_REFORM.md` |
 | DOC-DSN-64 | `docs/dev/design/LLM_MULTI_MODEL_DESIGN.md` |
 | DOC-DSN-65 | `docs/dev/design/WRITTEN_ASSESSMENT_AI_DESIGN.md` |
+| DOC-DSN-66 | `docs/exams/broker/design/BROKER_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-67 | `docs/exams/admagent/design/ADMAGENT_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-68 | `docs/exams/appraisal/design/APPRAISAL_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-69 | `docs/exams/carework/design/CAREWORK_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-70 | `docs/exams/compapp1/design/COMPAPP1_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-71 | `docs/exams/compapp2/design/COMPAPP2_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-72 | `docs/exams/conssafe/design/CONSSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-73 | `docs/exams/cosmetic/design/COSMETIC_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-74 | `docs/exams/distmgr2/design/DISTMGR2_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-75 | `docs/exams/distmgr3/design/DISTMGR3_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-76 | `docs/exams/eleceng/design/ELECENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-77 | `docs/exams/elecindeng/design/ELECINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-78 | `docs/exams/fireelec/design/FIREELEC_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-79 | `docs/exams/hairdresser/design/HAIRDRESSER_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-80 | `docs/exams/hazmat/design/HAZMAT_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-81 | `docs/exams/indsafe/design/INDSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-82 | `docs/exams/indsafeind/design/INDSAFEIND_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-83 | `docs/exams/insadj/design/INSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-84 | `docs/exams/iteng/design/ITENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-85 | `docs/exams/itindeng/design/ITINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-86 | `docs/exams/labor/design/LABOR_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-87 | `docs/exams/lossadj/design/LOSSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-88 | `docs/exams/skincare/design/SKINCARE_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
 | DOC-REF-01 | `docs/dev/reference/COMBO_STUDY_STRATEGY.md` |
 | DOC-REF-02 | `docs/dev/reference/DEV_ENVIRONMENT.md` |
 | DOC-REF-03 | `docs/dev/reference/FLASHCARD_LOGIC.md` |

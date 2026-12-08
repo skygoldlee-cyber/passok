@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: 1088e0655cdf26cc
+> 입력 해시: a432b9533ebb7961
 > 생성: 2026-12-08 · 원천: SPEC.md(810개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
@@ -551,7 +551,7 @@
 | AI-21 | ✅ | 테스트 | DOC-RBK-16 | tools/ai/ai_adphrases.js | tests/unit/content/ai-tools.test.js | — | — |
 | AI-22 | ✅ | 테스트 | DOC-RBK-16 | src/content/data-loader.js<br>tools/ai/ai_cards.js | tests/unit/content/ai-tools.test.js | — | — |
 | AI-23 | ✅ | 테스트 | DOC-DSN-57<br>DOC-RBK-16 | tools/ai/ai_adoption.js | tests/unit/content/ai-tools.test.js | — | — |
-| AI-24 | ✅ | 테스트 | DOC-DSN-53 | tools/ai/ai_textbook.js | tests/unit/content/ai-textbook.test.js | — | — |
+| AI-24 | ✅ | 테스트 | DOC-DSN-53<br>DOC-DSN-66<br>DOC-DSN-67<br>DOC-DSN-68<br>…외 20개 | tools/ai/ai_textbook.js | tests/unit/content/ai-textbook.test.js | — | — |
 | AI-25 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 2개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/unit/engine/ai-client.test.js | — | — |
 | AI-26 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 2개 | tools/supabase/functions/ai-proxy/index.ts<br>tools/supabase/sync_ai_proxy_secrets.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
 | AI-27 | ✅ | 테스트 | DOC-DSN-40<br>DOC-DSN-56<br>DOC-DSN-58<br>DOC-DSN-64<br>…외 2개 | src/ai/ai-client.js | tests/dom/study/ai-feedback.dom.test.js<br>tests/unit/engine/ai-client.test.js | — | — |
@@ -948,9 +948,9 @@
 | DA-10 | ✅ | 테스트 | — | src/auth-sync/sync.js<br>src/exams/cosmetic/customer-store.js | tests/unit/exams/cosmetic/customer-store.test.js | — | 개인정보보호법 — 상동 (조제관리사가 고객 개인정보를 클라우드에 올리지 않는 설계) |
 | DA-11 | ✅ | 테스트 | DOC-RBK-10 | tools/check/check_domain_map.js | tests/unit/gates/multi-exam-gates.test.js | — | — |
 | DA-12 | ✅ | 테스트 | DOC-DEV-09<br>DOC-RBK-10 | src/core/uitext-defaults.js<br>tools/check/check_uitext.js | tests/unit/gates/multi-exam-gates.test.js | — | — |
-| DA-13 | ✅ | E2E 테스트 | DOC-ADR-16<br>DOC-BIZ-06<br>DOC-DEV-08<br>DOC-DEV-09<br>…외 5개 | — | tests/e2e/exam-switch.spec.js | — | — |
+| DA-13 | ✅ | E2E 테스트 | DOC-ADR-16<br>DOC-BIZ-06<br>DOC-DEV-08<br>DOC-DEV-09<br>…외 28개 | — | tests/e2e/exam-switch.spec.js | — | — |
 | DA-14 | ✅ | 테스트 | — | src/pwa/pwa-manifest.js<br>src/shell/app-shell.js | tests/unit/app/exam-context.test.js | — | — |
-| DA-15 | ✅ | 테스트 | DOC-DSN-36<br>DOC-DSN-37<br>DOC-DSN-38<br>DOC-DSN-42<br>…외 7개 | src/core/exam-context.js<br>tools/check/check_content_independence.js | tests/unit/app/exam-context.test.js<br>tests/unit/gates/da15-content-independence.test.js | — | — |
+| DA-15 | ✅ | 테스트 | DOC-DSN-36<br>DOC-DSN-37<br>DOC-DSN-38<br>DOC-DSN-42<br>…외 30개 | src/core/exam-context.js<br>tools/check/check_content_independence.js | tests/unit/app/exam-context.test.js<br>tests/unit/gates/da15-content-independence.test.js | — | — |
 | DA-16 | ✅ | E2E 테스트 | — | src/content/data-loader.js<br>src/content/unpack.js<br>tools/build/build_study_md_bundle.js<br>tools/lib/content_pack.js | tests/dom/common/unpack.dom.test.js<br>tests/e2e/content-pack.spec.js<br>tests/unit/content-pack.test.js<br>tests/unit/content/data-loader-fallback.test.js | — | — |
 | DA-17 | ✅ | 테스트 | — | tools/lib/watermark.js | tests/unit/content-pack.test.js | — | — |
 | DA-18 | ✅ | 테스트 | DOC-BIZ-06<br>DOC-BIZ-07<br>DOC-DSN-44 | html/exams/carework/facility-admin.html<br>html/exams/carework/facility-join.html<br>src/exams/carework/views/facility-admin.js<br>src/exams/carework/views/facility-join.js | tests/dom/exams/carework/care-views.test.js | — | — |
@@ -991,15 +991,15 @@
 | BP-12 | ✅ | 테스트 | DOC-ADR-12<br>DOC-RBK-02<br>DOC-RBK-13<br>DOC-RBK-22 | tools/build/build_story_textbooks.js | tests/unit/content/story-merge.test.js | — | — |
 | BP-13 | ✅ | 테스트 | DOC-ADR-12<br>DOC-ADR-17<br>DOC-DSN-20<br>DOC-RBK-02 | tools/check/check_vendor.js<br>tools/sync/sync_vendor.js | tests/unit/gates/vendor-manifest.test.js | — | — |
 | BP-14 | ✅ | 테스트 | DOC-RBK-02 | tools/build/extract_glossary_candidates.js<br>tools/check/check_glossary_signal.js | tests/unit/content/glossary-extract.test.js<br>tests/unit/gates/check-glossary-signal.test.js | — | — |
-| BP-15 | ✅ | 테스트 | DOC-RBK-02<br>DOC-RBK-07 | tools/build/scaffold_chapter.js | tests/unit/content/scaffold-chapter.test.js | — | — |
+| BP-15 | ✅ | 테스트 | DOC-DSN-66<br>DOC-DSN-67<br>DOC-DSN-68<br>DOC-DSN-69<br>…외 21개 | tools/build/scaffold_chapter.js | tests/unit/content/scaffold-chapter.test.js | — | — |
 
 ## 5.4 콘텐츠 구조
 
 | ID | 상태 | 검증 수단 | 문서 | 소스 | 테스트 | 보고서 | 출처 |
 |----|------|-----------|------|------|--------|--------|------|
-| CS-01 | ✅ | 테스트 | DOC-ADR-12<br>DOC-PPL-01<br>DOC-RBK-03<br>DOC-RBK-07<br>…외 4개 | ref-pipeline/batch_convert.py<br>ref-pipeline/md2doc.py<br>src/reader/textbook-core.js<br>tools/build/build_study_md_bundle.js<br>…외 3개 | tests/unit/gates/content-structure.test.js | DOC-ARC-08 | — |
-| CS-02 | ✅ | 테스트 | DOC-ADR-12<br>DOC-PPL-01<br>DOC-RBK-03<br>DOC-RBK-07<br>…외 4개 | tools/build/index.js<br>tools/build/plugins/exams.plugin.js<br>tools/sync/sync_textbook_files.js | tests/unit/gates/content-structure.test.js | DOC-ARC-08 | — |
-| CS-03 | ✅ | 테스트 | DOC-ADR-12<br>DOC-DSN-48<br>DOC-PPL-01<br>DOC-RBK-03<br>…외 6개 | ref-pipeline/check_laws.py<br>ref-pipeline/convert.py<br>ref-pipeline/pdf2md.py<br>tools/check/check_ref_freshness.js<br>…외 2개 | tests/unit/gates/content-structure.test.js<br>tests/unit/refmd-syllabus-flat.test.js | DOC-ARC-08 | — |
+| CS-01 | ✅ | 테스트 | DOC-ADR-12<br>DOC-DSN-66<br>DOC-DSN-67<br>DOC-DSN-68<br>…외 27개 | ref-pipeline/batch_convert.py<br>ref-pipeline/md2doc.py<br>src/reader/textbook-core.js<br>tools/build/build_study_md_bundle.js<br>…외 3개 | tests/unit/gates/content-structure.test.js | DOC-ARC-08 | — |
+| CS-02 | ✅ | 테스트 | DOC-ADR-12<br>DOC-DSN-66<br>DOC-DSN-67<br>DOC-DSN-68<br>…외 27개 | tools/build/index.js<br>tools/build/plugins/exams.plugin.js<br>tools/sync/sync_textbook_files.js | tests/unit/gates/content-structure.test.js | DOC-ARC-08 | — |
+| CS-03 | ✅ | 테스트 | DOC-ADR-12<br>DOC-DSN-48<br>DOC-DSN-66<br>DOC-DSN-67<br>…외 29개 | ref-pipeline/check_laws.py<br>ref-pipeline/convert.py<br>ref-pipeline/pdf2md.py<br>tools/check/check_ref_freshness.js<br>…외 2개 | tests/unit/gates/content-structure.test.js<br>tests/unit/refmd-syllabus-flat.test.js | DOC-ARC-08 | — |
 | CS-04 | ✅ | 테스트 | DOC-ADR-12<br>DOC-PPL-01<br>DOC-RBK-03<br>DOC-RBK-07<br>…외 4개 | tools/build/index.js | tests/unit/gates/content-structure.test.js | DOC-ARC-08 | — |
 | CS-05 | ✅ | 테스트 | DOC-ADR-12<br>DOC-PPL-01<br>DOC-RBK-03<br>DOC-RBK-07<br>…외 4개 | ref-pipeline/batch_convert.py<br>ref-pipeline/md2doc.py | tests/unit/gates/content-structure.test.js | DOC-ARC-08 | — |
 | CS-06 | ✅ | 테스트 | DOC-ADR-12<br>DOC-PPL-01<br>DOC-RBK-03<br>DOC-RBK-07<br>…외 4개 | tools/build/build_keyword_index.js | tests/unit/gates/content-structure.test.js | DOC-ARC-08 | — |
@@ -1223,6 +1223,29 @@
 | DOC-DSN-63 | docs/dev/design/GATE_EFFICIENCY_REFORM.md | CQ-07, DA-15, GT-01, GT-02, GT-03, GT-04, GT-05, GT-06, GT-07, GT-08 |
 | DOC-DSN-64 | docs/dev/design/LLM_MULTI_MODEL_DESIGN.md | AI-02, AI-25, AI-26, AI-27, AI-28, AI-29, AI-30, AI-37, AI-45, AI-46, AI-47, AI-48, AI-49, AI-50, AI-51, AI-52, AI-53, CQ-06, CQ-07, CQ-08 |
 | DOC-DSN-65 | docs/dev/design/WRITTEN_ASSESSMENT_AI_DESIGN.md | AI-25, AI-26, AI-27, AI-28, AI-29, AI-30, AI-40, AI-41, AI-47, AI-48, AI-49, AI-50, AI-51, AI-52, AI-53, PS-01, PS-02, PS-03, PS-04, PS-05, PS-06, PS-07, PS-08, PS-09, PS-10, PS-11, WP-01, WP-02, WP-03, WP-04, WP-05, WP-06, WP-07, WP-08, WP-09, WP-10, WP-11, WP-12, WP-13, WP-14 |
+| DOC-DSN-66 | docs/exams/broker/design/BROKER_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-67 | docs/exams/admagent/design/ADMAGENT_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-68 | docs/exams/appraisal/design/APPRAISAL_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-69 | docs/exams/carework/design/CAREWORK_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-70 | docs/exams/compapp1/design/COMPAPP1_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-71 | docs/exams/compapp2/design/COMPAPP2_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-72 | docs/exams/conssafe/design/CONSSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-73 | docs/exams/cosmetic/design/COSMETIC_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-74 | docs/exams/distmgr2/design/DISTMGR2_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-75 | docs/exams/distmgr3/design/DISTMGR3_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-76 | docs/exams/eleceng/design/ELECENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-77 | docs/exams/elecindeng/design/ELECINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-78 | docs/exams/fireelec/design/FIREELEC_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-79 | docs/exams/hairdresser/design/HAIRDRESSER_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-80 | docs/exams/hazmat/design/HAZMAT_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-81 | docs/exams/indsafe/design/INDSAFE_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-82 | docs/exams/indsafeind/design/INDSAFEIND_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-83 | docs/exams/insadj/design/INSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-84 | docs/exams/iteng/design/ITENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-85 | docs/exams/itindeng/design/ITINDENG_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-86 | docs/exams/labor/design/LABOR_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-87 | docs/exams/lossadj/design/LOSSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
+| DOC-DSN-88 | docs/exams/skincare/design/SKINCARE_TEXTBOOK_SUPPLEMENTATION_PLAN.md | AI-24, BP-15, CS-01, CS-02, CS-03, DA-13, DA-15 |
 | DOC-IDX-01 | docs/README.md | — |
 | DOC-IDX-02 | docs/exams/cosmetic/README.md | — |
 | DOC-IDX-03 | docs/assets/README.md | — |

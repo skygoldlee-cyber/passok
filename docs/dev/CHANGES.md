@@ -2,6 +2,10 @@
 > **범위**: platform · 판본: none
 
 
+- **docs(design): 전 시험 팩 교재 보강 계획 일괄 수립 — DOC-DSN-67~88 신규 22종** — 2026-12-08 전 팩 교재 볼륨 조사(과목당 표준형 줄 기준)를 바탕으로 broker(DOC-DSN-66) 외 22개 팩의 보강 계획을 `docs/exams/<id>/design/`에 생성. 팩별 과목 교재 분량·문제은행 문항·참조자료 배율·출제기준 비중표 측정 포함, 분량 최하위 과목부터 P1~P3 우선순위 배정, 목표 분량은 active 최소 밀도(과목당 1,000~1,500줄) 기준. 팩 특이사항 반영 — eleceng·elecindeng 공유 교재, hairdresser·skincare 미용 계열 공통 과목, insadj 은행 최대 대비 교재 격차, admagent 서술형 파일럿(DOC-DSN-65) 연계, compapp1·2 계열 재활용. carework·hazmat·cosmetic·labor는 측정상 충분으로 예비 순서만 기록. README에 교재 보강 계획 인덱스 섹션 신설 — 구현 지시 아님, 계획 문서
+
+- **docs(design): 공인중개사 교재 보강 계획 — DOC-DSN-66 신규** — 전 팩 교재 볼륨 조사에서 active 최저(과목당 677줄)로 확인된 broker 팩의 보강 계획 수립. 과목별 현황 측정(교재 줄·은행 문항·참조 배율), 출제기준 비중 대비 격차 진단, P1 세법·공법(참조/교재 200배·87배) → P2 중개실무·개론 → P3 밀도 보강 순 실행 단계, 거래신고법 5/7과목 중복 경계 정리, scaffold:chapter(BP-15)·ai:textbook(AI-24) 기존 파이프라인 연계 — 구현 지시 아님, 계획 문서
+
 - **docs(design): DOC-DSN-65 v1.1 — 외부 리뷰 P0 권고 선별 반영 + SPEC WP-09~14 보완** — 서버 검증형 주관식 채점 설계를 v1.1로 개정. content_hash와 rubric_hash 분리·서버 재계산, 내부 MVP/일반 출시/외부 효력 평가의 신뢰 수준 분리, 승인 콘텐츠 manifest 출시 게이트, 기존 `ai_usage_consume` 원자 쿼터 유지와 고비용 quota units·실패 차감 정책, 전송 중복/답안 수정/의도적 재채점 구분, terminal status 분류, 개인정보 패턴 탐지·처리방침 출시 게이트, 근거 문자열 검증과 의미 검증의 한계 분리, 모델 승격 게이트, 치명적 오개념·잘못된 정답 인정률 등 채점 품질 지표 확장, 구현 순서를 계약/서버 안전장치 → LLM 연결로 재정렬. SPEC WP-09~14 행을 개정하고 버전 1.40으로 갱신 — 구현 지시 아님
 
 - **docs(design): 서버 검증형 주관식 AI 채점 설계 — DOC-DSN-65 + SPEC WP-09~14 로드맵 등록** — 외부 초안 "PassOK 통합 AI 학습엔진 기술설계서 v1.0"의 평가 원칙·루브릭 품질 기준·서버 검증·캘리브레이션 개념을 살리되, DeepTutor·Python Learning API·신규 문제은행 DB 전제를 제거하고 현행 `WP + ai-proxy + PassLoop` 중심 실행안으로 재작성. 신규 `docs/dev/design/WRITTEN_ASSESSMENT_AI_DESIGN.md`는 기존 WP-01~08 자산 재사용, ai-proxy `written_grade` 서버 검증 경로, BYOK 보조 폴백, PassLoop 로컬 숙련도 연계, 서버 최소 메타데이터 저장, 단답형 규칙 평가, 사람 채점 골든셋 회귀를 범위로 정의. SPEC §3.28에 WP-09~14 미구현 로드맵 행을 추가하고 버전 1.39로 갱신, docs/README 인덱스·레지스트리에 DOC-DSN-65 등록. 원본 외부 문서는 `tmp/design_source_backup/`에 보존 — 본 문서는 설계안이며 구현 지시가 아님
