@@ -2,6 +2,8 @@
 > **범위**: platform · 판본: none
 
 
+- **fix(deploy): ref_md_v2 스테이징 배포 제외 — webp P1 경고 해소** — `convert:refs` 산출물은 로컬 스테이징이지만 git 미추적이라 Vercel 로컬 배포 스캔에 포함될 수 있음. `.vercelignore`에 `content/exams/*/참조자료/ref_md_v2/**`를 추가해 원본 png/jpeg·스테이징 md가 프로덕션에 섞이지 않도록 차단. 승격본 `ref_md`의 webp 서빙 계약은 변경 없음
+
 - **fix(css): 다크/라이트 비색상 표시형식 parity 정리 — TH-08 신설** — 테마 전수 감사에서 발견된 색상 외 차이를 공통 계약으로 통일: 내비·트레이너 그룹 라벨의 라이트 전용 `opacity:1`, 활성 OMR/선택지의 라이트 전용 `text-shadow` 제거, 라이트 Mermaid 전용 `stroke-width`/activation `opacity`, 표 대시 `opacity`, 라이트 전용 summary 배경·보더 추가 규칙 제거. 중앙 shadow/glow 토큰은 테마 무관 단일 정본으로 고정하고 라이트 재정의 삭제. 날짜 입력은 테마별 `filter` 분기 대신 공용 `color-scheme` 선언으로 이전해 라이트에서는 검정 glyph가 유지되도록 정리. SPEC §4.7에 TH-08(테마 한정 규칙은 색상·color-scheme 외 표시형식을 재정의하지 않음)을 등록하고 `ux-invariants` 정적 스캔 + `theme.spec` computed style parity 실측으로 회귀 고정 — 버전 1.38
 
 - **fix(css): 라이트모드 카드 표면 반투명 parity 복구 — TH-07 신설** — 라이트 `--bg-card`/`--bg-card-hover`가 불투명 hex(`#e9e4d4`/`#ded9c7`)라 다크와 달리 배경화가 비치지 않던 문제를 rgba(0.65/0.85)로 정정. SPEC §4.7에 TH-07(카드 표면 토큰 alpha < 1)을 등록하고 `ux-invariants` 정적 회귀 + `theme.spec` 실브라우저 alpha 실측으로 다크·라이트 공통 계약 고정 — 버전 1.37
