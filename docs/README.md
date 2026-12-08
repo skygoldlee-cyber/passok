@@ -612,6 +612,7 @@ UI/UX 작업의 문서 계열 — 역할 분담과 읽기 순서는 "무엇을(S
 | DOC-USR-67 | `content/exams/lossadj/docs/두음법_암기_총정리.md` |
 | DOC-USR-68 | `content/exams/lossadj/docs/학습안내서.md` |
 | DOC-USR-69 | `content/exams/skincare/docs/두음법_암기_총정리.md` |
+| DOC-USR-70 | `content/exams/insadj/docs/모범답안_검수_판정노트.md` |
 | DOC-BIZ-01 | `docs/exams/cosmetic/business/FORMULA_OS_경쟁전략.md` |
 | DOC-BIZ-02 | `docs/exams/cosmetic/business/맞춤형화장품_조제관리사_자격증플랫폼_사업기획서.md` |
 | DOC-BIZ-03 | `docs/exams/cosmetic/business/맞춤형화장품판매업소_조사_2026-09.md` |
