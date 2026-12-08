@@ -29,8 +29,8 @@ const VERBOSE = process.argv.includes('--verbose');
 // (파서가 해석 못 하는 형식은 허용 사유가 아니다 — 파서를 확장할 것)
 // 복구 시 반드시 하향 갱신. 신규 팩·신규 파일의 빈 정답 유입은 0건 원칙.
 const EMPTY_ANSWER_BASELINE = {
-    // admagent 2차 기출 — `## 모범답안 요지`에 `(기출 원문)` 표기만 있고 답안 미작성
-    admagent: 112,
+    // admagent 2차 기출 — 112→0. 2026-12-08 문항번호 정규화 + LLM 모범답안 초안 작성으로 해소
+    admagent: 0,
     // insadj 2차 기출 — 512→11→0. 유령 문항 11건은 2026-12-08 구조 재조립으로 해소
     // (repair_insadj_exam_structure.py — 연도 유령 헤더 강등 + 문항-답안 정합 재생성)
     insadj: 0,
