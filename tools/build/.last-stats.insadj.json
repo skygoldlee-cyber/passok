@@ -1,22 +1,22 @@
 {
   "subjects": {
     "contract": {
-      "cards": 20,
-      "quizzes": 2,
+      "cards": 21,
+      "quizzes": 3,
       "files": {
         "교재/contract/보험계약법_표준형.md": {
-          "cards": 20,
-          "quizzes": 2
+          "cards": 21,
+          "quizzes": 3
         }
       }
     },
     "act": {
-      "cards": 23,
-      "quizzes": 12,
+      "cards": 26,
+      "quizzes": 14,
       "files": {
         "교재/act/보험업법_표준형.md": {
-          "cards": 23,
-          "quizzes": 12
+          "cards": 26,
+          "quizzes": 14
         }
       }
     },
