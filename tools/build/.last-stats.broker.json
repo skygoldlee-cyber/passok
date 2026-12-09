@@ -52,11 +52,11 @@
     },
     "estate_tax": {
       "cards": 29,
-      "quizzes": 31,
+      "quizzes": 32,
       "files": {
         "교재/estate_tax/6과목_부동산세법_표준형.md": {
-          "cards": 36,
-          "quizzes": 32
+          "cards": 37,
+          "quizzes": 33
         }
       }
     },
