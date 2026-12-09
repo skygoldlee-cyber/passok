@@ -31,12 +31,12 @@
       }
     },
     "circuit": {
-      "cards": 47,
-      "quizzes": 5,
+      "cards": 49,
+      "quizzes": 7,
       "files": {
         "교재/circuit/4과목_회로이론_표준형.md": {
-          "cards": 47,
-          "quizzes": 5
+          "cards": 49,
+          "quizzes": 7
         }
       }
     },
