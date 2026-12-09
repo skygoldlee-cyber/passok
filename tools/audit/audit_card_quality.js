@@ -114,7 +114,7 @@ function auditLinks(subjects, examRoots) {
         linkRegex.lastIndex = 0;
         let match;
         while ((match = linkRegex.exec(content)) !== null) {
-            const refPath = decodeURIComponent(match[0]);
+            const refPath = decodeURIComponent(match[0]).split('#')[0];
             const dedupeKey = `${subjId}|${refPath}`;
             if (seen.has(dedupeKey)) continue;
             seen.add(dedupeKey);
