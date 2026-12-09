@@ -252,6 +252,7 @@ UI/UX 작업의 문서 계열 — 역할 분담과 읽기 순서는 "무엇을(S
 | [GATE_EFFICIENCY_REFORM.md](dev/design/GATE_EFFICIENCY_REFORM.md) | 게이트 효율 개혁 설계 — 검출형·신선도형·예방형 3분류, pre-commit 자동 재생성 + P0 압축 + 우회 게이트 재설계 (DOC-DSN-63, 설계안, GT-01~08) |
 | [LLM_MULTI_MODEL_DESIGN.md](dev/design/LLM_MULTI_MODEL_DESIGN.md) | 멀티모델 LLM 라우팅 설계 — 기존 ai-proxy·tools/ai 분리 확장, 공급자 어댑터·원가 계측·평가 하네스·데이터 전송 정책 (DOC-DSN-64, 설계안, AI-47~53) |
 | [WRITTEN_ASSESSMENT_AI_DESIGN.md](dev/design/WRITTEN_ASSESSMENT_AI_DESIGN.md) | 서버 검증형 주관식 AI 채점 설계 — 기존 WP + ai-proxy + PassLoop 중심, 루브릭 검증·부분 점수·근거·캘리브레이션 (DOC-DSN-65, 설계안, WP-09~14) |
+| [CITATION_LINE_GATE_IMPROVEMENT.md](dev/design/CITATION_LINE_GATE_IMPROVEMENT.md) | 인용 라인 동기화 ±3 허용오차 게이트 개선안 — 통과 기준을 득표 탐색 범위로 재정의, exact 재탐색 최근접 득표·공출현 요건 (DOC-DSN-91, 설계안, 미구현) |
 | [CHANGES.md](dev/CHANGES.md) | 코드 변경 이력 (Changelog) — 변경의 이유와 맥락 |
 
 ### 제품 전략·기획
@@ -542,6 +543,7 @@ UI/UX 작업의 문서 계열 — 역할 분담과 읽기 순서는 "무엇을(S
 | DOC-DSN-86 | `docs/exams/labor/design/LABOR_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
 | DOC-DSN-87 | `docs/exams/lossadj/design/LOSSADJ_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
 | DOC-DSN-88 | `docs/exams/skincare/design/SKINCARE_TEXTBOOK_SUPPLEMENTATION_PLAN.md` |
+| DOC-DSN-91 | `docs/dev/design/CITATION_LINE_GATE_IMPROVEMENT.md` |
 | DOC-REF-01 | `docs/dev/reference/COMBO_STUDY_STRATEGY.md` |
 | DOC-REF-02 | `docs/dev/reference/DEV_ENVIRONMENT.md` |
 | DOC-REF-03 | `docs/dev/reference/FLASHCARD_LOGIC.md` |
