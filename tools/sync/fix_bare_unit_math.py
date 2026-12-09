@@ -13,10 +13,13 @@
 
 변환 규칙:
 - $25^\\circ$ → 25°
+- $180^\\circ\\text{C}$ → 180℃ (섭씨는 평문 지배 관행 `35℃`를 따름)
 - $1.5\\text{ kV}$ / $1.5\\,\\text{kV}$ → 1.5 kV
 - $83.3\\ \\mu\\text{T}$ → 83.3 μT
-- $50\\%$ → 50%, $1/2$ → 1/2, $300$ → 300
-- 분수·관계식·연산 포함(\\frac, =, \\times, \\le, \\to, _, ^ 등)은 유지
+- $10\\,\\Omega$ → 10 Ω, $0.5\\,\\mho$ → 0.5 ℧
+- $50\\%$ / $50\\,\\%$ → 50%, $1/2$ → 1/2, $300$ → 300
+- 분수·관계식·연산 포함(\\frac, =, \\times, \\le, \\to, \\angle, _, ^ 등)은 유지
+- 알파벳 나눗셈·변수곱 의심($2f$·$0.45V$·$2N$ 등)은 단위인지 대수인지 구분 불가 — 유지
 """
 import sys, re
 sys.stdout.reconfigure(encoding='utf-8')
@@ -38,6 +41,12 @@ def decode_unit_rest(rest):
             end = s.index('\x02', pos)
             out.append(s[pos + 1:end])
             pos = end + 1
+        elif s.startswith('\\Omega', pos):
+            out.append('Ω')
+            pos += 6
+        elif s.startswith('\\mho', pos):
+            out.append('℧')
+            pos += 4
         elif s.startswith('\\mu', pos):
             out.append('μ')
             pos += 3  # '\mu'는 백슬래시 포함 3글자
@@ -48,6 +57,15 @@ def decode_unit_rest(rest):
         elif s.startswith('\\ ', pos):
             out.append(' ')
             pos += 2
+        elif s.startswith('^{2}', pos) or s.startswith('^{3}', pos):
+            out.append('²' if s[pos + 2] == '2' else '³')
+            pos += 4
+        elif s.startswith('^2', pos) or s.startswith('^3', pos):
+            out.append('²' if s[pos + 1] == '2' else '³')
+            pos += 2
+        elif ch == '/':
+            out.append('/')  # 단위 구분 슬래시 (m/s·Wb/m²) — 선행 숫자 뒤 단위 영역에서만 도달
+            pos += 1
         elif ch == ' ':
             out.append(' ')
             pos += 1
@@ -60,12 +78,16 @@ def decode_unit_rest(rest):
 def convert(m):
     body = m.group(1)
     b = body.strip()
+    # 섭씨: 180^\circ\text{C} — 평문 지배 관행(35℃)에 따라 붙여 씀
+    cm = re.fullmatch(r'([\d.,]+)\s*\^\{?\\circ\}?\s*\\(?:text|mathrm|mathbf|rm)\s*\{C\}', b)
+    if cm:
+        return cm.group(1) + '℃'
     # 각도: 25^\circ
-    dm = re.fullmatch(r'([\d.,]+)\s*\^\s*\\circ', b)
+    dm = re.fullmatch(r'([\d.,]+)\s*\^\{?\\circ\}?', b)
     if dm:
         return dm.group(1) + '°'
-    # 퍼센트: 50\%
-    pm = re.fullmatch(r'([\d.,]+)\s*\\%', b)
+    # 퍼센트: 50\% / 50\,\% (thin space 허용)
+    pm = re.fullmatch(r'([\d.,]+?)(?:\s|\\,|\\;|\\!|\\ )*\\%', b)
     if pm:
         return pm.group(1) + '%'
     # 단순 숫자 또는 간단 분수텍스트: 300, 1/2
