@@ -31,12 +31,12 @@
       }
     },
     "estate_publaw": {
-      "cards": 0,
-      "quizzes": 0,
+      "cards": 12,
+      "quizzes": 5,
       "files": {
         "교재/estate_publaw/4과목_부동산공법_표준형.md": {
-          "cards": 0,
-          "quizzes": 0
+          "cards": 12,
+          "quizzes": 5
         }
       }
     },

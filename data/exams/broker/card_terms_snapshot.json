@@ -43,8 +43,27 @@
   }
  },
  "estate_publaw": {
-  "cards": {},
-  "quizzes": {}
+  "cards": {
+   "estate_publaw_card_9f847b": "토지소유권",
+   "estate_publaw_card_d7f60b": "소유자 귀속",
+   "estate_publaw_card_5e5e7c": "소유자 반발",
+   "estate_publaw_card_b344f4": "중개 실무 포인트",
+   "estate_publaw_card_ec1150": "진입 요건",
+   "estate_publaw_card_7d9aef": "세입자 처리",
+   "estate_publaw_card_591677": "정비구역 지정",
+   "estate_publaw_card_a936d2": "조합설립인가",
+   "estate_publaw_card_52c88d": "주택건설업 등록",
+   "estate_publaw_card_8bbc43": "사업계획승인",
+   "estate_publaw_card_d2a66b": "소규모 건축물",
+   "estate_publaw_card_e8ce78": "용도변경"
+  },
+  "quizzes": {
+   "estate_publaw_quiz_1ea7bb": "노후·파손·**밀집** 기준 충족|진입 요건",
+   "estate_publaw_quiz_655d8f": "토지등소유자 **2/3 이상**|정비구역 지정",
+   "estate_publaw_quiz_43c186": "토지등소유자 **3/4(75%) 이상** + 토지면적 3/4 이상|조합설립인가",
+   "estate_publaw_quiz_c6853b": "시·군 **신고**로 허가 갈음|소규모 건축물",
+   "estate_publaw_quiz_2ec8e7": "시·군 **신고 또는 허가** (용도구분별)|용도변경"
+  }
  },
  "estate_registry": {
   "cards": {
