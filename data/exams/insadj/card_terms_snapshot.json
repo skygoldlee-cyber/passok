@@ -107,14 +107,31 @@
  },
  "prop": {
   "cards": {
+   "prop_card_79d060": "재무상태표(BS)",
+   "prop_card_c5c25a": "손익계산서(IS)",
    "prop_card_8e1d09": "정액법",
    "prop_card_81db3e": "정률법",
    "prop_card_170be6": "생산량비례법",
    "prop_card_488ae3": "정률법 2년차",
+   "prop_card_e54f4e": "선입선출법",
+   "prop_card_d73116": "총평균법",
    "prop_card_f6f028": "ICC(A)",
    "prop_card_14d833": "ICC(B)",
    "prop_card_a033fe": "ICC(C)",
+   "prop_card_17dcb6": "발생 원인",
+   "prop_card_b128ab": "재조달가액",
+   "prop_card_1f9ec4": "실제현금가액",
+   "prop_card_73bfd7": "보험가액",
    "prop_card_a220ac": "전문직업배상책임",
+   "prop_card_910114": "시설소유자 배상책임",
+   "prop_card_d4d27a": "영업 배상책임",
+   "prop_card_1a2b1e": "생산물 배상책임(PL)",
+   "prop_card_e7dc59": "전문직업 배상책임",
+   "prop_card_5f525d": "개인 배상책임",
+   "prop_card_54ad57": "기계보험",
+   "prop_card_a92cf0": "건설공사보험(CAR)",
+   "prop_card_9fbf52": "조립보험(EAR)",
+   "prop_card_50a806": "전자기기보험",
    "prop_card_923888": "손실충당금(ECL)",
    "prop_card_be1305": "협정보험가액",
    "prop_card_303810": "공동해손",
@@ -124,7 +141,9 @@
    "prop_card_49c1e0": "현금흐름표",
    "prop_card_644005": "영업배상책임보험"
   },
-  "quizzes": {}
+  "quizzes": {
+   "prop_quiz_ec20a5": "보험계약의 평가 기준액 — 실가 기준이 원칙, 특약으로 재조달가 가능|보험가액"
+  }
  },
  "vehicle": {
   "cards": {
