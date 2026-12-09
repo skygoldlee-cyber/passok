@@ -4,7 +4,7 @@
 > **범위**: platform · 판본: none
 > **관련 SPEC ID**: 해당 없음 (본 문서가 추적 산출물)
 > ⚠️ 자동 생성 파일 — `npm run build:trace`로 재생성. 직접 편집 금지.
-> 입력 해시: 2f0a6554303244fe
+> 입력 해시: f39e9ae36a91042d
 > 생성: 2026-12-09 · 원천: SPEC.md(810개 ID) + @spec 태그 + 문서 헤더
 
 | 열 | 의미 | 원천 |
@@ -17,7 +17,7 @@
 | 보고서 | 분석·결과 보고서 | report_archive 헤더 |
 | 출처 | 요구사항의 기원 (법령·시험 규정·사업 문서) | SPEC 부록 "요구사항 출처" 표 |
 
-**커버리지 요약**: 요구사항 810개 — 문서 연결 595 · 소스 연결 661 · 테스트 연결 704 · 보고서 연결 109
+**커버리지 요약**: 요구사항 810개 — 문서 연결 595 · 소스 연결 662 · 테스트 연결 704 · 보고서 연결 109
 
 ---
 
@@ -1010,7 +1010,7 @@
 | CS-11 | ✅ | 테스트 | DOC-RBK-07<br>DOC-REF-07<br>DOC-REF-21 | tools/ai/ai_textbook.js | tests/unit/content/ai-textbook.test.js<br>tests/unit/content/scaffold-chapter.test.js | — | — |
 | CS-12 | ✅ | 도구 검증 | DOC-DSN-53<br>DOC-DSN-54<br>DOC-REF-07<br>DOC-REF-21 | tools/check/check_numbering.js | — | — | — |
 | CS-13 | ✅ | 테스트 | DOC-DSN-54<br>DOC-DSN-55<br>DOC-DSN-61<br>DOC-REF-07<br>…외 1개 | — | tests/unit/gates/content-structure.test.js | — | — |
-| CS-14 | ✅ | 문서 검토 | DOC-RBK-07<br>DOC-REF-07<br>DOC-REF-21 | — | — | — | — |
+| CS-14 | ✅ | 도구 검증 | DOC-RBK-07<br>DOC-REF-07<br>DOC-REF-21 | tools/sync/fix_bare_unit_math.py | — | — | — |
 | CS-15 | ✅ | 테스트 | DOC-REF-07<br>DOC-REF-21 | tools/check/check_reflayout.js | tests/unit/gates/content-structure.test.js | — | — |
 
 ## 5.5 교재 콘텐츠 학습 보조 요소
@@ -1316,11 +1316,12 @@
 
 ## 부록 B — 테스트 갭 (소스 연결 있으나 테스트 @spec 미연결)
 
-소스에 @spec이 있지만 tests/에서 참조가 없는 요구사항 8개 — 테스트 백로그 후보.
+소스에 @spec이 있지만 tests/에서 참조가 없는 요구사항 9개 — 테스트 백로그 후보.
 
 | ID | 절 | 구현 소스 |
 |----|-----|-----------|
 | CS-12 | 5.4 콘텐츠 구조 | tools/check/check_numbering.js |
+| CS-14 | 5.4 콘텐츠 구조 | tools/sync/fix_bare_unit_math.py |
 | DA-25 | 5.1 데이터 아키텍처 | tools/illustrate/capture_manual.js |
 | DA-26 | 5.1 데이터 아키텍처 | tools/illustrate/capture_manual.js |
 | UX-CTL-07 | 4.8 UI/UX 설계 요구사양 | css/exams/carework/care-tools.css |
