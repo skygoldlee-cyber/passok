@@ -19,10 +19,10 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 
 | 프리셋 | 단계 수 | 용도 |
 |---|---|---|
-| `content` | 36 | 콘텐츠 통합 검증 — 교재 교체 등 대규모 콘텐츠 변경 후 (--quick, --content-only, --build 옵션) |
+| `content` | 37 | 콘텐츠 통합 검증 — 교재 교체 등 대규모 콘텐츠 변경 후 (--quick, --content-only, --build 옵션) |
 | `docs` | 15 | 문서 정합 묶음 — 경로 참조·문서 ID·트리·명령 정합 등 |
 | `ci` | 32 | CI 게이트 로컬 재현 — ci.yml과 토큰 1:1 대응 |
-| `all` | 64 | 저장소 전체 검증 — lint·types·docs·콘텐츠·테스트 일괄 |
+| `all` | 65 | 저장소 전체 검증 — lint·types·docs·콘텐츠·테스트 일괄 |
 | `refs` | 6 | 참조자료 검증 묶음 — 레이아웃·귀속·신선도·인용 라인·병합 품질 |
 | `freshness` | 10 | 생성물 신선도 묶음 — 파생물 미재생성 감지 |
 | `audit` | 17 | 감시·감사 묶음 — P2 advisory (실패해도 종료 0·차단 없음) |
@@ -61,6 +61,7 @@ npm.cmd run check -- --step <id>      # 단일 단계만 (--list로 id 조회)
 | `content:refimg` | P1 | 자산 | `node tools/check/check_refimg.js` | ref_md 이미지 ↔ refimg_hashes 매니페스트·gitignore 선언 정합 (DOC-RBK-25 — 선언 시험만) |
 | `content:reflines` | P1 | 참조라인 | `node tools/check/check_ref_lines.js` | 교재/문제은행 (LNN) 참조 라인 ↔ ref_md 실제 내용 |
 | `content:refformat` | P1 | 형식 | `node tools/check/check_refmd_format.js` | ref_md 추출 잔재·평탄화 형식 — lone CR·제어문자·PUA 글리프·초장문 줄 차단 |
+| `content:debris` | P1 | 잔재 | `node tools/check/check_textbook_debris.js` | 교재 제작 잔재 — 빈 스캐폴드·미기입 플레이스홀더·프로세스 메모 차단 |
 | `content:drillfresh` | P1 | 드릴신선도 | `node tools/check/check_drill_freshness.js` | 드릴 번들 ↔ 문제은행 번들 (build:drills 필요 감지) |
 | `content:embfresh` | P1 | 임베딩신선도 | `node tools/check/check_emb_freshness.js` | 임베딩 manifest.inputs(sha1) ↔ 원본 번들 (build:embeddings 필요 감지 — SEM-05) |
 | `content:combo` | P1 | 드릴 | `node tools/check/check_combo_pilot.js` | 복수정답형(combo) 드릴 데이터 정합성 |
