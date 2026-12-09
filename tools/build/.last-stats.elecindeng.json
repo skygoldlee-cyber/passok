@@ -1,52 +1,52 @@
 {
   "subjects": {
     "em": {
-      "cards": 0,
-      "quizzes": 0,
+      "cards": 54,
+      "quizzes": 1,
       "files": {
         "교재/em/1과목_전기자기학_표준형.md": {
-          "cards": 0,
-          "quizzes": 0
+          "cards": 55,
+          "quizzes": 1
         }
       }
     },
     "power": {
-      "cards": 0,
-      "quizzes": 0,
+      "cards": 31,
+      "quizzes": 3,
       "files": {
         "교재/power/2과목_전력공학_표준형.md": {
-          "cards": 0,
-          "quizzes": 0
+          "cards": 33,
+          "quizzes": 3
         }
       }
     },
     "mach": {
-      "cards": 0,
-      "quizzes": 0,
+      "cards": 32,
+      "quizzes": 2,
       "files": {
         "교재/mach/3과목_전기기기_표준형.md": {
-          "cards": 0,
-          "quizzes": 0
+          "cards": 33,
+          "quizzes": 2
         }
       }
     },
     "circuit": {
-      "cards": 0,
-      "quizzes": 0,
+      "cards": 47,
+      "quizzes": 5,
       "files": {
         "교재/circuit/4과목_회로이론 및 제어공학_표준형.md": {
-          "cards": 0,
-          "quizzes": 0
+          "cards": 47,
+          "quizzes": 5
         }
       }
     },
     "regs": {
-      "cards": 0,
-      "quizzes": 0,
+      "cards": 34,
+      "quizzes": 4,
       "files": {
         "교재/regs/5과목_전기설비기술기준 및 판단기준_표준형.md": {
-          "cards": 0,
-          "quizzes": 0
+          "cards": 37,
+          "quizzes": 4
         }
       }
     }
