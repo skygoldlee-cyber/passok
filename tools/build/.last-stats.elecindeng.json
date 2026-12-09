@@ -41,12 +41,12 @@
       }
     },
     "regs": {
-      "cards": 64,
-      "quizzes": 15,
+      "cards": 72,
+      "quizzes": 16,
       "files": {
         "교재/regs/5과목_전기설비기술기준 및 판단기준_표준형.md": {
-          "cards": 67,
-          "quizzes": 15
+          "cards": 75,
+          "quizzes": 16
         }
       }
     }
@@ -65,7 +65,7 @@
       "questions": 120
     },
     "subject5": {
-      "questions": 123
+      "questions": 153
     }
   }
 }
