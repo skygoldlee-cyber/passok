@@ -90,6 +90,7 @@ const CONTENT_STEPS = [
   nodeStep('content:refimg', 'tools/check/check_refimg.js', '자산', 'ref_md 이미지 ↔ refimg_hashes 매니페스트·gitignore 선언 정합 (DOC-RBK-25 — 선언 시험만)', { content: true }),
   nodeStep('content:reflines', 'tools/check/check_ref_lines.js', '참조라인', '교재/문제은행 (LNN) 참조 라인 ↔ ref_md 실제 내용', { content: true }),
   nodeStep('content:refformat', 'tools/check/check_refmd_format.js', '형식', 'ref_md 추출 잔재·평탄화 형식 — lone CR·제어문자·PUA 글리프·초장문 줄 차단', { content: true }),
+  nodeStep('content:debris', 'tools/check/check_textbook_debris.js', '잔재', '교재 제작 잔재 — 빈 스캐폴드·미기입 플레이스홀더·프로세스 메모 차단', { content: true }),
   nodeStep('content:drillfresh', 'tools/check/check_drill_freshness.js', '드릴신선도', '드릴 번들 ↔ 문제은행 번들 (build:drills 필요 감지)', { content: true }),
   nodeStep('content:embfresh', 'tools/check/check_emb_freshness.js', '임베딩신선도', '임베딩 manifest.inputs(sha1) ↔ 원본 번들 (build:embeddings 필요 감지 — SEM-05)', { content: true }),
   nodeStep('content:combo', 'tools/check/check_combo_pilot.js', '드릴', '복수정답형(combo) 드릴 데이터 정합성', { content: true }),
