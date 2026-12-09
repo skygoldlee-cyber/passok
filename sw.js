@@ -21,7 +21,7 @@
 
 // @spec P-01~06,O-04,UX-PWA-03,LP-07
 
-const CACHE_VERSION = 'v20261209-1c5f348';   // 배포 시 stamp_sw_version.js가 자동 갱신 (v<커밋날짜>-<해시>)
+const CACHE_VERSION = 'v20261209-79362d9';   // 배포 시 stamp_sw_version.js가 자동 갱신 (v<커밋날짜>-<해시>)
 const DATA_CACHE_VERSION = 'v1';           // 데이터: 안정(해시 파일명이 변경 감지 담당) — 캐시 포맷이 바뀔 때만 수동 증가
 // 캐시 접두사는 플랫폼 브랜드(passok) — 시험 무관 공유 캐시.
 // 구 접두사(passory-*·cosmetic-pass-*)는 activate의 비현재 캐시 전수 삭제로 자동 정리된다.
@@ -452,7 +452,7 @@ const MD_ASSETS = [
   './content/exams/elecindeng/교재/em/1과목_전기자기학_표준형.md',
   './content/exams/elecindeng/교재/power/2과목_전력공학_표준형.md',
   './content/exams/elecindeng/교재/mach/3과목_전기기기_표준형.md',
-  './content/exams/elecindeng/교재/circuit/4과목_회로이론 및 제어공학_표준형.md',
+  './content/exams/elecindeng/교재/circuit/4과목_회로이론_표준형.md',
   './content/exams/elecindeng/교재/regs/5과목_전기설비기술기준 및 판단기준_표준형.md',
   './content/exams/elecindeng/문제은행/과목1_문제은행.md',
   './content/exams/elecindeng/문제은행/과목2_문제은행.md',
