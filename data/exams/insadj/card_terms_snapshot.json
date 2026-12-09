@@ -147,9 +147,12 @@
  },
  "vehicle": {
   "cards": {
+   "vehicle_card_76562f": "수리 가능한 경우",
    "vehicle_card_603bb3": "순정부품(OEM)",
    "vehicle_card_6df4dc": "인증·규격부품",
    "vehicle_card_0d6d8d": "재활용부품",
+   "vehicle_card_4fac30": "충돌 시",
+   "vehicle_card_bf1391": "견적 포인트",
    "vehicle_card_f33588": "교환가액",
    "vehicle_card_51e3ba": "시세하락·휴차료",
    "vehicle_card_37b0d3": "자기부담금",
@@ -162,7 +165,10 @@
    "vehicle_card_4c2082": "ADAS 캘리브레이션",
    "vehicle_card_f02901": "덴드라이트"
   },
-  "quizzes": {}
+  "quizzes": {
+   "vehicle_quiz_3bf5f8": "**25일** (실제 정비작업시간 160시간 초과 시 **30일**)|수리 가능한 경우",
+   "vehicle_quiz_c8b2fd": "판넬 교환·판금 구분, 크럼플존 변형 확인|견적 포인트"
+  }
  },
  "bodily": {
   "cards": {

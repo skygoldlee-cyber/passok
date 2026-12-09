@@ -41,12 +41,12 @@
       }
     },
     "vehicle": {
-      "cards": 14,
-      "quizzes": 0,
+      "cards": 17,
+      "quizzes": 2,
       "files": {
         "교재/vehicle/차량_손해사정_표준형.md": {
-          "cards": 14,
-          "quizzes": 0
+          "cards": 17,
+          "quizzes": 2
         }
       }
     },
