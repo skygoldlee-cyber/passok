@@ -167,7 +167,7 @@
       "url": "https://www.law.go.kr/법령/소방시설설치및관리에관한법률시행규칙",
       "baselineNotice": null,
       "baselineDate": null,
-      "_priorDate": "2026-10-19",
+      "_priorDate": "2026-12-04",
       "latestNotice": "제00656호",
       "latestDate": "2026-12-04",
       "serial": "292557",
@@ -175,7 +175,7 @@
       "currentDate": "2026-12-04",
       "currentUrl": "https://www.law.go.kr/lsInfoP.do?lsiSeq=292557&efYd=20261204",
       "pending": false,
-      "newer": true
+      "newer": false
     },
     {
       "name": "소방시설 설치 및 관리에 관한 법률 시행령",
@@ -637,6 +637,6 @@
       "newer": false
     }
   ],
-  "checkedAt": "2026-12-07T07:30:00+00:00",
+  "checkedAt": "2026-12-14T13:31:28+00:00",
   "newerFound": false
 }
